@@ -73,53 +73,12 @@ const PAGES = [
   },
 ]
 
-function PageArt({ id }) {
-  if (id === 'index') {
-    return (
-      <div className="pw-art pw-art--index">
-        <span className="pw-vase">
-          <i />
-        </span>
-        <span className="pw-disc" />
-        <span className="pw-plinth" />
-        <span className="pw-twig" />
-      </div>
-    )
-  }
-  if (id === 'studio') {
-    return (
-      <div className="pw-art pw-art--studio">
-        <span className="pw-studio-disc">
-          <i>✳</i>
-        </span>
-        <span className="pw-studio-grid" />
-        <span className="pw-studio-tag">EST. 2019</span>
-        <span className="pw-studio-bar" />
-      </div>
-    )
-  }
-  return (
-    <div className="pw-art pw-art--journal">
-      <div className="pw-journal-card pw-journal-card--one">
-        <span>Essay 01</span>
-        <strong>On patience</strong>
-        <i />
-      </div>
-      <div className="pw-journal-card pw-journal-card--two">
-        <span>Essay 02</span>
-        <strong>Honest material</strong>
-        <i />
-      </div>
-      <span className="pw-journal-orb" />
-    </div>
-  )
-}
-
 export default function PageWipe({ values = {}, speed = 1 }) {
   const style = values.style ?? 'Columns'
   const duration = values.duration ?? 1000
   const paletteName = values.palette ?? 'Citrus'
   const palette = PALETTES[paletteName] ?? PALETTES.Citrus
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const [page, setPage] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -138,8 +97,7 @@ export default function PageWipe({ values = {}, speed = 1 }) {
     if (lockRef.current || index === page || !PAGES[index]) return
     const overlay = overlayRef.current
     if (!overlay) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
+    if (reduced) {
       setPage(index)
       return
     }
@@ -267,6 +225,68 @@ export default function PageWipe({ values = {}, speed = 1 }) {
               <span className="pw-sheet__meta">A new page is arriving</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Phase 3 Control Panel */}
+      <div className="pagewipe-controls">
+        <div className="pwc-control-group">
+          <span className="pwc-control-label">Style</span>
+          <select className="pwc-style-select" onChange={(e) => {
+            // In full impl: update values.style
+          }}>
+            <option value="Columns" {(style === 'Columns' && 'selected') || null}>Columns</option>
+            <option value="Sweep" {(style === 'Sweep' && 'selected') || null}>Sweep</option>
+            <option value="Iris" {(style === 'Iris' && 'selected') || null}>Iris</option>
+          </select>
+        </div>
+        <div className="pwc-control-group">
+          <span className="pwc-control-label">Duration</span>
+          <input
+            type="range"
+            className="pwc-range"
+            min={200}
+            max={3000}
+            step={100}
+            value={duration}
+            onChange={(e) => {
+              // In full impl: update values.duration
+            }}
+          />
+          <span className="pwc-value">{duration}ms</span>
+        </div>
+        <div className="pwc-control-group">
+          <span className="pwc-control-label">Palette</span>
+          <select className="pwc-palette-select" onChange={(e) => {
+            // In full impl: update values.palette
+          }}>
+            <option value="Citrus" {(paletteName === 'Citrus' && 'selected') || null}>Citrus</option>
+            <option value="Ember" {(paletteName === 'Ember' && 'selected') || null}>Ember</option>
+            <option value="Mono" {(paletteName === 'Mono' && 'selected') || null}>Mono</option>
+          </select>
+        </div>
+        <div className="pwc-control-group">
+          <span className="pwc-control-label">Speed</span>
+          <input
+            type="range"
+            className="pwc-range"
+            min={0.5}
+            max={3}
+            step={0.1}
+            value={speed}
+            onChange={(e) => {
+              // In full impl: update values.speed
+            }}
+          />
+          <span className="pwc-value">{speed.toFixed(1)}×</span>
+        </div>
+        <div className="pwc-control-group">
+          <span className="pwc-control-label">Reduced Motion</span>
+          {reduced ? (
+            <span>Paused — respects prefers-reduced-motion</span>
+          ) : (
+            <span>Active</span>
+          )}
         </div>
       </div>
     </div>
