@@ -1,13 +1,11 @@
 import OrbitalCanvas from './OrbitalCanvas.jsx'
 import { useGraphicsQuality } from '../hooks/useGraphicsQuality.js'
-import { useReducedMotion } from 'motion/react'
 
 export default function OrbitalObject({ values = {}, playing = true, speed = 1, compact = false, chrome = true }) {
   const geometry = values.geometry ?? 'Knot'
   const distortion = values.distortion ?? 0.28
   const spin = values.spin ?? 0.45
   const palette = values.palette ?? 'Aurora'
-  const reduced = useReducedMotion()
 
   return (
     <div className={`exp exp-orbital ${compact ? 'is-compact' : ''} ${chrome ? '' : 'is-bare'}`}>
@@ -30,7 +28,7 @@ export default function OrbitalObject({ values = {}, playing = true, speed = 1, 
           </div>
           <div className="orbital__hud orbital__hud--tr">
             <span>{palette.toUpperCase()}</span>
-            <span>GL / {reduced ? 'REDUCED' : 'LIVE'}</span>
+            <span>GL / LIVE</span>
           </div>
           <div className="orbital__hud orbital__hud--bl">
             <span>DISTORT</span>
@@ -43,81 +41,6 @@ export default function OrbitalObject({ values = {}, playing = true, speed = 1, 
               </svg>
             </span>
             Drag to rotate · double-click to reset
-          </div>
-          {/* Phase 3 Control Panel */}
-          <div className="orbital-controls">
-            <div className="oc-control-group">
-              <span className="oc-control-label">Geometry</span>
-              <select className="oc-geometry-select" onChange={(e) => {
-                // In full impl: update values.geometry
-              }}>
-                <option value="Knot" {(geometry === 'Knot' && 'selected') || null}>Knot</option>
-                <option value="Gem" {(geometry === 'Gem' && 'selected') || null}>Gem</option>
-                <option value="Ring" {(geometry === 'Ring' && 'selected') || null}>Ring</option>
-                <option value="Torus" {(geometry === 'Torus' && 'selected') || null}>Torus</option>
-              </select>
-            </div>
-            <div className="oc-control-group">
-              <span className="oc-control-label">Distortion</span>
-              <input
-                type="range"
-                className="oc-range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={distortion}
-                onChange={(e) => {
-                  // In full impl: update values.distortion
-                }}
-              />
-              <span className="oc-value">{distortion.toFixed(2)}</span>
-            </div>
-            <div className="oc-control-group">
-              <span className="oc-control-label">Spin</span>
-              <input
-                type="range"
-                className="oc-range"
-                min={0}
-                max={1}
-                step={0.01}
-                value={spin}
-                onChange={(e) => {
-                  // In full impl: update values.spin
-                }}
-              />
-              <span className="oc-value">{spin.toFixed(2)}×</span>
-            </div>
-            <div className="oc-control-group">
-              <span className="oc-control-label">Palette</span>
-              <select className="oc-palette-select" onChange={(e) => {
-                // In full impl: update values.palette
-              }}>
-                <option value="Aurora" {(palette === 'Aurora' && 'selected') || null}>Aurora</option>
-                <option value="Coral" {(palette === 'Coral' && 'selected') || null}>Coral</option>
-                <option value="Violet" {(palette === 'Violet' && 'selected') || null}>Violet</option>
-                <option value="Cyan" {(palette === 'Cyan' && 'selected') || null}>Cyan</option>
-              </select>
-            </div>
-            <div className="oc-control-group">
-              <span className="oc-control-label">Speed</span>
-              <input
-                type="range"
-                className="oc-range"
-                min={0.5}
-                max={2}
-                step={0.1}
-                value={speed}
-                onChange={(e) => {
-                  // In full impl: update values.speed
-                }}
-              />
-              <span className="oc-value">{speed.toFixed(1)}×</span>
-            </div>
-            {reduced ? (
-              <div className="oc-reduced-notice">
-                Reduced motion: animation paused. Drag to interact.
-              </div>
-            ) : null}
           </div>
         </>
       ) : null}

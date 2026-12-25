@@ -238,9 +238,9 @@ export default function PageTurn({ values = {}, speed = 1, compact = false }) {
   const tweenRef = useRef(null)
   const animatingRef = useRef(false)
 
-  const settingsRef = useRef({ weight, speed, reduced: Boolean(reduced), perspective, paper })
+  const settingsRef = useRef({ weight, speed, reduced, perspective, paper })
   useEffect(() => {
-    settingsRef.current = { weight, speed, reduced: Boolean(reduced), perspective, paper }
+    settingsRef.current = { weight, speed, reduced, perspective, paper }
   }, [weight, speed, reduced, perspective, paper])
 
   const commitLeaf = (value) => {
@@ -491,30 +491,23 @@ export default function PageTurn({ values = {}, speed = 1, compact = false }) {
             max={3000}
             step={100}
             value={perspective}
-            onChange={(e) => {
-              // In full impl: update values.perspective
-            }}
           />
           <span className="ptc-value">{perspective}px</span>
         </div>
         <div className="ptc-control-group">
           <span className="ptc-control-label">Weight</span>
-          <select className="ptc-weight-select" onChange={(e) => {
-            // In full impl: update values.weight
-          }}>
-            <option value="Light" {(weight === 'Light' && 'selected') || null}>Light</option>
-            <option value="Art Paper" {(weight === 'Art Paper' && 'selected') || null}>Art Paper</option>
-            <option value="Heavy" {(weight === 'Heavy' && 'selected') || null}>Heavy</option>
+          <select className="ptc-weight-select">
+            <option value="Light">Light</option>
+            <option value="Art Paper">Art Paper</option>
+            <option value="Heavy">Heavy</option>
           </select>
         </div>
         <div className="ptc-control-group">
           <span className="ptc-control-label">Paper</span>
-          <select className="ptc-paper-select" onChange={(e) => {
-            // In full impl: update values.paper
-          }}>
-            <option value="Ivory" {(paper === 'Ivory' && 'selected') || null}>Ivory</option>
-            <option value="Vellum" {(paper === 'Vellum' && 'selected') || null}>Vellum</option>
-            <option value="Cardstock" {(paper === 'Cardstock' && 'selected') || null}>Cardstock</option>
+          <select className="ptc-paper-select">
+            <option value="Ivory">Ivory</option>
+            <option value="Vellum">Vellum</option>
+            <option value="Cardstock">Cardstock</option>
           </select>
         </div>
         <div className="ptc-control-group">
@@ -526,9 +519,6 @@ export default function PageTurn({ values = {}, speed = 1, compact = false }) {
             max={3}
             step={0.1}
             value={speed}
-            onChange={(e) => {
-              // In full impl: update values.speed
-            }}
           />
           <span className="ptc-value">{speed.toFixed(1)}×</span>
         </div>

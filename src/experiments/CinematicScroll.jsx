@@ -197,44 +197,5 @@ export default function CinematicScroll({ values = {} }) {
         </div>
       </div>
     </div>
-
-    {/* Phase 3 Control Panel */}
-    <div className="cinematic-controls">
-      <div className="cc-control-group">
-        <span className="cc-control-label">Pace</span>
-        <select className="cc-pace-select">
-          <option value="Brisk" {(pace === 'Brisk' ? 'selected' : null)}>Brisk</option>
-          <option value="Balanced" {(pace === 'Balanced' ? 'selected' : null)}>Balanced</option>
-          <option value="Slow" {(pace === 'Slow' ? 'selected' : null)}>Slow</option>
-        </select>
-      </div>
-      <div className="cc-control-group">
-        <span className="cc-control-label">Depth</span>
-        <input
-          type="range"
-          className="cc-range"
-          min={0.1}
-          max={2}
-          step={0.1}
-          value={depth}
-        />
-        <span className="cc-value">{depth.toFixed(2)}</span>
-      </div>
-      <div className="cc-control-group">
-        <span className="cc-control-label">Vignette</span>
-        <select className="cc-vignette-select">
-          <option value="true" {(vignette && 'selected' : null)}>On</option>
-          <option value="false" {(!vignette && 'selected' : null)}>Off</option>
-        </select>
-      </div>
-      <div className="cc-control-group">
-        <span className="cc-control-label">Reduced Motion</span>
-        {reduced ? (
-          <span>Paused — respects prefers-reduced-motion</span>
-        ) : (
-          <span>Active</span>
-        )}
-      </div>
-    </div>
   )
 }

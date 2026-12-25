@@ -222,9 +222,6 @@ export default function PageWipe({ values = {}, speed = 1 }) {
                 max={3000}
                 step={100}
                 value={duration}
-                onChange={(e) => {
-                  // In full impl: update values.duration
-                }}
               />
               <span className="pwc-value">{duration}ms</span>
             </div>
@@ -245,9 +242,6 @@ export default function PageWipe({ values = {}, speed = 1 }) {
                 max={3}
                 step={0.1}
                 value={speed}
-                onChange={(e) => {
-                  // In full impl: update values.speed
-                }}
               />
               <span className="pwc-value">{speed.toFixed(1)}×</span>
             </div>

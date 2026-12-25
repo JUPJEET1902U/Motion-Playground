@@ -121,7 +121,6 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
           </button>
           <button type="button" className="kt-reset" onClick={() => {
             setReplayKey((key) => key + 1)
-            // Reset to defaults
           }}>
             <span>Reset</span>
           </button>
@@ -131,34 +130,30 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
       <div className="kt-controls">
         <div className="kt-control-group">
           <span className="kt-control-label">Style</span>
-          <select className="kt-style-select" onChange={(e) => {
-            const styleRef = document.querySelector('.kt-style-select')
-            // Update the values prop by re-rendering with new style
-            // In a real implementation, this would use state management
-          }}>
-            <option value="Wave" {(style === 'Wave' && 'selected') || null}>Wave</option>
-            <option value="Flip" {(style === 'Flip' && 'selected') || null}>Flip</option>
-            <option value="Rise" {(style === 'Rise' && 'selected') || null}>Rise</option>
+          <select className="kt-style-select">
+            <option value="Wave">Wave</option>
+            <option value="Flip">Flip</option>
+            <option value="Rise">Rise</option>
           </select>
         </div>
         <div className="kt-control-group">
           <span className="kt-control-label">Speed</span>
           <input type="range" className="kt-speed-slider" min={0.5} max={2} step={0.1} value={speed} onChange={(e) => {
-            // Update speed state
+            // In full impl: update speed state
           }} />
           <span className="kt-speed-value">{speed.toFixed(1)}×</span>
         </div>
         <div className="kt-control-group">
           <span className="kt-control-label">Color</span>
           <input type="color" className="kt-color-input" value={color} onChange={(e) => {
-            // Update color state
+            // In full impl: update color state
           }} />
           <span className="kt-color-value" style={{ color: color }}>{color}</span>
         </div>
         <div className="kt-control-group">
           <span className="kt-control-label">Font Size</span>
           <input type="range" className="kt-fontsize-slider" min={10} max={30} step={1} value={parseInt(fontSize) || 16} onChange={(e) => {
-            // Update font size state
+            // In full impl: update font size state
           }} />
           <span className="kt-fontsize-value">{parseInt(fontSize) || 16}px</span>
         </div>

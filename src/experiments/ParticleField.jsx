@@ -47,13 +47,11 @@ export default function ParticleField({ values = {}, playing = true, speed = 1 }
       <div className="particlefield-controls">
         <div className="pfc-control-group">
           <span className="pfc-control-label">Formation</span>
-          <select className="pfc-formation-select" onChange={(e) => {
-            // In full impl: update values.formation
-          }}>
-            <option value="Orb" {(formation === 'Orb' && 'selected') || null}>Orb</option>
-            <option value="Spiral" {(formation === 'Spiral' && 'selected') || null}>Spiral</option>
-            <option value="Grid" {(formation === 'Grid' && 'selected') || null}>Grid</option>
-            <option value="Wave" {(formation === 'Wave' && 'selected') || null}>Wave</option>
+          <select className="pfc-formation-select">
+            <option value="Orb">Orb</option>
+            <option value="Spiral">Spiral</option>
+            <option value="Grid">Grid</option>
+            <option value="Wave">Wave</option>
           </select>
         </div>
         <div className="pfc-control-group">
@@ -65,9 +63,6 @@ export default function ParticleField({ values = {}, playing = true, speed = 1 }
             max={2}
             step={0.1}
             value={energy}
-            onChange={(e) => {
-              // In full impl: update values.energy
-            }}
           />
           <span className="pfc-value">{energy.toFixed(1)}</span>
         </div>
@@ -80,19 +75,14 @@ export default function ParticleField({ values = {}, playing = true, speed = 1 }
             max={5}
             step={0.1}
             value={size}
-            onChange={(e) => {
-              // In full impl: update values.size
-            }}
           />
           <span className="pfc-value">{size.toFixed(1)}</span>
         </div>
         <div className="pfc-control-group">
           <span className="pfc-control-label">Glow</span>
-          <select className="pfc-glow-select" onChange={(e) => {
-            // In full impl: update values.glow
-          }}>
-            <option value="true" {(glow && 'selected') || null}>On</option>
-            <option value="false" {(!glow && 'selected') || null}>Off</option>
+          <select className="pfc-glow-select">
+            <option value="true">On</option>
+            <option value="false">Off</option>
           </select>
         </div>
         <div className="pfc-control-group">
