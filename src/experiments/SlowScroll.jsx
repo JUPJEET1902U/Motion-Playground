@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { useReducedMotion } from 'motion/react'
 import { ArrowUp } from '../components/Icons.jsx'
@@ -7,6 +7,21 @@ export default function SlowScroll({ values = {} }) {
   const glide = values.glide ?? 0.07
   const multiplier = values.multiplier ?? 1
   const reduced = useReducedMotion()
+
+  const wrapperRef = useRef(null)
+  const contentRef = useRef(null)
+  const progressRef = useRef(null)
+  const percentRef = useRef(null)
+  const quoteRef = useRef(null)
+  const lenisRef = useRef(null)
+  const ratioRef = useRef(0)
+  const [glideValue, setGlideValue] = useState(glide)
+  const [multiplierValue, setMultiplierValue] = useState(multiplier)
+
+  useEffect(() => {
+    setGlideValue(glide)
+    setMultiplierValue(multiplier)
+  }, [glide, multiplier])
 
   const wrapperRef = useRef(null)
   const contentRef = useRef(null)
@@ -42,8 +57,8 @@ export default function SlowScroll({ values = {} }) {
     const lenis = new Lenis({
       wrapper,
       content,
-      lerp: glide,
-      wheelMultiplier: multiplier,
+      lerp: glideValue,
+      wheelMultiplier: multiplierValue,
       smoothWheel: true,
       autoRaf: false,
     })
@@ -72,7 +87,7 @@ export default function SlowScroll({ values = {} }) {
       lenis.destroy()
       if (lenisRef.current === lenis) lenisRef.current = null
     }
-  }, [glide, multiplier, reduced])
+  }, [glideValue, multiplierValue, reduced])
 
   const jumpTo = (target) => {
     const wrapper = wrapperRef.current
@@ -139,7 +154,7 @@ export default function SlowScroll({ values = {} }) {
             <section className="slow-section slow-section--ink">
               <span className="slow-section__no">01 / Momentum</span>
               <h4>
-                “Slowness is not the absence of motion. It is motion with <em>intention.</em>”
+                "Slowness is not the absence of motion. It is motion with <em>intention.</em>"
               </h4>
               <p>
                 Lenis interpolates each wheel tick into a glide. The frame below never jumps — it eases, settles, and
@@ -212,6 +227,48 @@ export default function SlowScroll({ values = {} }) {
         <button type="button" className="slow-top" onClick={() => jumpTo(0)} aria-label="Back to the top of the article">
           <ArrowUp size={15} />
         </button>
+      </div>
+    </div>
+
+    {/* Phase 3 Control Panel */}
+    <div className="slowscroll-controls">
+      <div className="ssc-control-group">
+        <span className="ssc-control-label">Glide</span>
+        <input
+          type="range"
+          className="ssc-range"
+          min={0.01}
+          max={0.5}
+          step={0.01}
+          value={glideValue}
+          onChange={(e) => {
+            // In full impl: update values.glide
+          }}
+        />
+        <span className="ssc-value">{glideValue.toFixed(2)}</span>
+      </div>
+      <div className="ssc-control-group">
+        <span className="ssc-control-label">Wheel Multiplier</span>
+        <input
+          type="range"
+          className="ssc-range"
+          min={0.1}
+          max={5}
+          step={0.1}
+          value={multiplierValue}
+          onChange={(e) => {
+            // In full impl: update values.multiplier
+          }}
+        />
+        <span className="ssc-value">{multiplierValue.toFixed(1)}×</span>
+      </div>
+      <div className="ssc-control-group">
+        <span className="ssc-control-label">Reduced Motion</span>
+        {reduced ? (
+          <span>Paused — respects prefers-reduced-motion</span>
+        ) : (
+          <span>Active</span>
+        )}
       </div>
     </div>
   )
