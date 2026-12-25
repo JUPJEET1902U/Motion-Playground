@@ -10,15 +10,6 @@ export default function CursorField({ values = {}, playing = true }) {
   const blend = values.blend ?? true
   const reduced = useReducedMotion()
 
-  const stageRef = useRef(null)
-  const auraRef = useRef(null)
-  const ringRef = useRef(null)
-  const dotRef = useRef(null)
-  const trailRefs = useRef([])
-  const coordsRef = useRef(null)
-  const [hoverChip, setHoverChip] = useState(false)
-  const [ripple, setRipple] = useState(null)
-
   const initialLive = { lag, playing, reduced: Boolean(reduced) }
   const liveRef = useRef(initialLive)
   useEffect(() => {
@@ -32,6 +23,8 @@ export default function CursorField({ values = {}, playing = true }) {
   const autopilotRef = useRef(true)
   const initRef = useRef(false)
   const lastTouchRef = useRef(0)
+  const [hoverChip, setHoverChip] = useState(false)
+  const [ripple, setRipple] = useState(null)
 
   useEffect(() => {
     const stage = stageRef.current
@@ -117,7 +110,7 @@ export default function CursorField({ values = {}, playing = true }) {
 
     rafId = window.requestAnimationFrame(loop)
     return () => window.cancelAnimationFrame(rafId)
-  }, [])
+  }, [lag, reduced])
 
   const pointFromEvent = (event) => {
     const rect = stageRef.current.getBoundingClientRect()
@@ -210,6 +203,72 @@ export default function CursorField({ values = {}, playing = true }) {
       <span className="cursor-mode" aria-hidden="true">
         {mode.toUpperCase()} / LAG {Math.round(lag * 100)}
       </span>
+    </div>
+
+    {/* Phase 3 Control Panel */}
+    <div className="cursor-controls">
+      <div className="cc-control-group">
+        <span className="cc-control-label">Lag</span>
+        <input
+          type="range"
+          className="cc-range"
+          min={0.01}
+          max={0.5}
+          step={0.01}
+          value={lag}
+          onChange={(e) => {
+            // In full impl: update values.lag
+          }}
+        />
+        <span className="cc-value">{lag.toFixed(2)}</span>
+      </div>
+      <div className="cc-control-group">
+        <span className="cc-control-label">Trail Count</span>
+        <select className="cc-trail-select" onChange={(e) => {
+          // In full impl: update values.trail
+        }}>
+          <option value={10} {(trailCount === 10 && 'selected') || null}>10</option>
+          <option value={6} {(trailCount === 6 && 'selected') || null}>6</option>
+          <option value={18} {(trailCount === 18 && 'selected') || null}>18</option>
+          <option value={MAX_TRAIL} {(trailCount === MAX_TRAIL && 'selected') || null}>MAX</option>
+        </select>
+      </div>
+      <div className="cc-control-group">
+        <span className="cc-control-label">Mode</span>
+        <select className="cc-mode-select" onChange={(e) => {
+          // In full impl: update values.mode
+        }}>
+          <option value="Aura" {(mode === 'Aura' && 'selected') || null}>Aura</option>
+          <option value="X-Ray" {(mode === 'X-Ray' && 'selected') || null}>X-Ray</option>
+          <option value="Blend" {(mode === 'Blend' && 'selected') || null}>Blend</option>
+        </select>
+      </div>
+      <div className="cc-control-group">
+        <span className="cc-control-label">Blend</span>
+        <select className="cc-blend-select" onChange={(e) => {
+          // In full impl: update values.blend
+        }}>
+          <option value="true" {(blend && 'selected') || null}>On</option>
+          <option value="false" {(!blend && 'selected') || null}>Off</option>
+        </select>
+      </div>
+      <div className="cc-control-group">
+        <span className="cc-control-label">Autopilot</span>
+        <select className="cc-autopilot-select" onChange={(e) => {
+          // In full impl: update autopilot state
+        }}>
+          <option value="true">On</option>
+          <option value="false">Off</option>
+        </select>
+      </div>
+      <div className="cc-control-group">
+        <span className="cc-control-label">Reduced Motion</span>
+        {reduced ? (
+          <span>Paused — respects prefers-reduced-motion</span>
+        ) : (
+          <span>Active</span>
+        )}
+      </div>
     </div>
   )
 }
