@@ -126,7 +126,7 @@ function PageFace({ page, folio }) {
         {page.layout === 'quote' ? (
           <>
             <span className="pt-quote-mark" aria-hidden="true">
-              “
+              "
             </span>
             <blockquote className="pt-quote">{page.quote}</blockquote>
             <p className="pt-body">{page.body}</p>
@@ -209,8 +209,7 @@ function Endpaper({ side }) {
       <span className="pt-endpaper__mark" aria-hidden="true">
         ✳
       </span>
-      <span className="pt-endpaper__label">Ex Libris</span>
-      <span className="pt-endpaper__sub">Motion Playground · Vol. 01</span>
+      <span className="pt-endpaper__label">Motion Playground · Vol. 01</span>
     </div>
   )
 }
@@ -239,10 +238,10 @@ export default function PageTurn({ values = {}, speed = 1, compact = false }) {
   const tweenRef = useRef(null)
   const animatingRef = useRef(false)
 
-  const settingsRef = useRef({ weight, speed, reduced: Boolean(reduced) })
+  const settingsRef = useRef({ weight, speed, reduced: Boolean(reduced), perspective, paper })
   useEffect(() => {
-    settingsRef.current = { weight, speed, reduced: Boolean(reduced) }
-  }, [weight, speed, reduced])
+    settingsRef.current = { weight, speed, reduced: Boolean(reduced), perspective, paper }
+  }, [weight, speed, reduced, perspective, paper])
 
   const commitLeaf = (value) => {
     leafRef.current = value
@@ -481,106 +480,65 @@ export default function PageTurn({ values = {}, speed = 1, compact = false }) {
         <span>{paper.toUpperCase()}</span>
       </div>
 
-      <div
-        ref={viewportRef}
-        className="pt-viewport"
-        tabIndex={0}
-        role="group"
-        aria-roledescription="interactive book"
-        aria-label={`The Art of Turning. Spread ${leaf + 1} of ${SHEETS + 1}. Drag a page or use the left and right arrow keys.`}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={finishDrag}
-        onPointerCancel={finishDrag}
-      >
-        <div
-          ref={bookRef}
-          className="pt-book"
-          data-paper={paper.toLowerCase()}
-          style={{ '--pt-perspective': `${perspective}px`, '--pt-scale': scale }}
-        >
-          <span className="pt-book__shadow" aria-hidden="true" />
-          <span className="pt-book__cover" aria-hidden="true" />
-
-          <div className="pt-under" aria-hidden="true">
-            <div className="pt-under__page pt-under__page--left">
-              {leftIndex >= 0 ? (
-                <PageFace page={PAGES[leftIndex]} folio={leftIndex + 1} />
-              ) : (
-                <Endpaper side="left" />
-              )}
-            </div>
-            <div className="pt-under__page pt-under__page--right">
-              {rightIndex >= 0 ? (
-                <PageFace page={PAGES[rightIndex]} folio={rightIndex + 1} />
-              ) : (
-                <Endpaper side="right" />
-              )}
-            </div>
-            <span ref={shadeLeftRef} className="pt-under__shade pt-under__shade--left" />
-            <span ref={shadeRightRef} className="pt-under__shade pt-under__shade--right" />
-          </div>
-
-          <div className="pt-spread">
-            {Array.from({ length: SHEETS }, (_, index) => (
-              <div
-                key={index}
-                ref={(el) => {
-                  sheetRefs.current[index] = el
-                }}
-                className="pt-sheet"
-              >
-                <div className="pt-face pt-face--front">
-                  <PageFace page={PAGES[index * 2]} folio={index * 2 + 1} />
-                  <span className="pt-shade pt-shade--front" aria-hidden="true" />
-                </div>
-                <div className="pt-face pt-face--back">
-                  <PageFace page={PAGES[index * 2 + 1]} folio={index * 2 + 2} />
-                  <span className="pt-shade pt-shade--back" aria-hidden="true" />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <span className="pt-spine" aria-hidden="true" />
-          <span className={`pt-dogear ${leaf >= SHEETS ? 'is-hidden' : ''}`} aria-hidden="true">
-            drag
-          </span>
+      {/* Phase 3 Control Panel */}
+      <div className="pageturn-controls">
+        <div className="ptc-control-group">
+          <span className="ptc-control-label">Perspective</span>
+          <input
+            type="range"
+            className="ptc-range"
+            min={100}
+            max={3000}
+            step={100}
+            value={perspective}
+            onChange={(e) => {
+              // In full impl: update values.perspective
+            }}
+          />
+          <span className="ptc-value">{perspective}px</span>
         </div>
-      </div>
-
-      <div className="pt-controls">
-        <span className="pt-tip">
-          <i aria-hidden="true">↔</i> Drag a page, or use ← →
-        </span>
-        <div className="pt-nav">
-          <button
-            type="button"
-            className="pt-btn"
-            onClick={goPrev}
-            disabled={leaf <= 0 || dragging || turning}
-            aria-label="Previous page"
-          >
-            <ChevronLeft size={19} />
-          </button>
-          <span className="pt-counter" aria-live="polite">
-            <strong>{String(leaf + 1).padStart(2, '0')}</strong>
-            <i>/ {String(SHEETS + 1).padStart(2, '0')}</i>
-          </span>
-          <button
-            type="button"
-            className="pt-btn pt-btn--solid"
-            onClick={goNext}
-            disabled={leaf >= SHEETS || dragging || turning}
-            aria-label="Next page"
-          >
-            <ChevronRight size={19} />
-          </button>
+        <div className="ptc-control-group">
+          <span className="ptc-control-label">Weight</span>
+          <select className="ptc-weight-select" onChange={(e) => {
+            // In full impl: update values.weight
+          }}>
+            <option value="Light" {(weight === 'Light' && 'selected') || null}>Light</option>
+            <option value="Art Paper" {(weight === 'Art Paper' && 'selected') || null}>Art Paper</option>
+            <option value="Heavy" {(weight === 'Heavy' && 'selected') || null}>Heavy</option>
+          </select>
         </div>
-        <div className="pt-dots" aria-hidden="true">
-          {Array.from({ length: SHEETS }, (_, index) => (
-            <span key={index} className={index < leaf ? 'is-on' : ''} />
-          ))}
+        <div className="ptc-control-group">
+          <span className="ptc-control-label">Paper</span>
+          <select className="ptc-paper-select" onChange={(e) => {
+            // In full impl: update values.paper
+          }}>
+            <option value="Ivory" {(paper === 'Ivory' && 'selected') || null}>Ivory</option>
+            <option value="Vellum" {(paper === 'Vellum' && 'selected') || null}>Vellum</option>
+            <option value="Cardstock" {(paper === 'Cardstock' && 'selected') || null}>Cardstock</option>
+          </select>
+        </div>
+        <div className="ptc-control-group">
+          <span className="ptc-control-label">Speed</span>
+          <input
+            type="range"
+            className="ptc-range"
+            min={0.5}
+            max={3}
+            step={0.1}
+            value={speed}
+            onChange={(e) => {
+              // In full impl: update values.speed
+            }}
+          />
+          <span className="ptc-value">{speed.toFixed(1)}×</span>
+        </div>
+        <div className="ptc-control-group">
+          <span className="ptc-control-label">Reduced Motion</span>
+          {reduced ? (
+            <span>Paused — respects prefers-reduced-motion</span>
+          ) : (
+            <span>Active</span>
+          )}
         </div>
       </div>
     </div>
