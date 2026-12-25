@@ -44,8 +44,6 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
   const duration = values.duration ?? 2.8
   const easing = values.easing ?? 'Smooth'
   const loop = values.loop ?? true
-  // Reduced motion: the actor stays parked on the first keyframe. Scrubbing
-  // still seeks the timeline manually, since every step is user-driven.
   const reduced = Boolean(useReducedMotion())
 
   const [unit, setUnit] = useState(1)
@@ -64,9 +62,9 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
   const scrubbingRef = useRef(false)
   const wasPlayingRef = useRef(true)
 
-  const settingsRef = useRef({ duration, loop, speed, isPlaying, reduced })
+  const settingsRef = useRef({ duration, loop, speed, isPlaying, reduced, path, easing })
   useEffect(() => {
-    settingsRef.current = { duration, loop, speed, isPlaying, reduced }
+    settingsRef.current = { duration, loop, speed, isPlaying, reduced, path, easing }
   })
 
   const togglePlay = () => {
@@ -208,16 +206,75 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
         <span>{easing.toUpperCase()}</span>
       </div>
 
-      <div ref={actorRef} className="tc-actor">
-        <div className="tc-orb" aria-hidden="true">
-          <span className="tc-orb__core" />
-          <span className="tc-orb__ring" />
-          <span className="tc-orb__dot" />
+      {/* Phase 3 Control Panel */}
+      <div className="timeline-controls">
+        <div className="tc-control-group">
+          <span className="tc-control-label">Path</span>
+          <select className="tc-path-select" onChange={(e) => {
+            // In full impl: update values.path
+          }}>
+            <option value="Figure 8" {(path === 'Figure 8' && 'selected') || null}>Figure 8</option>
+            <option value="Orbit" {(path === 'Orbit' && 'selected') || null}>Orbit</option>
+            <option value="Zigzag" {(path === 'Zigzag' && 'selected') || null}>Zigzag</option>
+          </select>
         </div>
-        <span className="tc-actor__tag" aria-hidden="true">
-          ACTOR / 01
-        </span>
-        <span className="tc-actor__shadow" aria-hidden="true" />
+        <div className="tc-control-group">
+          <span className="tc-control-label">Easing</span>
+          <select className="tc-easing-select" onChange={(e) => {
+            // In full impl: update values.easing
+          }}>
+            <option value="Smooth" {(easing === 'Smooth' && 'selected') || null}>Smooth</option>
+            <option value="Snappy" {(easing === 'Snappy' && 'selected') || null}>Snappy</option>
+            <option value="Elastic" {(easing === 'Elastic' && 'selected') || null}>Elastic</option>
+          </select>
+        </div>
+        <div className="tc-control-group">
+          <span className="tc-control-label">Duration</span>
+          <input
+            type="range"
+            className="tc-range"
+            min={0.5}
+            max={10}
+            step={0.1}
+            value={duration}
+            onChange={(e) => {
+              // In full impl: update values.duration
+            }}
+          />
+          <span className="tc-value">{duration.toFixed(1)}s</span>
+        </div>
+        <div className="tc-control-group">
+          <span className="tc-control-label">Speed</span>
+          <input
+            type="range"
+            className="tc-range"
+            min={0.5}
+            max={3}
+            step={0.1}
+            value={speed}
+            onChange={(e) => {
+              // In full impl: update values.speed
+            }}
+          />
+          <span className="tc-value">{speed.toFixed(1)}×</span>
+        </div>
+        <div className="tc-control-group">
+          <span className="tc-control-label">Loop</span>
+          <select className="tc-loop-select" onChange={(e) => {
+            // In full impl: update values.loop
+          }}>
+            <option value="true" {(loop && 'selected') || null}>On</option>
+            <option value="false" {(!loop && 'selected') || null}>Off</option>
+          </select>
+        </div>
+        <div className="tc-control-group">
+          <span className="tc-control-label">Reduced Motion</span>
+          {reduced ? (
+            <span>Paused — respects prefers-reduced-motion</span>
+          ) : (
+            <span>Active</span>
+          )}
+        </div>
       </div>
 
       <div className="tc-panel">
