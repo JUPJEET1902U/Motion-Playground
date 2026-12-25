@@ -1,0 +1,16 @@
+﻿import { connect } from './cdp.mjs'
+import { clickControlButton, stageIntoView } from './lib.mjs'
+const cdp = await connect({ preferUrl: 'localhost:5173' })
+await cdp.setViewport(1440, 900)
+await cdp.navigate(`http://localhost:5173/?t=${Date.now()}#/lab/magnetic-buttons`, { settle: 1500 })
+await stageIntoView(cdp, 500)
+await clickControlButton(cdp, 'Show field rings', null)
+console.log('after toggle', await cdp.evaluate(`(() => { const c = document.querySelector('.ctl--toggle'); return { html: c.outerHTML.slice(0, 300), checked: c.getAttribute('aria-checked'), hud: document.querySelector('.mag-hud--left').textContent.replace(/\\s+/g,' ') } })()`))
+const p = await cdp.evaluate(`(() => { const r = document.querySelector('.mag-pill').getBoundingClientRect(); const s = document.querySelector('.exp-magnetic').getBoundingClientRect(); return { x: r.x + r.width/2, y: r.y + r.height/2, top: s.top, left: s.left } })()`)
+console.log('pill', p)
+await cdp.mouse('mouseMoved', p.x, p.y + 120)
+await cdp.wait(100)
+await cdp.mouse('mouseMoved', p.x + 30, p.y)
+await cdp.wait(400)
+console.log('near?', await cdp.evaluate(`(() => { const exp = document.querySelector('.exp-magnetic'); return { cls: exp.className, caption: document.querySelector('.mag-caption').textContent } })()`))
+cdp.close()

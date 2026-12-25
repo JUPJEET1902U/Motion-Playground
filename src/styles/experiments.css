@@ -1,0 +1,593 @@
+/* ==========================================================================
+   Experiments shared base + 01 Magnetic Buttons + 02 Orbital Object
+   ========================================================================== */
+
+.stage-wrap,
+.bento__stage {
+  container-type: inline-size;
+}
+
+.exp {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.exp button {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+/* ==========================================================================
+   01 — Magnetic Buttons
+   ========================================================================== */
+
+.exp-magnetic {
+  --mx: 50%;
+  --my: 48%;
+  --field-radius: 150px;
+  background: radial-gradient(90% 90% at 50% 46%, #12151d 0%, #090b0f 62%, #07080a 100%);
+}
+
+.mag-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(244, 241, 234, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 8%, transparent 72%);
+  mask-image: radial-gradient(circle at 50% 48%, #000 8%, transparent 72%);
+  pointer-events: none;
+}
+
+.mag-glow {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(215, 255, 95, 0.17), rgba(138, 120, 255, 0.09) 46%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.exp-magnetic.is-field .mag-glow {
+  opacity: 1;
+}
+
+.mag-field {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  z-index: 1;
+  width: calc(var(--field-radius) * 2);
+  height: calc(var(--field-radius) * 2);
+  transform: translate(-50%, -50%) scale(0.84);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out), transform 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.exp-magnetic.is-field .mag-field {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.mag-field__ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(215, 255, 95, 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.mag-field__ring--outer {
+  width: 100%;
+  height: 100%;
+  border-style: dashed;
+  animation: mag-spin 44s linear infinite;
+}
+
+.mag-field__ring--mid {
+  width: 66%;
+  height: 66%;
+  border-color: rgba(244, 241, 234, 0.16);
+  animation: mag-spin 28s linear infinite reverse;
+}
+
+.mag-field__ring--inner {
+  width: 33%;
+  height: 33%;
+  border-color: rgba(215, 255, 95, 0.5);
+  box-shadow: inset 0 0 26px rgba(215, 255, 95, 0.16);
+}
+
+.mag-field__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 22px rgba(215, 255, 95, 0.95);
+}
+
+@keyframes mag-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.mag-hud {
+  position: absolute;
+  top: 20px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.mag-hud--left {
+  left: 22px;
+}
+
+.mag-hud--right {
+  right: 22px;
+}
+
+.mag-hud span + span::before {
+  content: '·';
+  margin-right: 9px;
+  color: rgba(244, 241, 234, 0.25);
+}
+
+.mag-hud span:first-child {
+  color: var(--ink-2);
+}
+
+.mag-hud--left span:first-child {
+  color: var(--lime);
+}
+
+.mag-center {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.mag-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(66%, 330px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 241, 234, 0.07);
+  transform: translate(-50%, -50%);
+  animation: mag-spin 30s linear infinite;
+  pointer-events: none;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.mag-orbit::before {
+  content: '';
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  border: 1px dashed rgba(244, 241, 234, 0.1);
+}
+
+.mag-orbit span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mag-orbit span:nth-child(1) {
+  top: -4px;
+  left: 50%;
+  background: var(--coral);
+  box-shadow: 0 0 14px rgba(255, 107, 74, 0.9);
+}
+
+.mag-orbit span:nth-child(2) {
+  right: 9%;
+  bottom: 17%;
+  background: var(--lime);
+  box-shadow: 0 0 14px rgba(215, 255, 95, 0.9);
+}
+
+.mag-orbit span:nth-child(3) {
+  left: 4%;
+  top: 34%;
+  width: 5px;
+  height: 5px;
+  background: var(--violet);
+  box-shadow: 0 0 12px rgba(138, 120, 255, 0.9);
+}
+
+.exp-magnetic.is-near .mag-orbit {
+  border-color: rgba(215, 255, 95, 0.3);
+  box-shadow: 0 0 60px -12px rgba(215, 255, 95, 0.25), inset 0 0 50px -20px rgba(215, 255, 95, 0.2);
+}
+
+.mag-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  height: 66px;
+  padding: 0 12px 0 30px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8ff92 0%, var(--lime) 55%, #c4ef46 100%);
+  color: var(--lime-ink);
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform;
+  box-shadow: 0 24px 50px -18px rgba(215, 255, 95, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -2px 0 rgba(90, 120, 10, 0.25);
+  transition: box-shadow 0.4s ease;
+}
+
+.mag-pill:hover {
+  box-shadow: 0 28px 60px -16px rgba(215, 255, 95, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -2px 0 rgba(90, 120, 10, 0.25);
+}
+
+.mag-pill__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  will-change: transform;
+}
+
+.mag-pill__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0b0e06;
+  color: var(--lime);
+}
+
+.mag-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--lime);
+  pointer-events: none;
+  animation: mag-pulse 0.75s var(--ease-out) forwards;
+}
+
+@keyframes mag-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.mag-caption {
+  position: relative;
+  z-index: 2;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.mag-foot {
+  position: absolute;
+  bottom: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.mag-foot--left {
+  left: 22px;
+}
+
+.mag-foot--right {
+  right: 22px;
+}
+
+.mag-satellite {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(244, 241, 234, 0.3);
+}
+
+.mag-satellite:nth-child(2) {
+  background: var(--lime);
+  box-shadow: 0 0 8px rgba(215, 255, 95, 0.8);
+}
+
+@container (max-width: 520px) {
+  .exp-magnetic .mag-hud {
+    top: 15px;
+    font-size: 0.53rem;
+    gap: 6px;
+  }
+
+  .exp-magnetic .mag-hud--left {
+    left: 15px;
+  }
+
+  .exp-magnetic .mag-hud--right {
+    right: 15px;
+  }
+
+  .exp-magnetic .mag-hud span + span::before {
+    margin-right: 6px;
+  }
+
+  .exp-magnetic .mag-foot--left {
+    left: 15px;
+    bottom: 14px;
+    font-size: 0.53rem;
+  }
+
+  .exp-magnetic .mag-foot--right {
+    display: none;
+  }
+
+  .exp-magnetic .mag-pill {
+    height: 58px;
+    padding: 0 10px 0 24px;
+    font-size: 0.96rem;
+  }
+
+  .exp-magnetic .mag-pill__icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ==========================================================================
+   02 — Orbital Object (Three.js)
+   ========================================================================== */
+
+.exp-orbital {
+  background: transparent;
+}
+
+.orbital__halo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(closest-side at 50% 48%, rgba(138, 120, 255, 0.24), rgba(111, 227, 255, 0.06) 52%, transparent 74%);
+  pointer-events: none;
+}
+
+.orbital__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: linear-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 6%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 48%, #000 6%, transparent 70%);
+  pointer-events: none;
+}
+
+.orbital__floor {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 11%;
+  z-index: 0;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(111, 227, 255, 0.22), transparent);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.orbital-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.orbital-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.orbital-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.orbital-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, rgba(138, 120, 255, 0.3), transparent 60%);
+}
+
+.orbital-fallback span {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e6ff9a, #8a78ff 60%, #1a1533);
+  box-shadow: 0 0 80px rgba(138, 120, 255, 0.6);
+}
+
+.orbital__hud {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.orbital__hud--tl {
+  top: 20px;
+  left: 22px;
+  color: var(--ink-2);
+}
+
+.orbital__hud--tl i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 12px rgba(215, 255, 95, 0.9);
+  animation: orbital-blink 2s ease-in-out infinite;
+}
+
+@keyframes orbital-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.orbital__hud--tr {
+  top: 20px;
+  right: 22px;
+}
+
+.orbital__hud--bl {
+  bottom: 20px;
+  left: 22px;
+}
+
+.orbital__hud--bl span:last-child {
+  color: var(--lime);
+}
+
+.orbital__hud span + span::before {
+  content: '·';
+  margin-right: 9px;
+  color: rgba(244, 241, 234, 0.28);
+}
+
+.orbital__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 15px 6px 7px;
+  border: 1px solid rgba(244, 241, 234, 0.13);
+  border-radius: 999px;
+  background: rgba(7, 8, 10, 0.56);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.orbital__hint-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(215, 255, 95, 0.14);
+  color: var(--lime);
+}
+
+.exp-orbital.is-compact .orbital__hud,
+.exp-orbital.is-compact .orbital__hint {
+  display: none;
+}
+
+@container (max-width: 540px) {
+  .exp-orbital .orbital__hint {
+    display: none;
+  }
+
+  .exp-orbital .orbital__hud {
+    font-size: 0.53rem;
+    gap: 6px;
+    top: 15px;
+    bottom: 15px;
+  }
+
+  .exp-orbital .orbital__hud--tl,
+  .exp-orbital .orbital__hud--bl {
+    left: 15px;
+  }
+
+  .exp-orbital .orbital__hud--tr {
+    right: 15px;
+  }
+
+  .exp-orbital .orbital__hud--bl {
+    display: none;
+  }
+}

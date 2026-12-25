@@ -1,0 +1,3 @@
+/* App-level styles are split by concern and imported from App.jsx:
+   index.css (tokens/base), styles/shell.css, styles/home.css, styles/lab.css,
+   and styles/experiments*.css. */
