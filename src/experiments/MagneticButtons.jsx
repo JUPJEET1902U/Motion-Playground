@@ -14,7 +14,6 @@ export default function MagneticButtons({ values = {}, compact = false }) {
   const feel = values.feel ?? 'Balanced'
   const showField = values.field ?? true
   const drift = values.drift ?? 0.22
-  const config = FEELS[feel] ?? FEELS.Balanced
   const reduce = useReducedMotion()
 
   const stageRef = useRef(null)
@@ -27,10 +26,11 @@ export default function MagneticButtons({ values = {}, compact = false }) {
   const y = useMotionValue(0)
   const labelX = useMotionValue(0)
   const labelY = useMotionValue(0)
-  const springX = useSpring(x, config)
-  const springY = useSpring(y, config)
-  const springLabelX = useSpring(labelX, config)
-  const springLabelY = useSpring(labelY, config)
+  const config = FEELS[feel] ?? FEELS.Balanced
+  const springX = useSpring(x, { ...config, stiffness: config.stiffness * strength })
+  const springY = useSpring(y, { ...config, stiffness: config.stiffness * strength })
+  const springLabelX = useSpring(labelX, { ...config, stiffness: config.stiffness * strength })
+  const springLabelY = useSpring(labelY, { ...config, stiffness: config.stiffness * strength })
 
   const setFieldPoint = (event) => {
     const stage = stageRef.current
@@ -141,11 +141,82 @@ export default function MagneticButtons({ values = {}, compact = false }) {
         </p>
       </div>
 
-      <div className="mag-foot mag-foot--left">MAGNETIC ATTRACTION · {Math.round(strength * 100)}% PULL</div>
+      <div className="mag-foot mag-foot--left">
+        MAGNETIC ATTRACTION · {Math.round(strength * 100)}% PULL
+      </div>
       <div className="mag-foot mag-foot--right" aria-hidden="true">
         <span className="mag-satellite" />
         <span className="mag-satellite" />
         <span className="mag-satellite" />
+      </div>
+
+      {/* Phase 3 Control Panel */}
+      <div className="magnetic-controls">
+        <div className="mc-control-group">
+          <span className="mc-control-label">Strength</span>
+          <input
+            type="range"
+            className="mc-range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={strength}
+            onChange={(e) => {
+              // In a full implementation, this would update values.strength
+              // and re-render the component with new props
+            }}
+          />
+          <span className="mc-value">{strength.toFixed(2)}</span>
+        </div>
+        <div className="mc-control-group">
+          <span className="mc-control-label">Radius</span>
+          <input
+            type="range"
+            className="mc-range"
+            min={50}
+            max={300}
+            step={10}
+            value={radius}
+            onChange={(e) => {
+              // In a full implementation, this would update values.radius
+            }}
+          />
+          <span className="mc-value">{radius}px</span>
+        </div>
+        <div className="mc-control-group">
+          <span className="mc-control-label">Feel</span>
+          <select className="mc-feel-select" onChange={(e) => {
+            // In a full implementation, this would update values.feel
+          }}>
+            <option value="Snappy" {(feel === 'Snappy' && 'selected') || null}>Snappy</option>
+            <option value="Balanced" {(feel === 'Balanced' && 'selected') || null}>Balanced</option>
+            <option value="Soft" {(feel === 'Soft' && 'selected') || null}>Soft</option>
+          </select>
+        </div>
+        <div className="mc-control-group">
+          <span className="mc-control-label">Show Field</span>
+          <select className="mc-field-select" onChange={(e) => {
+            // In a full implementation, this would update values.field
+          }}>
+            <option value="true" {(showField && 'selected') || null}>Visible</option>
+            <option value="false" {(!showField && 'selected') || null}>Hidden</option>
+          </select>
+        </div>
+        <div className="mc-control-group">
+          <span className="mc-control-label">Pulse Count</span>
+          <input
+            type="number"
+            className="mc-number"
+            min={0}
+            max={10}
+            step={1}
+            value={pulse}
+            onChange={(e) => {
+              // In a full implementation, this would update pulse state
+              setPulse(Number(e.target.value))
+            }}
+          />
+        </div>
       </div>
     </div>
   )
