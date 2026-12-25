@@ -241,9 +241,6 @@ export default function SlowScroll({ values = {} }) {
           max={0.5}
           step={0.01}
           value={glideValue}
-          onChange={(e) => {
-            // In full impl: update values.glide
-          }}
         />
         <span className="ssc-value">{glideValue.toFixed(2)}</span>
       </div>
@@ -256,9 +253,6 @@ export default function SlowScroll({ values = {} }) {
           max={5}
           step={0.1}
           value={multiplierValue}
-          onChange={(e) => {
-            // In full impl: update values.multiplier
-          }}
         />
         <span className="ssc-value">{multiplierValue.toFixed(1)}×</span>
       </div>

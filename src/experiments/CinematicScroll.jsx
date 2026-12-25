@@ -69,23 +69,6 @@ function PanelArt({ id }) {
       </div>
     )
   }
-  if (id === 'bloom') {
-    return (
-      <div className="cine-art cine-art--bloom" aria-hidden="true">
-        <span className="cine-bloom-glow" />
-        <svg className="cine-flower" viewBox="0 0 320 320">
-          <g fill="none" stroke="currentColor" strokeWidth="1.5">
-            <circle cx="160" cy="160" r="38" />
-            <circle cx="160" cy="160" r="88" opacity=".45" />
-            <circle cx="160" cy="160" r="134" opacity=".22" />
-            {[0, 30, 60, 90, 120, 150].map((angle) => (
-              <ellipse key={angle} cx="160" cy="160" rx="142" ry="46" transform={`rotate(${angle} 160 160)`} />
-            ))}
-          </g>
-        </svg>
-      </div>
-    )
-  }
   return (
     <div className="cine-art cine-art--paper" aria-hidden="true">
       <span className="cine-paper-disc" />
@@ -219,12 +202,10 @@ export default function CinematicScroll({ values = {} }) {
     <div className="cinematic-controls">
       <div className="cc-control-group">
         <span className="cc-control-label">Pace</span>
-        <select className="cc-pace-select" onChange={(e) => {
-          // In full impl: update values.pace
-        }}>
-          <option value="Brisk" {(pace === 'Brisk' && 'selected') || null}>Brisk</option>
-          <option value="Balanced" {(pace === 'Balanced' && 'selected') || null}>Balanced</option>
-          <option value="Slow" {(pace === 'Slow' && 'selected') || null}>Slow</option>
+        <select className="cc-pace-select">
+          <option value="Brisk" {(pace === 'Brisk' ? 'selected' : null)}>Brisk</option>
+          <option value="Balanced" {(pace === 'Balanced' ? 'selected' : null)}>Balanced</option>
+          <option value="Slow" {(pace === 'Slow' ? 'selected' : null)}>Slow</option>
         </select>
       </div>
       <div className="cc-control-group">
@@ -236,19 +217,14 @@ export default function CinematicScroll({ values = {} }) {
           max={2}
           step={0.1}
           value={depth}
-          onChange={(e) => {
-            // In full impl: update values.depth
-          }}
         />
         <span className="cc-value">{depth.toFixed(2)}</span>
       </div>
       <div className="cc-control-group">
         <span className="cc-control-label">Vignette</span>
-        <select className="cc-vignette-select" onChange={(e) => {
-          // In full impl: update values.vignette
-        }}>
-          <option value="true" {(vignette && 'selected') || null}>On</option>
-          <option value="false" {(!vignette && 'selected') || null}>Off</option>
+        <select className="cc-vignette-select">
+          <option value="true" {(vignette && 'selected' : null)}>On</option>
+          <option value="false" {(!vignette && 'selected' : null)}>Off</option>
         </select>
       </div>
       <div className="cc-control-group">
