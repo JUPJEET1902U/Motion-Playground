@@ -351,6 +351,67 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
           </button>
         </div>
       </div>
+
+      {/* Phase 3 Control Panel */}
+      <div className="carddeck-controls">
+        <div className="cdc-control-group">
+          <span className="cdc-control-label">Layout</span>
+          <select className="cdc-layout-select" onChange={(e) => {
+            // In full impl: update values.layout
+          }}>
+            <option value="Stack" {(layout === 'Stack' && 'selected') || null}>Stack</option>
+            <option value="Fan" {(layout === 'Fan' && 'selected') || null}>Fan</option>
+            <option value="Tunnel" {(layout === 'Tunnel' && 'selected') || null}>Tunnel</option>
+          </select>
+        </div>
+        <div className="cdc-control-group">
+          <span className="cdc-control-label">Depth</span>
+          <input
+            type="range"
+            className="cdc-range"
+            min={50}
+            max={300}
+            step={10}
+            value={depth}
+            onChange={(e) => {
+              // In full impl: update values.depth
+            }}
+          />
+          <span className="cdc-value">{depth}px</span>
+        </div>
+        <div className="cdc-control-group">
+          <span className="cdc-control-label">Duration</span>
+          <input
+            type="range"
+            className="cdc-range"
+            min={0.1}
+            max={2}
+            step={0.1}
+            value={duration}
+            onChange={(e) => {
+              // In full impl: update values.duration
+            }}
+          />
+          <span className="cdc-value">{duration.toFixed(1)}S</span>
+        </div>
+        <div className="cdc-control-group">
+          <span className="cdc-control-label">Spin</span>
+          <select className="cdc-spin-select" onChange={(e) => {
+            // In full impl: update values.spin
+          }}>
+            <option value="true" {(spin && 'selected') || null}>On</option>
+            <option value="false" {(!spin && 'selected') || null}>Off</option>
+          </select>
+        </div>
+        <div className="cdc-control-group">
+          <span className="cdc-control-label">Reduced Motion</span>
+          {reduced ? (
+            <span>Paused — respects prefers-reduced-motion</span>
+          ) : (
+            <span>Active</span>
+          )}
+        </div>
+      </div>
     </div>
   )
 }
