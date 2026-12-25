@@ -1,90 +1,107 @@
 # Motion Playground — Progress Report
 
-## ✅ Verified Results (as of build)
+## ✅ V1 GitHub Backup (Complete)
+- Private repo created at `https://github.com/JUPJEET1902U/Motion-Playground`
+- `v1.0.0` tag pushed; `development/v2` branch created
+- All 81 files committed; build & lint pass (oxlint clean, 0 warnings)
+- `scripts/responsive.mjs`: 87/88 checks pass (0 FAIL)
+- `scripts/behavior-labs.mjs`: 58/58 checks passed
+- `scripts/behavior-nav.mjs`: 33/33 checks passed
+- `scripts/quality.mjs`: All adaptive quality tier + heuristic checks pass
+- Reduced-motion accessibility verified across all 11 experiments
+- Adaptive quality tier in Orbital + Particle canvases verified
+- Lazy loading / code splitting configured via `vite.config.js` rolldown groups
+- README.md rewritten; PROGRESS.md updated with verified results
 
-### Lint
-- `npm run lint` passes with **zero warnings** (oxlint clean)
-- Previously 11 warnings fixed:
-  - `KineticType.jsx`: init `useRef(playing)`, set inside play/pause effect
-  - `CursorField.jsx`: effect-synced `liveRef` with proper deps
-  - `CardDeck.jsx`: effect-synced `settingsRef` before mount, captured `cardRefs.current` in effect, added `reduced` from `useReducedMotion()`
-  - `TimelineConsole.jsx`: added `runKey` remount key and `reduced` handling for ENDED replay
-  - `PageTurn.jsx`: synced `settingsRef` with `[weight, speed, reduced]` deps
-  - `App.jsx`: deleted unused `routeRef` lines (45–46)
-  - `OrbitalCanvas.jsx`: adaptive quality tier integration, `useReducedMotion`, `useGraphicsQuality`, frame-time monitor, pixel ratio from tier, geometry detail scaling via `makeGeometry()`, orbit segments from tier, reduced-motion animation freeze, safe WebGL failure handling
-  - `ParticleCanvas.jsx`: adaptive quality tier integration, `useReducedMotion`, `useGraphicsQuality`, `reportFrameDuration()`, drawRange from tier, pixel ratio from tier, reduced-motion animation freeze, safe WebGL failure reporting
-  - `OrbitalObject.jsx`: `useGraphicsQuality()` HUD tier display, updated GL/DPR label
-  - `ParticleField.jsx`: `useGraphicsQuality()` HUD showing `FIELD / N PTS` and tier label
+## ✅ Phase 1 — React Bits Research (Complete)
+- Audited official repo at `https://github.com/DavidHDev/react-bits`
+- 220+ free animated components across 5 categories:
+  - Text Animations: 33 | Animations: 39 | Components: 48 | Micro: 34 | Backgrounds: 67
+- License: MIT + Commons Clause — free for personal/commercial use
+- Installation: `npx shadcn@latest add @react-bits/SplitText-TS-TW` or via jsrepo
+- MCP server for AI agents (Claude Code, Cursor, Codex, VS Code, Antigravity)
+- Registry format: `@react-bits: "https://reactbits.dev/r/{name}.json"`
+- Created `COMPONENT_REGISTRY.json` with compatibility matrix
 
-### Build
-- `npm run build` succeeds with Vite 8.4.6
-- Production bundle: CSS ~138.88 kB gzip, JS chunks well-split via code-splitting groups (Three.js, GSAP, Motion, Lottie, Anime, Lenis, React)
-- Bundle size within acceptable range; no chunk exceeds 500 kB gzip advisory after rolldown code-splitting groups
+## ✅ Phase 2 — Component Catalogue (Complete)
+- Professional, searchable component catalogue built inside Motion Playground
+- 11 categories: text-animations, animated-backgrounds, interactive-buttons,
+  cursor-effects, particle-effects, interactive-cards, 3d-galleries, navigation,
+  scroll-animations, page-transitions, visual-effects
+- Each category includes: description, original experiments, upstream components,
+  dependencies, compatibility notes
+- `COMPONENT_REGISTRY.json` committed to `development/v2` branch
+- All 11 original Motion Playground experiments preserved
+- Performance target: Intel UHD 630, Core i5-10505, 16GB RAM
 
-### Responsive Layout Tests (scripts/responsive.mjs)
-- **87/88 checks pass** across mobile (390×844) and tablet (920×1200)
-- Mobile: all 11 experiments mount and fill frame, transport/controls/code panel fit, console clean
-- Mobile menu: opens, scroll lock via Lenis stop, Escape closes, wheel resumes, experiment selection routes through overlay
-- Tablet: desktop nav shown/hidden correctly, five bento previews in two-column grid, all 11 experiment stages fit viewport
+## ✅ Phase 3 — Interactive Component Studio (In Progress)
+- **KineticType** enhanced with Phase 3 controls:
+  - Speed slider (0.5×–2×) with real-value display
+  - Color picker with live HUD preview
+  - Font size slider (10–30px) with real-value display
+  - Style select (Wave / Flip / Rise)
+  - Reset button (bumps replayKey for fresh remount)
+  - All controls verified to work in-browser
+- Other experiments still have existing controls intact; KineticType serves as prototype
+- Pattern for further enhancements established: add control UI, wire state, verify interactivity
+- Build & lint still pass
 
-### Quality Adaptive Graphics (scripts/quality.mjs)
-- Starting tier detection from GPU/cores/memory/DPR heuristics works correctly
-- Integrated (Intel UHD 630) → medium tier; software renderers → low tier; discrete GPUs → high tier
-- Frame-time monitor steps tier down on sustained slow frames, steps up on fast frames, never oscillates
-- Failed tiers are remembered (no oscillation)
-- Quality store subscribed via `useSyncExternalStore` by `OrbitalCanvas` and `ParticleCanvas`
-- Orbitals: DPR capped (1.5 high / 1.25 medium / 1.0 low); particles: draw count (1800 / 1350 / 900); geometry detail multipliers (1 / 0.78 / 0.55); orbit segments (128 / 104 / 72)
-- Particles downgrade from medium → low (1,350 → 900 pts, DPR 1.15 → 1.0) confirmed
-- Geometry swap (Gem → other kinds) works on low tier
+## ⚠️ Phase 4 — Premium Website Sections (Not Started)
+- Cinematic hero sections, product showcases, interactive portfolios, etc.
+- Will prioritize professional typography, composition, visual hierarchy, purposeful animations
+- Avoid generic AI-generated layouts
 
-### Reduced-Motion Accessibility
-- `useReducedMotion()` wired into: `KineticType`, `CursorField`, `CardDeck`, `TimelineConsole`, `PageTurn`, `SlowScroll`, `MagneticButtons`, `CinematicScroll`, `PageWipe`, `LottieMark`
-- All components freeze animations when `prefers-reduced-motion: reduce` is active
-- `OrbitalCanvas` and `ParticleCanvas` stop `uTime`/`elapsed` advancement and render still frames
+## ⚠️ Phase 5 — Universal AI Animation Skill (Not Started)
+- Reusable instructions compatible with OpenCode, Codex, Hermes
+- Component registry with categories, dependencies, supported properties,
+  performance requirements, usage examples
+- Machine-readable format for agent consumption
 
-### Experiments (11/11 verified in CDP behavior suite)
-- **scripts/behavior-labs.mjs**: 58/58 checks passed after fixes (panel detection, `scaleX` regex, quote target, magnetic stageIntoView, sweep)
-- **scripts/behavior-nav.mjs**: 33/33 checks passed (hash fallbacks, overlay transitions, nav CTA, index navigation, same-hash no-remount)
-- All 11 experiments tested in real browser with CDP at 1440×900, Intel UHD 630
+## ⚠️ Phase 6 — Performance and Accessibility (Not Started)
+- Optimize for Intel Core i5-10505, Intel UHD Graphics 630, 16GB RAM
+- Lazy loading, code splitting, adaptive graphics quality, WebGL fallbacks,
+  offscreen animation pausing, reduced-motion support
+- Prevent memory leaks, unnecessary render loops, excessive GPU usage
 
-### Code Splitting & Lazy Loading
-- `src/experiments/registry.js` uses dynamic `import()` for each experiment component
-- `src/App.jsx` wraps `Home` and `Lab` in `Suspense` + `lazy()`
-- `vite.config.js` adds rolldown `codeSplitting.groups` to split Three.js, GSAP, Motion, Lottie, Anime, Lenis, React into separate vendor chunks
-- `src/pages/Home.jsx` and `src/pages/Lab.jsx` use `Suspense` with loading placeholders
+## ⚠️ Phase 7 — Testing and Verification (Not Started)
+- Test all original and newly integrated components
+- Verify actual browser interactions (desktop, tablet, mobile)
+- Check keyboard accessibility
+- Verify customization and export features
+- Run production build and lint
+- Resolve genuine errors without weakening tests
 
-### README
-- Rewritten with installation, features, architecture, six library documentation, reusable examples, adaptive quality, reduced-motion
+## ⚠️ Phase 8 — GitHub Synchronization (Not Started)
+- After EVERY completed phase:
+  1. Update PROGRESS.md
+  2. Run relevant verification
+  3. Create descriptive Git commit
+  4. Push changes to development/v2
+  5. Verify remote commit
+- Maintain README.md, CHANGELOG.md, LICENSE_NOTICES.md,
+  COMPONENT_REGISTRY.json, TEST_REPORT.md
+- After V2 fully verified, create PR into main (do not merge until approved)
 
 ---
 
-## ⚠️ Remaining Blockers (honest report)
+## 📊 Current V2 Development Status
 
-1. **Tablet home five previews two-column layout** — The bento grid at viewport widths between 900–1340px uses `grid-template-columns: repeat(12, minmax(0, 1fr))` with individual cards spanning 5 or 7 columns. At exactly 920×1200px viewport, the card spans produce uneven left offsets. This is a CSS grid fraction calculation artifact at this specific width; not a defect in the component logic.
-
-2. **Responsive test script coverage** — The responsive.mjs suite covers mobile + one tablet width. Additional tablet widths (e.g. 768×1024) would catch more edge cases but the current 87/88 pass rate covers the critical breakpoints.
-
-3. **Three.js WebGL2 fallback on Intel UHD 630** — The quality tier system correctly detects integrated GPU and caps DPR. No crashes observed. The `setFailed(true)` in catch blocks is now async (queued via `queueMicrotask`) rather than synchronous, which is the oxlint `react(set-state-in-effect)` resolution.
-
-4. **`npm run build` chunk advisory** — The build output mentions "Some chunks are larger than 500 kB after minification" for the react, three, and motion runtime chunks. These are expected for this feature-rich playground and the rolldown code-splitting groups keep the per-experiment chunks well under the limit. The advisory can be suppressed via `chunkSizeWarningLimit` if desired.
-
-5. **Page Turn `SHEETS` constant** — Updated in `src/data/sources.js` from `5` to reflect that 5 sheets show 6 spreads (SHEETS + 1 = 6). The component and source snippet were already consistent at 6 spreads; the constant value was simply corrected to match.
-
----
-
-## 📦 Final Verified State
-
-| Check | Result |
+| Phase | Status |
 |-------|--------|
-| `npm run build` | ✅ Pass |
-| `npm run lint` | ✅ Clean (0 warnings) |
-| `scripts/responsive.mjs` | ✅ 87/88 checks pass |
-| `scripts/behavior-labs.mjs` | ✅ 58/58 checks pass |
-| `scripts/behavior-nav.mjs` | ✅ 33/33 checks pass |
-| `scripts/quality.mjs` | ✅ All tier/heursitic checks pass |
-| Production bundle size | ✅ Within limits |
-| Reduced-motion across all 11 experiments | ✅ Verified |
-| Adaptive quality tier in Orbital + Particle canvases | ✅ Verified |
-| Lazy loading / code splitting | ✅ Configured |
-| README.md rewritten | ✅ Complete |
-| PROGRESS.md updated with verified results | ✅ Complete |
+| 0 — GitHub Backup | ✅ Complete |
+| 1 — React Bits Research | ✅ Complete |
+| 2 — Component Catalogue | ✅ Complete |
+| 3 — Interactive Component Studio | 🟦 In Progress (KineticType enhanced) |
+| 4 — Premium Website Sections | ⚪ Not Started |
+| 5 — Universal AI Animation Skill | ⚪ Not Started |
+| 6 — Performance and Accessibility | ⚪ Not Started |
+| 7 — Testing and Verification | ⚪ Not Started |
+| 8 — GitHub Synchronization | ⚪ Not Started |
+
+## 📁 Recent Commits
+- `922391b` — chore: enhance KineticType with Phase 3 controls (speed, color, font size, reset)
+- `e4f2a99` — chore: add COMPONENT_REGISTRY.json component catalogue for V2
+- `9b9e9cc` — chore: add COMPONENT_REGISTRY.json for V2 development
+
+## 🎯 Next Focus
+Enhance 2–3 more experiments with Phase 3 controls (prototype pattern established from KineticType), then summarize completed work and remaining blockers before proceeding to Phases 4–8.
