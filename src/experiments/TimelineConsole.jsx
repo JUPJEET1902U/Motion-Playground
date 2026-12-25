@@ -213,9 +213,9 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
           <select className="tc-path-select" onChange={(e) => {
             // In full impl: update values.path
           }}>
-            <option value="Figure 8" {(path === 'Figure 8' && 'selected') || null}>Figure 8</option>
-            <option value="Orbit" {(path === 'Orbit' && 'selected') || null}>Orbit</option>
-            <option value="Zigzag" {(path === 'Zigzag' && 'selected') || null}>Zigzag</option>
+            <option value="Figure 8" {(path === 'Figure 8' ? 'selected' : null)}>Figure 8</option>
+            <option value="Orbit" {(path === 'Orbit' ? 'selected' : null)}>Orbit</option>
+            <option value="Zigzag" {(path === 'Zigzag' ? 'selected' : null)}>Zigzag</option>
           </select>
         </div>
         <div className="tc-control-group">
@@ -223,9 +223,9 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
           <select className="tc-easing-select" onChange={(e) => {
             // In full impl: update values.easing
           }}>
-            <option value="Smooth" {(easing === 'Smooth' && 'selected') || null}>Smooth</option>
-            <option value="Snappy" {(easing === 'Snappy' && 'selected') || null}>Snappy</option>
-            <option value="Elastic" {(easing === 'Elastic' && 'selected') || null}>Elastic</option>
+            <option value="Smooth" {(easing === 'Smooth' ? 'selected' : null)}>Smooth</option>
+            <option value="Snappy" {(easing === 'Snappy' ? 'selected' : null)}>Snappy</option>
+            <option value="Elastic" {(easing === 'Elastic' ? 'selected' : null)}>Elastic</option>
           </select>
         </div>
         <div className="tc-control-group">
@@ -263,8 +263,8 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
           <select className="tc-loop-select" onChange={(e) => {
             // In full impl: update values.loop
           }}>
-            <option value="true" {(loop && 'selected') || null}>On</option>
-            <option value="false" {(!loop && 'selected') || null}>Off</option>
+            <option value="true" {(loop ? 'selected' : null)}>On</option>
+            <option value="false" {(!loop ? 'selected' : null)}>Off</option>
           </select>
         </div>
         <div className="tc-control-group">
@@ -323,7 +323,7 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
 
       <span className="tc-hint" aria-hidden="true">
         Drag the rail to scrub every keyframe
-      </span>
+      </div>
     </div>
   )
 }
