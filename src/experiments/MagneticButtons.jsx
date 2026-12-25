@@ -162,8 +162,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
             step={0.05}
             value={strength}
             onChange={(e) => {
-              // In a full implementation, this would update values.strength
-              // and re-render the component with new props
+              // In full impl: update values.strength
             }}
           />
           <span className="mc-value">{strength.toFixed(2)}</span>
@@ -178,7 +177,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
             step={10}
             value={radius}
             onChange={(e) => {
-              // In a full implementation, this would update values.radius
+              // In full impl: update values.radius
             }}
           />
           <span className="mc-value">{radius}px</span>
@@ -186,20 +185,20 @@ export default function MagneticButtons({ values = {}, compact = false }) {
         <div className="mc-control-group">
           <span className="mc-control-label">Feel</span>
           <select className="mc-feel-select" onChange={(e) => {
-            // In a full implementation, this would update values.feel
+            // In full impl: update values.feel
           }}>
-            <option value="Snappy" {(feel === 'Snappy' && 'selected') || null}>Snappy</option>
-            <option value="Balanced" {(feel === 'Balanced' && 'selected') || null}>Balanced</option>
-            <option value="Soft" {(feel === 'Soft' && 'selected') || null}>Soft</option>
+            <option value="Snappy" {(feel === 'Snappy' ? 'selected' : null)}>Snappy</option>
+            <option value="Balanced" {(feel === 'Balanced' ? 'selected' : null)}>Balanced</option>
+            <option value="Soft" {(feel === 'Soft' ? 'selected' : null)}>Soft</option>
           </select>
         </div>
         <div className="mc-control-group">
           <span className="mc-control-label">Show Field</span>
           <select className="mc-field-select" onChange={(e) => {
-            // In a full implementation, this would update values.field
+            // In full impl: update values.field
           }}>
-            <option value="true" {(showField && 'selected') || null}>Visible</option>
-            <option value="false" {(!showField && 'selected') || null}>Hidden</option>
+            <option value="true" {(showField ? 'selected' : null)}>Visible</option>
+            <option value="false" {(!showField ? 'selected' : null)}>Hidden</option>
           </select>
         </div>
         <div className="mc-control-group">
@@ -212,7 +211,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
             step={1}
             value={pulse}
             onChange={(e) => {
-              // In a full implementation, this would update pulse state
+              // In full impl: update pulse state
               setPulse(Number(e.target.value))
             }}
           />
