@@ -359,9 +359,9 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
           <select className="cdc-layout-select" onChange={(e) => {
             // In full impl: update values.layout
           }}>
-            <option value="Stack" {(layout === 'Stack' && 'selected') || null}>Stack</option>
-            <option value="Fan" {(layout === 'Fan' && 'selected') || null}>Fan</option>
-            <option value="Tunnel" {(layout === 'Tunnel' && 'selected') || null}>Tunnel</option>
+            <option value="Stack" {(layout === 'Stack' ? 'selected' : null)}>Stack</option>
+            <option value="Fan" {(layout === 'Fan' ? 'selected' : null)}>Fan</option>
+            <option value="Tunnel" {(layout === 'Tunnel' ? 'selected' : null)}>Tunnel</option>
           </select>
         </div>
         <div className="cdc-control-group">
@@ -399,8 +399,8 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
           <select className="cdc-spin-select" onChange={(e) => {
             // In full impl: update values.spin
           }}>
-            <option value="true" {(spin && 'selected') || null}>On</option>
-            <option value="false" {(!spin && 'selected') || null}>Off</option>
+            <option value="true" {(spin ? 'selected' : null)}>On</option>
+            <option value="false" {(!spin ? 'selected' : null)}>Off</option>
           </select>
         </div>
         <div className="cdc-control-group">
