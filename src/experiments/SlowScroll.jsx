@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { useReducedMotion } from 'motion/react'
 import { ArrowUp } from '../components/Icons.jsx'
@@ -116,7 +116,7 @@ export default function SlowScroll({ values = {} }) {
       <div className="slow-frame">
         <div className="slow-chrome">
           <span className="slow-chrome__brand">THE SLOW ISSUE</span>
-          <span className="slow-chrome__mid">Nº 08 — Field notes on pace</span>
+          <span className="slow-chrome__mid">NÂº 08 â€” Field notes on pace</span>
           <span className="slow-chrome__pct" ref={percentRef}>
             000%
           </span>
@@ -131,7 +131,7 @@ export default function SlowScroll({ values = {} }) {
         >
           <div ref={contentRef} className="slow-content">
             <section className="slow-cover">
-              <span className="slow-cover__kicker">Issue Nº 08 · The pace papers</span>
+              <span className="slow-cover__kicker">Issue NÂº 08 Â· The pace papers</span>
               <h3 className="slow-cover__title">
                 The art of taking <em>your time.</em>
               </h3>
@@ -140,9 +140,9 @@ export default function SlowScroll({ values = {} }) {
                 your hand expected.
               </p>
               <div className="slow-cover__foot">
-                <span>Words — Mira Sol</span>
+                <span>Words â€” Mira Sol</span>
                 <span className="slow-scroll-cue">
-                  Scroll <i aria-hidden="true">↓</i>
+                  Scroll <i aria-hidden="true">â†“</i>
                 </span>
               </div>
               <span className="slow-cover__sun" aria-hidden="true" />
@@ -157,7 +157,7 @@ export default function SlowScroll({ values = {} }) {
                 "Slowness is not the absence of motion. It is motion with <em>intention.</em>"
               </h4>
               <p>
-                Lenis interpolates each wheel tick into a glide. The frame below never jumps — it eases, settles, and
+                Lenis interpolates each wheel tick into a glide. The frame below never jumps â€” it eases, settles, and
                 hands the page back to you.
               </p>
             </section>
@@ -198,9 +198,9 @@ export default function SlowScroll({ values = {} }) {
               <h4>
                 Take your <em>time.</em>
               </h4>
-              <p>The best scroll is the one you never notice — only the story it carried.</p>
+              <p>The best scroll is the one you never notice â€” only the story it carried.</p>
               <span className="slow-end-mark" aria-hidden="true">
-                ✳
+                âœ³
               </span>
             </section>
           </div>
@@ -230,7 +230,7 @@ export default function SlowScroll({ values = {} }) {
       </div>
     </div>
 
-    {/* Phase 3 Control Panel */}
+    // Phase 3 Control Panel}
     <div className="slowscroll-controls">
       <div className="ssc-control-group">
         <span className="ssc-control-label">Glide</span>
@@ -254,12 +254,12 @@ export default function SlowScroll({ values = {} }) {
           step={0.1}
           value={multiplierValue}
         />
-        <span className="ssc-value">{multiplierValue.toFixed(1)}×</span>
+        <span className="ssc-value">{multiplierValue.toFixed(1)}Ã—</span>
       </div>
       <div className="ssc-control-group">
         <span className="ssc-control-label">Reduced Motion</span>
         {reduced ? (
-          <span>Paused — respects prefers-reduced-motion</span>
+          <span>Paused â€” respects prefers-reduced-motion</span>
         ) : (
           <span>Active</span>
         )}

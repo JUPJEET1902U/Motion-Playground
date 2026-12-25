@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { animate, useReducedMotion } from 'motion/react'
 import { Pause, Play, Replay } from '../components/Icons.jsx'
 
@@ -210,22 +210,18 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
       <div className="timeline-controls">
         <div className="tc-control-group">
           <span className="tc-control-label">Path</span>
-          <select className="tc-path-select" onChange={(e) => {
-            // In full impl: update values.path
-          }}>
-            <option value="Figure 8" {(path === 'Figure 8' ? 'selected' : null)}>Figure 8</option>
-            <option value="Orbit" {(path === 'Orbit' ? 'selected' : null)}>Orbit</option>
-            <option value="Zigzag" {(path === 'Zigzag' ? 'selected' : null)}>Zigzag</option>
+          <select className="tc-path-select">
+            <option value="Figure 8">Figure 8</option>
+            <option value="Orbit">Orbit</option>
+            <option value="Zigzag">Zigzag</option>
           </select>
         </div>
         <div className="tc-control-group">
           <span className="tc-control-label">Easing</span>
-          <select className="tc-easing-select" onChange={(e) => {
-            // In full impl: update values.easing
-          }}>
-            <option value="Smooth" {(easing === 'Smooth' ? 'selected' : null)}>Smooth</option>
-            <option value="Snappy" {(easing === 'Snappy' ? 'selected' : null)}>Snappy</option>
-            <option value="Elastic" {(easing === 'Elastic' ? 'selected' : null)}>Elastic</option>
+          <select className="tc-easing-select">
+            <option value="Smooth">Smooth</option>
+            <option value="Snappy">Snappy</option>
+            <option value="Elastic">Elastic</option>
           </select>
         </div>
         <div className="tc-control-group">
@@ -237,9 +233,6 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
             max={10}
             step={0.1}
             value={duration}
-            onChange={(e) => {
-              // In full impl: update values.duration
-            }}
           />
           <span className="tc-value">{duration.toFixed(1)}s</span>
         </div>
@@ -252,25 +245,20 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
             max={3}
             step={0.1}
             value={speed}
-            onChange={(e) => {
-              // In full impl: update values.speed
-            }}
           />
-          <span className="tc-value">{speed.toFixed(1)}×</span>
+          <span className="tc-value">{speed.toFixed(1)}Ã—</span>
         </div>
         <div className="tc-control-group">
           <span className="tc-control-label">Loop</span>
-          <select className="tc-loop-select" onChange={(e) => {
-            // In full impl: update values.loop
-          }}>
-            <option value="true" {(loop ? 'selected' : null)}>On</option>
-            <option value="false" {(!loop ? 'selected' : null)}>Off</option>
+          <select className="tc-loop-select">
+            <option value="true">On</option>
+            <option value="false">Off</option>
           </select>
         </div>
         <div className="tc-control-group">
           <span className="tc-control-label">Reduced Motion</span>
           {reduced ? (
-            <span>Paused — respects prefers-reduced-motion</span>
+            <span>Paused â€” respects prefers-reduced-motion</span>
           ) : (
             <span>Active</span>
           )}
@@ -317,7 +305,7 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
         </div>
 
         <span className="tc-state" aria-live="off">
-          {ended ? 'ENDED' : playingNow ? 'PLAYING' : 'PAUSED'} <i>·</i> {speed}X
+          {ended ? 'ENDED' : playingNow ? 'PLAYING' : 'PAUSED'} <i>Â·</i> {speed}X
         </span>
       </div>
 

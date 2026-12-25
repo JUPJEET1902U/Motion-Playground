@@ -326,7 +326,7 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
                 <span className="deck-card__shine" aria-hidden="true" />
               </button>
             )
-          })}
+          })
         </div>
       </div>
 
@@ -356,12 +356,10 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
       <div className="carddeck-controls">
         <div className="cdc-control-group">
           <span className="cdc-control-label">Layout</span>
-          <select className="cdc-layout-select" onChange={(e) => {
-            // In full impl: update values.layout
-          }}>
-            <option value="Stack" {(layout === 'Stack' ? 'selected' : null)}>Stack</option>
-            <option value="Fan" {(layout === 'Fan' ? 'selected' : null)}>Fan</option>
-            <option value="Tunnel" {(layout === 'Tunnel' ? 'selected' : null)}>Tunnel</option>
+          <select className="cdc-layout-select">
+            <option value="Stack">Stack</option>
+            <option value="Fan">Fan</option>
+            <option value="Tunnel">Tunnel</option>
           </select>
         </div>
         <div className="cdc-control-group">
@@ -373,9 +371,6 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
             max={300}
             step={10}
             value={depth}
-            onChange={(e) => {
-              // In full impl: update values.depth
-            }}
           />
           <span className="cdc-value">{depth}px</span>
         </div>
@@ -388,19 +383,14 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
             max={2}
             step={0.1}
             value={duration}
-            onChange={(e) => {
-              // In full impl: update values.duration
-            }}
           />
           <span className="cdc-value">{duration.toFixed(1)}S</span>
         </div>
         <div className="cdc-control-group">
           <span className="cdc-control-label">Spin</span>
-          <select className="cdc-spin-select" onChange={(e) => {
-            // In full impl: update values.spin
-          }}>
-            <option value="true" {(spin ? 'selected' : null)}>On</option>
-            <option value="false" {(!spin ? 'selected' : null)}>Off</option>
+          <select className="cdc-spin-select">
+            <option value="true">On</option>
+            <option value="false">Off</option>
           </select>
         </div>
         <div className="cdc-control-group">
