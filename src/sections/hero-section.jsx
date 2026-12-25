@@ -9,7 +9,7 @@ export default function HeroSection({ title = 'Motion Playground', subtitle = 'A
         <h1 className="hero-title">{title}</h1>
         <p className="hero-subtitle">{subtitle}</p>
         {reduced ? (
-          <p className="hero-reduced-notice">Reduced motion mode: animations paused</span>
+          <p className="hero-reduced-notice">Reduced motion mode: animations paused</p>
         ) : null}
       </div>
     </section>

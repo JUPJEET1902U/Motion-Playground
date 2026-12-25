@@ -14,6 +14,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
   const feel = values.feel ?? 'Balanced'
   const showField = values.field ?? true
   const drift = values.drift ?? 0.22
+  const config = FEELS[feel] ?? FEELS.Balanced
   const reduce = useReducedMotion()
 
   const stageRef = useRef(null)
@@ -26,11 +27,10 @@ export default function MagneticButtons({ values = {}, compact = false }) {
   const y = useMotionValue(0)
   const labelX = useMotionValue(0)
   const labelY = useMotionValue(0)
-  const config = FEELS[feel] ?? FEELS.Balanced
-  const springX = useSpring(x, { ...config, stiffness: config.stiffness * strength })
-  const springY = useSpring(y, { ...config, stiffness: config.stiffness * strength })
-  const springLabelX = useSpring(labelX, { ...config, stiffness: config.stiffness * strength })
-  const springLabelY = useSpring(labelY, { ...config, stiffness: config.stiffness * strength })
+  const springX = useSpring(x, config)
+  const springY = useSpring(y, config)
+  const springLabelX = useSpring(labelX, config)
+  const springLabelY = useSpring(labelY, config)
 
   const setFieldPoint = (event) => {
     const stage = stageRef.current
@@ -141,9 +141,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
         </p>
       </div>
 
-      <div className="mag-foot mag-foot--left">
-        MAGNETIC ATTRACTION · {Math.round(strength * 100)}% PULL
-      </div>
+      <div className="mag-foot mag-foot--left">MAGNETIC ATTRACTION · {Math.round(strength * 100)}% PULL</div>
       <div className="mag-foot mag-foot--right" aria-hidden="true">
         <span className="mag-satellite" />
         <span className="mag-satellite" />

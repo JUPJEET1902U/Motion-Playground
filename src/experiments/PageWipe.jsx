@@ -73,12 +73,53 @@ const PAGES = [
   },
 ]
 
+function PageArt({ id }) {
+  if (id === 'index') {
+    return (
+      <div className="pw-art pw-art--index">
+        <span className="pw-vase">
+          <i />
+        </span>
+        <span className="pw-disc" />
+        <span className="pw-plinth" />
+        <span className="pw-twig" />
+      </div>
+    )
+  }
+  if (id === 'studio') {
+    return (
+      <div className="pw-art pw-art--studio">
+        <span className="pw-studio-disc">
+          <i>✳</i>
+        </span>
+        <span className="pw-studio-grid" />
+        <span className="pw-studio-tag">EST. 2019</span>
+        <span className="pw-studio-bar" />
+      </div>
+    )
+  }
+  return (
+    <div className="pw-art pw-art--journal">
+      <div className="pw-journal-card pw-journal-card--one">
+        <span>Essay 01</span>
+        <strong>On patience</strong>
+        <i />
+      </div>
+      <div className="pw-journal-card pw-journal-card--two">
+        <span>Essay 02</span>
+        <strong>Honest material</strong>
+        <i />
+      </div>
+      <span className="pw-journal-orb" />
+    </div>
+  )
+}
+
 export default function PageWipe({ values = {}, speed = 1 }) {
   const style = values.style ?? 'Columns'
   const duration = values.duration ?? 1000
   const paletteName = values.palette ?? 'Citrus'
   const palette = PALETTES[paletteName] ?? PALETTES.Citrus
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   const [page, setPage] = useState(0)
   const [busy, setBusy] = useState(false)
@@ -97,7 +138,8 @@ export default function PageWipe({ values = {}, speed = 1 }) {
     if (lockRef.current || index === page || !PAGES[index]) return
     const overlay = overlayRef.current
     if (!overlay) return
-    if (reduced) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduce) {
       setPage(index)
       return
     }
@@ -193,7 +235,7 @@ export default function PageWipe({ values = {}, speed = 1 }) {
                   {current.cta} <i aria-hidden="true">↗</i>
                 </span>
               </div>
-              <div>Page content area</div>
+              <PageArt id={current.id} />
             </div>
 
             <footer className="pw-page__foot">
@@ -203,55 +245,26 @@ export default function PageWipe({ values = {}, speed = 1 }) {
             </footer>
           </div>
 
-          {/* Phase 3 Control Panel */}
-          <div className="pagewipe-controls">
-            <div className="pwc-control-group">
-              <span className="pwc-control-label">Style</span>
-              <select className="pwc-style-select">
-                <option value="Columns">Columns</option>
-                <option value="Sweep">Sweep</option>
-                <option value="Iris">Iris</option>
-              </select>
+          <div
+            ref={overlayRef}
+            className={`pw-overlay pw-overlay--${style.toLowerCase()}`}
+            style={{ '--pw-mark': palette.mark }}
+            aria-hidden="true"
+          >
+            <div className="pw-cols">
+              {palette.cols.map((color, index) => (
+                <span key={index} className="pw-col" style={{ background: color }} />
+              ))}
             </div>
-            <div className="pwc-control-group">
-              <span className="pwc-control-label">Duration</span>
-              <input
-                type="range"
-                className="pwc-range"
-                min={200}
-                max={3000}
-                step={100}
-                value={duration}
-              />
-              <span className="pwc-value">{duration}ms</span>
+            <div className="pw-overlay-mark">
+              <span>Atelier</span>
+              <em>®</em>
             </div>
-            <div className="pwc-control-group">
-              <span className="pwc-control-label">Palette</span>
-              <select className="pwc-palette-select">
-                <option value="Citrus">Citrus</option>
-                <option value="Ember">Ember</option>
-                <option value="Mono">Mono</option>
-              </select>
-            </div>
-            <div className="pwc-control-group">
-              <span className="pwc-control-label">Speed</span>
-              <input
-                type="range"
-                className="pwc-range"
-                min={0.5}
-                max={3}
-                step={0.1}
-                value={speed}
-              />
-              <span className="pwc-value">{speed.toFixed(1)}×</span>
-            </div>
-            <div className="pwc-control-group">
-              <span className="pwc-control-label">Reduced Motion</span>
-              {reduced ? (
-                <span>Paused — respects prefers-reduced-motion</span>
-              ) : (
-                <span>Active</span>
-              )}
+            <div className="pw-sheet" style={{ background: palette.sheet, color: palette.sheetInk }}>
+              <span className="pw-sheet__brand">
+                Atelier<em>®</em>
+              </span>
+              <span className="pw-sheet__meta">A new page is arriving</span>
             </div>
           </div>
         </div>

@@ -21,7 +21,7 @@ export default function TestimonialSection({ testimonials = [], title = 'Testimo
           ))}
         </div>
         {reduced ? (
-          <p className="testimonial-reduced-notice">Reduced motion mode: animation effects reduced</span>
+          <p className="testimonial-reduced-notice">Reduced motion mode: animation effects reduced</p>
         ) : null}
       </div>
     </section>

@@ -21,7 +21,7 @@ export default function PortfolioSection({ items = [], title = 'Portfolio' }) {
           ))}
         </div>
         {reduced ? (
-          <p className="portfolio-reduced-notice">Reduced motion mode: reduced animation effects</span>
+          <p className="portfolio-reduced-notice">Reduced motion mode: reduced animation effects</p>
         ) : null}
       </div>
     </section>

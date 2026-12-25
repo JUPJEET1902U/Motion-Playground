@@ -14,7 +14,7 @@ export default function CTAMission({ title = 'Get Started', description = 'Begin
         </div>
       </div>
       {reduced ? (
-        <p className="cta-reduced-notice">Reduced motion mode: button animations paused</span>
+        <p className="cta-reduced-notice">Reduced motion mode: button animations paused</p>
       ) : null}
     </section>
   )

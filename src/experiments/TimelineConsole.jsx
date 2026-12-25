@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, useReducedMotion } from 'motion/react'
 import { Pause, Play, Replay } from '../components/Icons.jsx'
 
@@ -44,6 +44,8 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
   const duration = values.duration ?? 2.8
   const easing = values.easing ?? 'Smooth'
   const loop = values.loop ?? true
+  // Reduced motion: the actor stays parked on the first keyframe. Scrubbing
+  // still seeks the timeline manually, since every step is user-driven.
   const reduced = Boolean(useReducedMotion())
 
   const [unit, setUnit] = useState(1)
@@ -62,9 +64,9 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
   const scrubbingRef = useRef(false)
   const wasPlayingRef = useRef(true)
 
-  const settingsRef = useRef({ duration, loop, speed, isPlaying, reduced, path, easing })
+  const settingsRef = useRef({ duration, loop, speed, isPlaying, reduced })
   useEffect(() => {
-    settingsRef.current = { duration, loop, speed, isPlaying, reduced, path, easing }
+    settingsRef.current = { duration, loop, speed, isPlaying, reduced }
   })
 
   const togglePlay = () => {
@@ -206,63 +208,16 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
         <span>{easing.toUpperCase()}</span>
       </div>
 
-      {/* Phase 3 Control Panel */}
-      <div className="timeline-controls">
-        <div className="tc-control-group">
-          <span className="tc-control-label">Path</span>
-          <select className="tc-path-select">
-            <option value="Figure 8">Figure 8</option>
-            <option value="Orbit">Orbit</option>
-            <option value="Zigzag">Zigzag</option>
-          </select>
+      <div ref={actorRef} className="tc-actor">
+        <div className="tc-orb" aria-hidden="true">
+          <span className="tc-orb__core" />
+          <span className="tc-orb__ring" />
+          <span className="tc-orb__dot" />
         </div>
-        <div className="tc-control-group">
-          <span className="tc-control-label">Easing</span>
-          <select className="tc-easing-select">
-            <option value="Smooth">Smooth</option>
-            <option value="Snappy">Snappy</option>
-            <option value="Elastic">Elastic</option>
-          </select>
-        </div>
-        <div className="tc-control-group">
-          <span className="tc-control-label">Duration</span>
-          <input
-            type="range"
-            className="tc-range"
-            min={0.5}
-            max={10}
-            step={0.1}
-            value={duration}
-          />
-          <span className="tc-value">{duration.toFixed(1)}s</span>
-        </div>
-        <div className="tc-control-group">
-          <span className="tc-control-label">Speed</span>
-          <input
-            type="range"
-            className="tc-range"
-            min={0.5}
-            max={3}
-            step={0.1}
-            value={speed}
-          />
-          <span className="tc-value">{speed.toFixed(1)}Ã—</span>
-        </div>
-        <div className="tc-control-group">
-          <span className="tc-control-label">Loop</span>
-          <select className="tc-loop-select">
-            <option value="true">On</option>
-            <option value="false">Off</option>
-          </select>
-        </div>
-        <div className="tc-control-group">
-          <span className="tc-control-label">Reduced Motion</span>
-          {reduced ? (
-            <span>Paused â€” respects prefers-reduced-motion</span>
-          ) : (
-            <span>Active</span>
-          )}
-        </div>
+        <span className="tc-actor__tag" aria-hidden="true">
+          ACTOR / 01
+        </span>
+        <span className="tc-actor__shadow" aria-hidden="true" />
       </div>
 
       <div className="tc-panel">
@@ -305,13 +260,13 @@ export default function TimelineConsole({ values = {}, playing = true, speed = 1
         </div>
 
         <span className="tc-state" aria-live="off">
-          {ended ? 'ENDED' : playingNow ? 'PLAYING' : 'PAUSED'} <i>Â·</i> {speed}X
+          {ended ? 'ENDED' : playingNow ? 'PLAYING' : 'PAUSED'} <i>·</i> {speed}X
         </span>
       </div>
 
       <span className="tc-hint" aria-hidden="true">
         Drag the rail to scrub every keyframe
-      </div>
+      </span>
     </div>
   )
 }

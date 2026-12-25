@@ -1,7 +1,7 @@
-﻿import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'motion/react'
 
-const MAX_TRAIL = 18; const mt = MAX_TRAIL; const mt = MAX_TRAIL; const maxTrail = MAX_TRAIL
+const MAX_TRAIL = 18
 
 export default function CursorField({ values = {}, playing = true }) {
   const lag = values.lag ?? 0.14
@@ -9,6 +9,15 @@ export default function CursorField({ values = {}, playing = true }) {
   const mode = values.mode ?? 'Aura'
   const blend = values.blend ?? true
   const reduced = useReducedMotion()
+
+  const stageRef = useRef(null)
+  const auraRef = useRef(null)
+  const ringRef = useRef(null)
+  const dotRef = useRef(null)
+  const trailRefs = useRef([])
+  const coordsRef = useRef(null)
+  const [hoverChip, setHoverChip] = useState(false)
+  const [ripple, setRipple] = useState(null)
 
   const initialLive = { lag, playing, reduced: Boolean(reduced) }
   const liveRef = useRef(initialLive)
@@ -98,7 +107,7 @@ export default function CursorField({ values = {}, playing = true }) {
         el.style.transform = `translate3d(${dot.x.toFixed(1)}px, ${dot.y.toFixed(1)}px, 0) translate(-50%, -50%)`
       })
       if (coordsRef.current) {
-        const text = `X ${String(Math.round(raw.x)).padStart(3, '0')} Â· Y ${String(Math.round(raw.y)).padStart(3, '0')}`
+        const text = `X ${String(Math.round(raw.x)).padStart(3, '0')} · Y ${String(Math.round(raw.y)).padStart(3, '0')}`
         if (text !== lastCoords) {
           lastCoords = text
           coordsRef.current.textContent = text
@@ -108,7 +117,7 @@ export default function CursorField({ values = {}, playing = true }) {
 
     rafId = window.requestAnimationFrame(loop)
     return () => window.cancelAnimationFrame(rafId)
-  }, [lag, reduced])
+  }, [])
 
   const pointFromEvent = (event) => {
     const rect = stageRef.current.getBoundingClientRect()
@@ -143,113 +152,64 @@ export default function CursorField({ values = {}, playing = true }) {
   }
 
   return (
-    <>
-      <div
-        ref={stageRef}
-        className={`exp exp-cursor mode-${mode.toLowerCase()} ${blend ? 'is-blend' : ''}`}
-        onPointerEnter={handlePointerEnter}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
-        onPointerDown={handlePointerDown}
+    <div
+      ref={stageRef}
+      className={`exp exp-cursor mode-${mode.toLowerCase()} ${blend ? 'is-blend' : ''}`}
+      onPointerEnter={handlePointerEnter}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      onPointerDown={handlePointerDown}
+    >
+      <div className="cursor-grid" aria-hidden="true" />
+      <div ref={auraRef} className="cursor-aura" aria-hidden="true" />
+
+      <div className="cursor-copy">
+        <span className="cursor-kicker">Pointer field / 04</span>
+        <h3 className="cursor-title">
+          Follow the <em>light.</em>
+        </h3>
+        <p>Move your cursor, click anywhere, and hover the chip. The field follows with layered spring and lerp motion.</p>
+      </div>
+
+      <button
+        type="button"
+        className="cursor-chip"
+        onPointerEnter={() => setHoverChip(true)}
+        onPointerLeave={() => setHoverChip(false)}
+        aria-label="Hover target for the pointer field"
       >
-        <div className="cursor-grid" aria-hidden="true" />
-        <div ref={auraRef} className="cursor-aura" aria-hidden="true" />
+        Hover me <span aria-hidden="true">↗</span>
+      </button>
 
-        <div className="cursor-copy">
-          <span className="cursor-kicker">Pointer field / 04</span>
-          <h3 className="cursor-title">
-            Follow the <em>light.</em>
-          </h3>
-          <p>Move your cursor, click anywhere, and hover the chip. The field follows with layered spring and lerp motion.</p>
-        </div>
-
-        <button
-          type="button"
-          className="cursor-chip"
-          onPointerEnter={() => setHoverChip(true)}
-          onPointerLeave={() => setHoverChip(false)}
-          aria-label="Hover target for the pointer field"
-        >
-          Hover me <span aria-hidden="true">â†—</span>
-        </button>
-
-        <div className="cursor-trail" aria-hidden="true">
-          {Array.from({ length: MAX_TRAIL }, (_, index) => (
-            <i
-              key={index}
-              ref={(el) => {
-                trailRefs.current[index] = el
-              }}
-              style={{
-                '--i': index,
-                opacity: index < trailCount ? Math.max(0.12, 1 - index / trailCount) : 0,
-              }}
-            />
-          )}
-        </div>
-
-        <div ref={ringRef} className={`cursor-ring ${hoverChip ? 'is-hot' : ''}`} aria-hidden="true">
-          <span>{hoverChip ? 'HELLO' : mode === 'X-Ray' ? 'LOOK' : 'MOVE'}</span>
-        </div>
-        <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
-        {ripple && !ripple.ghost ? (
-          <span key={ripple.id} className="cursor-ripple" style={{ left: ripple.x, top: ripple.y }} aria-hidden="true" />
-        ) : null}
-
-        <span ref={coordsRef} className="cursor-coords" aria-hidden="true">
-          X 000 Â· Y 000
-        </span>
-        <span className="cursor-mode" aria-hidden="true">
-          {mode.toUpperCase()} / LAG {Math.round(lag * 100)}
-        </span>
-      </div>
-
-      <div className="cursor-controls">
-        <div className="cc-control-group">
-          <span className="cc-control-label">Lag</span>
-          <input
-            type="range"
-            className="cc-range"
-            min={0.01}
-            max={0.5}
-            step={0.01}
-            value={lag}
+      <div className="cursor-trail" aria-hidden="true">
+        {Array.from({ length: MAX_TRAIL }, (_, index) => (
+          <i
+            key={index}
+            ref={(el) => {
+              trailRefs.current[index] = el
+            }}
+            style={{
+              '--i': index,
+              opacity: index < trailCount ? Math.max(0.12, 1 - index / trailCount) : 0,
+            }}
           />
-          <span className="cc-value">{lag.toFixed(2)}</span>
-        </div>
-        <div className="cc-control-group">
-          <span className="cc-control-label">Trail Count</span>
-          <select className="cc-trail-select">
-            <option value={10}>10</option>
-            <option value={6}>6</option>
-            <option value={18}>18</option>
-            <option value={MAX_TRAIL}>MAX</option>
-          </select>
-        </div>
-        <div className="cc-control-group">
-          <span className="cc-control-label">Mode</span>
-          <select className="cc-mode-select">
-            <option value="Aura">Aura</option>
-            <option value="X-Ray">X-Ray</option>
-            <option value="Blend">Blend</option>
-          </select>
-        </div>
-        <div className="cc-control-group">
-          <span className="cc-control-label">Blend</span>
-          <select className="cc-blend-select">
-            <option value="true">On</option>
-            <option value="false">Off</option>
-          </select>
-        </div>
-        <div className="cc-control-group">
-          <span className="cc-control-label">Reduced Motion</span>
-          {reduced ? (
-            <span>Paused â€” respects prefers-reduced-motion</span>
-          ) : (
-            <span>Active</span>
-          )}
-        </div>
+        ))}
       </div>
-    </>
+
+      <div ref={ringRef} className={`cursor-ring ${hoverChip ? 'is-hot' : ''}`} aria-hidden="true">
+        <span>{hoverChip ? 'HELLO' : mode === 'X-Ray' ? 'LOOK' : 'MOVE'}</span>
+      </div>
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      {ripple && !ripple.ghost ? (
+        <span key={ripple.id} className="cursor-ripple" style={{ left: ripple.x, top: ripple.y }} aria-hidden="true" />
+      ) : null}
+
+      <span ref={coordsRef} className="cursor-coords" aria-hidden="true">
+        X 000 · Y 000
+      </span>
+      <span className="cursor-mode" aria-hidden="true">
+        {mode.toUpperCase()} / LAG {Math.round(lag * 100)}
+      </span>
+    </div>
   )
 }

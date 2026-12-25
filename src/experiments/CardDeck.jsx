@@ -326,7 +326,7 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
                 <span className="deck-card__shine" aria-hidden="true" />
               </button>
             )
-          })
+          })}
         </div>
       </div>
 
@@ -349,57 +349,6 @@ export default function CardDeck({ values = {}, playing = true, speed = 1 }) {
           <button type="button" className="deck-btn deck-btn--solid" onClick={() => change(1)} disabled={moving} aria-label="Next card">
             <ChevronRight size={20} />
           </button>
-        </div>
-      </div>
-
-      {/* Phase 3 Control Panel */}
-      <div className="carddeck-controls">
-        <div className="cdc-control-group">
-          <span className="cdc-control-label">Layout</span>
-          <select className="cdc-layout-select">
-            <option value="Stack">Stack</option>
-            <option value="Fan">Fan</option>
-            <option value="Tunnel">Tunnel</option>
-          </select>
-        </div>
-        <div className="cdc-control-group">
-          <span className="cdc-control-label">Depth</span>
-          <input
-            type="range"
-            className="cdc-range"
-            min={50}
-            max={300}
-            step={10}
-            value={depth}
-          />
-          <span className="cdc-value">{depth}px</span>
-        </div>
-        <div className="cdc-control-group">
-          <span className="cdc-control-label">Duration</span>
-          <input
-            type="range"
-            className="cdc-range"
-            min={0.1}
-            max={2}
-            step={0.1}
-            value={duration}
-          />
-          <span className="cdc-value">{duration.toFixed(1)}S</span>
-        </div>
-        <div className="cdc-control-group">
-          <span className="cdc-control-label">Spin</span>
-          <select className="cdc-spin-select">
-            <option value="true">On</option>
-            <option value="false">Off</option>
-          </select>
-        </div>
-        <div className="cdc-control-group">
-          <span className="cdc-control-label">Reduced Motion</span>
-          {reduced ? (
-            <span>Paused — respects prefers-reduced-motion</span>
-          ) : (
-            <span>Active</span>
-          )}
         </div>
       </div>
     </div>

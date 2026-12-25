@@ -1,13 +1,12 @@
 import ParticleCanvas from './ParticleCanvas.jsx'
 import { useGraphicsQuality } from '../hooks/useGraphicsQuality.js'
-import { useReducedMotion } from 'motion/react'
 
 export default function ParticleField({ values = {}, playing = true, speed = 1 }) {
   const formation = values.formation ?? 'Orb'
   const energy = values.energy ?? 1
   const size = values.size ?? 2.2
   const glow = values.glow ?? true
-  const reduced = useReducedMotion()
+  const quality = useGraphicsQuality()
 
   return (
     <div className={`exp exp-particles ${glow ? '' : 'is-dim'}`}>
@@ -41,58 +40,6 @@ export default function ParticleField({ values = {}, playing = true, speed = 1 }
       <div className="particles__hint">
         <span className="particles__mouse" aria-hidden="true" />
         Drag to spin the field
-      </div>
-
-      {/* Phase 3 Control Panel */}
-      <div className="particlefield-controls">
-        <div className="pfc-control-group">
-          <span className="pfc-control-label">Formation</span>
-          <select className="pfc-formation-select">
-            <option value="Orb">Orb</option>
-            <option value="Spiral">Spiral</option>
-            <option value="Grid">Grid</option>
-            <option value="Wave">Wave</option>
-          </select>
-        </div>
-        <div className="pfc-control-group">
-          <span className="pfc-control-label">Energy</span>
-          <input
-            type="range"
-            className="pfc-range"
-            min={0.1}
-            max={2}
-            step={0.1}
-            value={energy}
-          />
-          <span className="pfc-value">{energy.toFixed(1)}</span>
-        </div>
-        <div className="pfc-control-group">
-          <span className="pfc-control-label">Size</span>
-          <input
-            type="range"
-            className="pfc-range"
-            min={0.5}
-            max={5}
-            step={0.1}
-            value={size}
-          />
-          <span className="pfc-value">{size.toFixed(1)}</span>
-        </div>
-        <div className="pfc-control-group">
-          <span className="pfc-control-label">Glow</span>
-          <select className="pfc-glow-select">
-            <option value="true">On</option>
-            <option value="false">Off</option>
-          </select>
-        </div>
-        <div className="pfc-control-group">
-          <span className="pfc-control-label">Reduced Motion</span>
-          {reduced ? (
-            <span>Paused — respects prefers-reduced-motion</span>
-          ) : (
-            <span>Active</span>
-          )}
-        </div>
       </div>
     </div>
   )

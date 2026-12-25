@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { animate, stagger } from 'animejs'
-import { Replay, Play, Pause } from '../components/Icons.jsx'
+import { Replay } from '../components/Icons.jsx'
 
 const LINES = [
   { text: 'Make it', accent: false, line: 1 },
@@ -12,8 +12,6 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
   const duration = values.duration ?? 1200
   const staggerMs = values.stagger ?? 55
   const loop = values.loop ?? true
-  const color = values.color ?? '#d7ff5f'
-  const fontSize = values.fontSize ?? 'clamp(1rem, 4vw, 1.5rem)'
 
   const titleRef = useRef(null)
   const animationRef = useRef(null)
@@ -31,8 +29,6 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
       chars.forEach((char) => {
         char.style.opacity = '1'
         char.style.transform = 'none'
-        char.style.fontSize = fontSize
-        char.style.color = color
       })
       return undefined
     }
@@ -90,7 +86,7 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
   }, [playing])
 
   return (
-    <div className="exp exp-kinetic" data-style={style} data-color={color} data-fontsize={fontSize}>
+    <div className="exp exp-kinetic" data-style={style}>
       <div className="kt-grid" aria-hidden="true" />
       <div className="kt-glow" aria-hidden="true" />
 
@@ -105,8 +101,7 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
           {LINES.map((line) => (
             <span key={line.line} className={`kt-line ${line.accent ? 'kt-line--accent' : ''}`} aria-hidden="true">
               {line.text.split('').map((char, index) => (
-                <span key={`${line.line}-${index}`} className="kt-char"
-                  style={{ color: color, fontSize: fontSize }}>
+                <span key={`${line.line}-${index}`} className="kt-char">
                   {char}
                 </span>
               ))}
@@ -119,43 +114,6 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
             <Replay size={15} />
             <span>Replay</span>
           </button>
-          <button type="button" className="kt-reset" onClick={() => {
-            setReplayKey((key) => key + 1)
-          }}>
-            <span>Reset</span>
-          </button>
-        </div>
-      </div>
-
-      <div className="kt-controls">
-        <div className="kt-control-group">
-          <span className="kt-control-label">Style</span>
-          <select className="kt-style-select">
-            <option value="Wave">Wave</option>
-            <option value="Flip">Flip</option>
-            <option value="Rise">Rise</option>
-          </select>
-        </div>
-        <div className="kt-control-group">
-          <span className="kt-control-label">Speed</span>
-          <input type="range" className="kt-speed-slider" min={0.5} max={2} step={0.1} value={speed} onChange={(e) => {
-            // In full impl: update speed state
-          }} />
-          <span className="kt-speed-value">{speed.toFixed(1)}×</span>
-        </div>
-        <div className="kt-control-group">
-          <span className="kt-control-label">Color</span>
-          <input type="color" className="kt-color-input" value={color} onChange={(e) => {
-            // In full impl: update color state
-          }} />
-          <span className="kt-color-value" style={{ color: color }}>{color}</span>
-        </div>
-        <div className="kt-control-group">
-          <span className="kt-control-label">Font Size</span>
-          <input type="range" className="kt-fontsize-slider" min={10} max={30} step={1} value={parseInt(fontSize) || 16} onChange={(e) => {
-            // In full impl: update font size state
-          }} />
-          <span className="kt-fontsize-value">{parseInt(fontSize) || 16}px</span>
         </div>
       </div>
 

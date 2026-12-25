@@ -69,6 +69,23 @@ function PanelArt({ id }) {
       </div>
     )
   }
+  if (id === 'bloom') {
+    return (
+      <div className="cine-art cine-art--bloom" aria-hidden="true">
+        <span className="cine-bloom-glow" />
+        <svg className="cine-flower" viewBox="0 0 320 320">
+          <g fill="none" stroke="currentColor" strokeWidth="1.5">
+            <circle cx="160" cy="160" r="38" />
+            <circle cx="160" cy="160" r="88" opacity=".45" />
+            <circle cx="160" cy="160" r="134" opacity=".22" />
+            {[0, 30, 60, 90, 120, 150].map((angle) => (
+              <ellipse key={angle} cx="160" cy="160" rx="142" ry="46" transform={`rotate(${angle} 160 160)`} />
+            ))}
+          </g>
+        </svg>
+      </div>
+    )
+  }
   return (
     <div className="cine-art cine-art--paper" aria-hidden="true">
       <span className="cine-paper-disc" />
