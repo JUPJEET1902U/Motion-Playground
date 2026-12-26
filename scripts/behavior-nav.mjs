@@ -1,4 +1,5 @@
-﻿/* In-app navigation, overlay transitions, anchors, hash fallbacks. */
+import {tmpdir} from 'node:os'
+/* In-app navigation, overlay transitions, anchors, hash fallbacks. */
 import { connect } from './cdp.mjs'
 import { BASE, check, cleanLogs, summary } from './lib.mjs'
 
@@ -51,7 +52,7 @@ const fresh = async (suffix, settle = 1800) => {
   await cdp.navigate(`${BASE}/?t=${Date.now()}${suffix}`, { settle })
 }
 
-const shots = `${process.env.TEMP.replace(/\\/g, '/')}/mp-shots`
+const shots = `${tmpdir().replace(/\\/g, '/')}/mp-shots`
 
 /* ---------------------------------------------------------------- Home: hash normalise + anchors */
 await fresh('#/')

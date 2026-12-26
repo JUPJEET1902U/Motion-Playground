@@ -1,4 +1,5 @@
-﻿import { connect } from './cdp.mjs'
+import {tmpdir} from 'node:os'
+import { connect } from './cdp.mjs'
 import { BASE, check, summary, stageIntoView, clickTagged, clickControlButton } from './lib.mjs'
 const cdp = await connect({ preferUrl: 'localhost:5173' })
 await cdp.setViewport(1440, 900)
@@ -14,7 +15,7 @@ const mid = await state()
 await cdp.wait(1500)
 s = await state()
 check('turn: drag forward turns page', mid.turning && s.counter.includes('02') && !s.prevDisabled && !s.turning, `mid turning=${mid.turning}; after ${s.counter}`)
-await cdp.screenshot(`${process.env.TEMP.replace(/\\/g, '/')}/mp-shots/turn-after-drag.png`)
+await cdp.screenshot(`${tmpdir().replace(/\\/g, '/')}/mp-shots/turn-after-drag.png`)
 // Prev button.
 await clickTagged(cdp, '.pt-nav .pt-btn', { index: 0, wait: 120 })
 const midPrev = await state()
@@ -55,7 +56,7 @@ const tag = async (sel, idx) => { await cdp.evaluate(`(() => { document.querySel
 await clickControlButton(cdp, 'Stock', 'Blueprint')
 const paper = await cdp.evaluate(`(() => { const exp = document.querySelector('.exp-turn'); const face = document.querySelector('.pt-face'); return { cls: exp.className, bg: getComputedStyle(face).backgroundColor, hud: document.querySelector('.turn-hud--right')?.textContent } })()`)
 check('turn: stock changes to Blueprint', paper.cls.includes('paper-blueprint') && paper.hud.includes('BLUEPRINT'), JSON.stringify(paper))
-await cdp.screenshot(`${process.env.TEMP.replace(/\\/g, '/')}/mp-shots/turn-blueprint.png`)
+await cdp.screenshot(`${tmpdir().replace(/\\/g, '/')}/mp-shots/turn-blueprint.png`)
 // Weight + speed + next through all pages.
 await clickControlButton(cdp, 'Paper weight', 'Heavy')
 await tag('.transport__speeds button', 2)
@@ -68,7 +69,7 @@ for (let i = 0; i < 5; i += 1) {
 }
 await cdp.wait(700)
 await cdp.wait(900); s = await state(); check('turn: reaches final spread', turns === 5 && s.counter.includes('06') && s.nextDisabled && !s.prevDisabled, `turns=${turns} ${s.counter} nextDisabled=${s.nextDisabled}`)
-await cdp.screenshot(`${process.env.TEMP.replace(/\\/g, '/')}/mp-shots/turn-end.png`)
+await cdp.screenshot(`${tmpdir().replace(/\\/g, '/')}/mp-shots/turn-end.png`)
 // Reset.
 await clickTagged(cdp, '.transport__reset', { wait: 800 })
 s = await state()
@@ -76,9 +77,3 @@ check('turn: reset returns to spread 01', s.counter.includes('01') && s.cls.incl
 check('turn: console clean', cdp.logs.filter((l) => l.type === 'error' || l.type === 'exception').length === 0, JSON.stringify(cdp.logs.slice(-3)))
 process.exitCode = summary() ? 1 : 0
 cdp.close()
-
-
-
-
-
-

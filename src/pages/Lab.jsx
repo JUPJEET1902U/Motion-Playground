@@ -1,3 +1,5 @@
+import Gallery from "../sections/Gallery.jsx"
+import Studio from "../components/Studio.jsx"
 import { Suspense, useEffect, useState } from 'react'
 import { useSite } from '../context/SiteContext.js'
 import { EXPERIMENTS, getExperiment } from '../experiments/registry.js'
@@ -182,6 +184,7 @@ function Workbench({ experiment, index, navigate }) {
           <span>{STAGE_HINTS[experiment.id]}</span>
         </div>
 
+        <Studio experiment={experiment} values={values} speed={speed} playing={playing}>
         <div className={`stage-wrap stage-wrap--${experiment.id}`}>
           <Suspense
             fallback={
@@ -202,6 +205,7 @@ function Workbench({ experiment, index, navigate }) {
           </Suspense>
         </div>
 
+        </Studio>
         <div className="controls">
           <div className="controls__head">
             <span className="controls__title">Live controls</span>
@@ -312,6 +316,7 @@ export default function Lab({ slug }) {
           </p>
         </header>
 
+        <Gallery navigate={navigate}/>
         <div className="lab__grid">
           <aside className="lab__index" aria-label="Experiment index">
             <div className="lab__index-head">

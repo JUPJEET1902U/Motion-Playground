@@ -172,3 +172,11 @@ Open `http://localhost:5173/` and explore:
 ## 📜 License
 
 MIT — free to use, modify, and learn from. No external APIs required. All animations run entirely in the browser.
+
+## V2 studio
+
+Open #/lab/magnetic-buttons and expand Section gallery. The ten examples share a preview area. Sample pricing and quotations are illustrative. Fullscreen opens a viewport dialog. On a narrow device scroll horizontally to inspect a larger preview. Changing preview context remounts the animation, preserving the workbench controls. Save JSON records the current settings. Download JSX provides the reusable baseline snippet separately.
+
+Use Node 22.13+ or Node 24. Run npm ci, npm run lint and npm run build. Serve dist at the domain root with Vite defaults. Hash navigation requires no server rewrites. No API key is required.
+
+For browser checks start npm run dev at localhost port 5173 and an isolated Chromium with remote debugging on loopback port 9222. Run node scripts/studio.mjs, then the responsive, lab-controls, behavior-labs, behavior-nav, behavior-turn, behavior-wipe and quality scripts in scripts/ with node. Use the development server for quality because its test hooks are stripped in production. See PHASE5_AI_ANIMATION_SKILLS.md for integrations and notices.

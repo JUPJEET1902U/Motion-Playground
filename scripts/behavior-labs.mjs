@@ -1,3 +1,4 @@
+import {tmpdir} from 'node:os'
 import { connect } from './cdp.mjs'
 import { BASE, check, cleanLogs, clickControlButton, clickTagged, setRange, stageIntoView, summary } from './lib.mjs'
 
@@ -61,7 +62,7 @@ await fresh('cinematic-scroll')
   await cdp.wait(700)
   const back = await state()
   check('cine: returning to top resets Act I', /Act I/i.test(back.act), `${back.act} ${back.top}`)
-  await cdp.screenshot(`${process.env.TEMP.replace(/\\/g, '/')}/mp-shots/behavior-cine-end.png`)
+  await cdp.screenshot(`${tmpdir().replace(/\\/g, '/')}/mp-shots/behavior-cine-end.png`)
   // Pace + vignette controls
   await clickControlButton(cdp, 'Scroll length', 'Slow')
   const pace = await cdp.evaluate(`(() => { const s = document.querySelector('.cine-scroller'); return { sh: s.scrollHeight, ch: s.clientHeight } })()`)

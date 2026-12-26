@@ -1,100 +1,92 @@
 {
-  "project": "Motion Playground V2",
-  "version": "2.0.0-dev",
-  "lastUpdated": "2026-12-25T14:55:00",
-  "license": "MIT + Commons Clause (original components); project source: MIT",
-  "description": "Component catalogue and compatibility registry for Motion Playground V2. Categories, dependencies, properties, and installation instructions for integrated and upstream components.",
-  "categories": {
-    "text-animations": {
-      "description": "Animated text, typewriters, split words, scroll reveals",
-      "originalExperiments": ["kinetic-type"],
-      "upstreamComponents": ["@react-bits/SplitText", "@react-bits/Typewriter", "@react-bits/RotatingWord"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
+  "experiments": [
+    {
+      "id": "magnetic-buttons",
+      "library": "Motion",
+      "snippet": "MagneticButton.jsx",
+      "preview": "#/lab/magnetic-buttons"
     },
-    "animated-backgrounds": {
-      "description": "Shader-based backgrounds, particle fields, gradient animations",
-      "originalExperiments": ["orbital-object", "particle-field", "cinematic-scroll"],
-      "upstreamComponents": ["@react-bits/BackgroundStudio", "@react-bits/FluidGlass"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
+    {
+      "id": "orbital-object",
+      "library": "Three.js",
+      "snippet": "OrbitalObject.jsx",
+      "preview": "#/lab/orbital-object"
     },
-    "interactive-buttons": {
-      "description": "Magnetic pull, spring-loaded, hover effects, toggle buttons",
-      "originalExperiments": ["magnetic-buttons"],
-      "upstreamComponents": ["@react-bits/MagneticButton", "@react-bits/HoverCard"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
+    {
+      "id": "cinematic-scroll",
+      "library": "GSAP",
+      "snippet": "CinematicScroll.jsx",
+      "preview": "#/lab/cinematic-scroll"
     },
-    "cursor-effects": {
-      "description": "Mouse followers, trails, ripple, X-Ray, autopilot",
-      "originalExperiments": ["cursor-field"],
-      "upstreamComponents": ["@react-bits/CursorTrail", "@react-bits/Ripple"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
+    {
+      "id": "cursor-field",
+      "library": "Motion",
+      "snippet": "CursorField.jsx",
+      "preview": "#/lab/cursor-field"
     },
-    "particle-effects": {
-      "description": "Shader points, morphing formations, glow, drag-to-spin",
-      "originalExperiments": ["particle-field"],
-      "upstreamComponents": ["@react-bits/ParticleField", "@react-bits/PointCloud"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
+    {
+      "id": "kinetic-type",
+      "library": "Anime.js",
+      "snippet": "KineticType.jsx",
+      "preview": "#/lab/kinetic-type"
     },
-    "interactive-cards": {
-      "description": "3D card transitions, flip, stack, fan, tunnel layouts",
-      "originalExperiments": ["card-deck"],
-      "upstreamComponents": ["@react-bits/CardFlip", "@react-bits/CardStack"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8, GSAP 3.15"
+    {
+      "id": "card-deck",
+      "library": "GSAP",
+      "snippet": "CardDeck.jsx",
+      "preview": "#/lab/card-deck"
     },
-    "3d-galleries": {
-      "description": "Orbitals, turntables, shader galleries, 3D portfolios",
-      "originalExperiments": ["orbital-object"],
-      "upstreamComponents": ["@react-bits/OrbitGallery", "@react-bits/Turntable"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
+    {
+      "id": "particle-field",
+      "library": "Three.js",
+      "snippet": "ParticleField.jsx",
+      "preview": "#/lab/particle-field"
     },
-    "navigation": {
-      "description": "Smooth scroll, lenis-driven, page transitions, scroll animations",
-      "originalExperiments": ["slow-scroll", "page-wipe", "page-turn"],
-      "upstreamComponents": ["@react-bits/SmoothScroll", "@react-bits/PageTurn"],
-      "dependencies": ["react", "lenis", "gsap"],
-      "compat": "React 19, Vite 8, Lenis 1.3"
+    {
+      "id": "slow-scroll",
+      "library": "Lenis",
+      "snippet": "SlowScroll.jsx",
+      "preview": "#/lab/slow-scroll"
     },
-    "scroll-animations": {
-      "description": "Scroll triggers, reveal-on-enter, progression bars, staggered entries",
-      "originalExperiments": ["cinematic-scroll", "timeline-console"],
-      "upstreamComponents": ["@react-bits/ScrollReveal", "@react-bits/ProgressBar"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8, GSAP 3.15"
+    {
+      "id": "page-wipe",
+      "library": "GSAP",
+      "snippet": "PageWipe.jsx",
+      "preview": "#/lab/page-wipe"
     },
-    "page-transitions": {
-      "description": "Overlay covers, hash routing transitions, route change animations",
-      "originalExperiments": ["page-wipe"],
-      "upstreamComponents": ["@react-bits/RouteTransition", "@react-bits/OverlayCover"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8"
+    {
+      "id": "page-turn",
+      "library": "GSAP",
+      "snippet": "PageTurn.jsx",
+      "preview": "#/lab/page-turn"
     },
-    "visual-effects": {
-      "description": "Shaders, GLSL, chromatic aberration, glow, distortions",
-      "originalExperiments": ["orbital-object", "particle-field"],
-      "upstreamComponents": ["@react-bits/ShaderEffect", "@react-bits/ChromaticAberration"],
-      "dependencies": ["react", "three"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
+    {
+      "id": "timeline-console",
+      "library": "Motion",
+      "snippet": "TimelineConsole.jsx",
+      "preview": "#/lab/timeline-console"
     }
-  },
-  "preservedExperiments": [
-    "magnetic-buttons",
-    "orbital-object",
-    "cinematic-scroll",
-    "cursor-field",
-    "kinetic-type",
-    "card-deck",
-    "particle-field",
-    "slow-scroll",
-    "page-wipe",
-    "page-turn",
-    "timeline-console"
   ],
-  "notes": "Component catalogue for Motion Playground V2. Populate during Phase 2-3. Delete entries for components under incompatible licenses. All 11 original experiments preserved. Performance-optimized for Intel UHD 630, Core i5-10505, 16GB RAM."
+  "sections": [
+    "Hero",
+    "Portfolio",
+    "Testimonials",
+    "Call to action",
+    "Features",
+    "Pricing",
+    "FAQ",
+    "Process",
+    "Metrics",
+    "Navigation"
+  ],
+  "integrations": [
+    {
+      "name": "Shiny Text",
+      "author": "David Haz",
+      "url": "https://reactbits.dev/text-animations/shiny-text",
+      "license": "public/react-bits-license.txt",
+      "exportable": false,
+      "usage": "Gallery heading"
+    }
+  ]
 }
