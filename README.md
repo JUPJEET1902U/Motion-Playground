@@ -6,9 +6,9 @@ A premium, interactive animation playground built with **React 19**, **Vite 8**,
 
 ```bash
 # Clone and install
-git clone <repository-url>
-cd motion-playground
-npm install
+git clone --branch development/v2 https://github.com/JUPJEET1902U/Motion-Playground.git
+cd Motion-Playground
+npm ci
 ```
 
 ### Available Scripts
@@ -18,12 +18,12 @@ npm install
 | `npm run dev` | Start Vite dev server at `http://localhost:5173` |
 | `npm run build` | Produce production build in `dist/` |
 | `npm run lint` | Check with oxlint (zero warnings) |
-| `npm run preview | Run the production preview at `http://localhost:5173` |
+| `npm run preview -- --port 5173` | Run the production preview at `http://localhost:5173` |
 
 ## ✨ Features
 
 - **11 fully interactive experiments** covering the six animation libraries
-- **Live code editing** — each experiment ships with a standalone, documented snippet you can copy into your own project
+- **Copyable source code** — each experiment ships with a standalone, documented snippet you can copy into your own project
 - **Adaptive graphics quality** — automatically downgrades WebGL tier on integrated GPUs (Intel UHD 630) for smooth performance
 - **Reduced-motion accessibility** — all animations respect `prefers-reduced-motion: reduce` and freeze gracefully
 - **Responsive design** — works from 390×844 mobile to 1440×900 desktop, with horizontal index navigation on tablet
@@ -40,7 +40,7 @@ npm install
 | 02 | **Orbital Object** | Three.js | Interactive 3D sculpture — drag to rotate, double-click to reset |
 | 03 | **Cinematic Scroll** | GSAP | Four-act scroll narrative — scroll inside the stage, page around it stays still |
 | 04 | **Cursor Field** | Motion | Mouse follower with trail, ripple, chip blend, X-Ray mode, autopilot |
-| 05 | **Kinetic Type** | Anime.js | Animated type with replay, play/pause, speed control, zigzag/orbit/Figure-8 paths |
+| 05 | **Kinetic Type** | Anime.js | Animated type with replay, play/pause, speed control, Wave, Flip and Rise styles |
 | 06 | **Card Deck** | GSAP | 3D card transitions — Stack, Fan, Tunnel layouts; prev/next controls; transport speed |
 | 07 | **Particle Field** | Three.js | 1,800 shader points that morph; formations, glow, drag-to-spin, DPR-aware quality |
 | 08 | **Slow Scroll** | Lenis | Editorial article with smooth scrolling, progress bar, jump-to buttons, native/lenis toggle |
@@ -56,7 +56,7 @@ Every experiment includes a **standalone, documented** source snippet you can co
 - **OrbitalObject** — Three.js interactive sculpture with orbit controls, geometry switching, DPR-aware rendering
 - **CinematicScroll** — GSAP nested scroller with four acts, vignette, parallax depth
 - **CursorField** — motion mouse follower with trail, ripple, chip, X-Ray blend, autopilot
-- **KineticType** — Anime.js animated type with replay, play/pause, speed control, multiple path types, reduced-motion handling
+- **KineticType** — Anime.js animated type with replay, play/pause, speed control, Wave, Flip and Rise styles, reduced-motion handling
 - **CardDeck** — GSAP 3D card transitions with Stack/Fan/Tunnel, prev/next, speed control, reduced-motion
 - **ParticleField** — Three.js 1,800-point field with formations, glow, drag, formation changes, quality tiers
 - **SlowScroll** — Lenis-driven editorial scroll with progress bar, jump-to, native/lenis toggle
@@ -68,7 +68,7 @@ Each snippet is minimal, dependency-explicit, and documented with a `how it work
 
 ## 🌐 Browser Support
 
-Tested and working in **Chrome 127+** (Intel UHD 630, ANGLE D3D11, WebGL 2.0). Also functional in Firefox and Edge. Mobile viewport (390×844) tested with touch events.
+The V2 release checks run in Chromium with software WebGL and emulated device sizes. Physical devices and other browser engines need separate testing.
 
 ## 📱 Responsive Breakpoints
 
@@ -180,3 +180,16 @@ Open #/lab/magnetic-buttons and expand Section gallery. The ten examples share a
 Use Node 22.13+ or Node 24. Run npm ci, npm run lint and npm run build. Serve dist at the domain root with Vite defaults. Hash navigation requires no server rewrites. No API key is required.
 
 For browser checks start npm run dev at localhost port 5173 and an isolated Chromium with remote debugging on loopback port 9222. Run node scripts/studio.mjs, then the responsive, lab-controls, behavior-labs, behavior-nav, behavior-turn, behavior-wipe and quality scripts in scripts/ with node. Use the development server for quality because its test hooks are stripped in production. See PHASE5_AI_ANIMATION_SKILLS.md for integrations and notices.
+
+### Release checks
+
+Run `node scripts/catalogue.mjs` to validate the component metadata. Regenerate it with `--write` after changing the live registry. The catalogue lists dependencies for the standalone snippets. Some demos also use app-only helpers.
+
+Run the following one at a time with an isolated Chromium debugging session. The first three use the running site at localhost port 5173.
+
+- `node scripts/studio.mjs` checks the gallery and repeated dialog use.
+- `node scripts/studio-controls.mjs` checks pulse count, typography, reset and autopilot.
+- `node scripts/preview-matrix.mjs` inspects JSON and JSX downloads, reduced-motion notices, three iframe widths and keyboard dismissal across all eleven experiments.
+- `node scripts/exports.mjs` builds the exported components in a temporary Vite project, starts a loopback server on port 4184, and mounts them in succession.
+
+The site uses a single upstream React Bits effect in the gallery heading. All eleven exported examples come from local code. Gallery prices and quotes are sample content.

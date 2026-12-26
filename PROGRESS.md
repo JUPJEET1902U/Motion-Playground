@@ -1,9 +1,20 @@
-# Motion Playground V2 — deployment candidate
+# Motion Playground V2 verification
 
-Built on development/v2 from 2a34953. All eleven experiment implementations are preserved. See README for launch instructions. The gallery uses ten live examples in Gallery.jsx, superseding the four earlier draft components. Shiny Text is the upstream integration. The other effects are local. Agent guides are included but have not been installed in the three clients.
+Release candidate based on 1724063, development/v2. No merge or deployment.
 
-## Verification
+| Phase | Evidence and scope |
+| --- | --- |
+| 1. React Bits | Shiny Text powers the gallery title, with attribution and license in public/. Only local snippets are exported. |
+| 2. Catalogue | The 11 live experiments supply categories, descriptions, dependencies, controls and defaults to the checked JSON catalogue. |
+| 3. Studio | Preview size, fullscreen dialog, configuration downloads, source downloads and reset tested. Added pulse count, type size and color, autopilot, additional palettes and speeds. Ring uses torus geometry. Historical mock labels and ranges are not a one-to-one specification of the current controls. |
+| 4. Sections | Ten selectable live examples in Gallery.jsx. The four earlier drafts remain unused. Pricing and quotes are samples. |
+| 5. Agent guides | Provided under .agents, .opencode and .hermes. Client installation and discovery untested. |
+| 6. Performance and accessibility | Tested reduced-motion preview notices, Escape dismissal, WebGL software fallback tier and synthetic graphics profiles. No physical GPU benchmark or exhaustive accessibility audit. |
+| 7. Verification | See below. |
+| 8. GitHub | Development branch only. V1 and main remain separate. |
 
-npm ci, npm run lint, npm run build and whitespace checks passed. Production Chromium checks passed for lab controls (84), behavior labs (58), navigation (33), turn (11), wipe (9), responsive (88). The additional studio script checked ten panel selections, export filenames, three viewport widths and closing and reopening the dialog. Adaptive graphics checks (17) passed on the development server using SwiftShader. The quality suite checks software rendering before exercising the medium profile and its downgrade. Physical devices and a hosted deployment were not tested.
+Clean npm ci, production build, lint, catalogue and whitespace checks passed. npm audit returned zero known vulnerabilities. The rebuilt dist matched the preview under test.
 
-The tablet grid now pairs previews from 800 to 920px. The test scripts use system temp paths. No production publication or main merge was performed.
+Chromium regression checks: lab controls 87, animation behaviour 58, navigation 33, turn 11, wipe 9, responsive 88, graphics quality 17. Graphics uses the dev-only test API. Other suites used production output. Additional checks cover gallery selection, control effects, preview widths and downloaded file contents for all 11 experiments. The standalone exports also built and mounted in a second Vite app. A cursor teardown race caught by that test was fixed.
+
+These checks do not guarantee every interaction, browser or device. Verify physical touch input and hardware GPU performance separately. See README for reproduction.

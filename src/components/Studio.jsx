@@ -30,6 +30,9 @@ export default function Studio({experiment, values, speed, playing, children}) {
     const doc = event.target.contentDocument
     document.querySelectorAll('style,link[rel=stylesheet]').forEach(node => doc.head.append(node.cloneNode(true)))
     doc.body.style.margin = '0'
+    doc.addEventListener('keydown', event => {
+      if (event.key === 'Escape') dialog.current?.close()
+    })
     mount(doc.body)
   }
   return <>
@@ -38,6 +41,7 @@ export default function Studio({experiment, values, speed, playing, children}) {
       <button onClick={copy}>Copy settings</button>
       <button onClick={()=>save(experiment.id+'.json', json)}>Save JSON</button>
       <button onClick={()=>save(experiment.file, experiment.code)}>Download JSX</button>
+      <small className="motion-notice">Reduced motion enabled</small>
       <small role="status">{status}</small>
     </div>
     {!target && children}

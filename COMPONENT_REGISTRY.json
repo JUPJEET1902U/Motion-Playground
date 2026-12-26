@@ -2,69 +2,598 @@
   "experiments": [
     {
       "id": "magnetic-buttons",
+      "category": "Magnetic pull",
+      "description": "Pointer distance is converted into a pull vector, then handed to two Motion springs. The pill follows the cursor through a stiff spring while its label drifts through a softer one, creating a subtle parallax depth.",
       "library": "Motion",
+      "dependencies": {
+        "react": "^19.3.1",
+        "motion": "^15.0.3"
+      },
       "snippet": "MagneticButton.jsx",
-      "preview": "#/lab/magnetic-buttons"
+      "preview": "#/lab/magnetic-buttons",
+      "defaults": {
+        "strength": 0.45,
+        "radius": 150,
+        "feel": "Balanced",
+        "drift": 0.22,
+        "field": true,
+        "pulses": 1
+      },
+      "controls": [
+        {
+          "type": "range",
+          "key": "strength",
+          "label": "Magnetic pull",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "type": "range",
+          "key": "radius",
+          "label": "Field radius",
+          "min": 50,
+          "max": 300,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "key": "feel",
+          "label": "Spring feel",
+          "options": [
+            "Snappy",
+            "Balanced",
+            "Soft"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "drift",
+          "label": "Label drift",
+          "min": 0,
+          "max": 0.5,
+          "step": 0.02,
+          "unit": ""
+        },
+        {
+          "type": "toggle",
+          "key": "field",
+          "label": "Show field rings"
+        },
+        {
+          "type": "range",
+          "key": "pulses",
+          "label": "Pulse count",
+          "min": 1,
+          "max": 5,
+          "step": 1
+        }
+      ]
     },
     {
       "id": "orbital-object",
+      "category": "Interactive 3D",
+      "description": "A custom ShaderMaterial bends the geometry with layered sine waves, mixes three palette colours by normal and height, and adds a fresnel rim with two specular lobes. Pointer drag adjusts target rotation; the render loop eases toward it and idles when off-screen.",
       "library": "Three.js",
+      "dependencies": {
+        "react": "^19.3.1",
+        "three": "^0.188.0"
+      },
       "snippet": "OrbitalObject.jsx",
-      "preview": "#/lab/orbital-object"
+      "preview": "#/lab/orbital-object",
+      "defaults": {
+        "geometry": "Knot",
+        "distortion": 0.28,
+        "spin": 0.45,
+        "palette": "Aurora"
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "geometry",
+          "label": "Geometry",
+          "options": [
+            "Knot",
+            "Gem",
+            "Ring"
+          ]
+        },
+        {
+          "type": "select",
+          "key": "palette",
+          "label": "Palette",
+          "options": [
+            "Aurora",
+            "Solar",
+            "Prism",
+            "Coral",
+            "Violet",
+            "Cyan"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "distortion",
+          "label": "Distortion",
+          "min": 0,
+          "max": 1.2,
+          "step": 0.02,
+          "unit": ""
+        },
+        {
+          "type": "range",
+          "key": "spin",
+          "label": "Auto-spin",
+          "min": 0,
+          "max": 1.4,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ]
     },
     {
       "id": "cinematic-scroll",
+      "category": "Cinematic scroll",
+      "description": "A nested scroller keeps the page still while ScrollTrigger pins the viewport and scrubs a horizontal track. Each panel reads its distance from centre and offsets art, ghost numerals and copy at different rates for depth.",
       "library": "GSAP",
+      "dependencies": {
+        "react": "^19.3.1",
+        "gsap": "^3.15.1"
+      },
       "snippet": "CinematicScroll.jsx",
-      "preview": "#/lab/cinematic-scroll"
+      "preview": "#/lab/cinematic-scroll",
+      "defaults": {
+        "pace": "Balanced",
+        "depth": 0.6,
+        "vignette": true
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "pace",
+          "label": "Scroll length",
+          "options": [
+            "Brisk",
+            "Balanced",
+            "Slow"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "depth",
+          "label": "Layer depth",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "unit": ""
+        },
+        {
+          "type": "toggle",
+          "key": "vignette",
+          "label": "Film vignette"
+        }
+      ]
     },
     {
       "id": "cursor-field",
+      "category": "Mouse follower",
+      "description": "One transform-only RAF loop moves three layers toward the pointer at different rates: a slow aura, a quick ring and an eighteen-point trail. When the pointer leaves, an autopilot path takes over so the stage never feels empty.",
       "library": "Motion",
+      "dependencies": {
+        "react": "^19.3.1"
+      },
       "snippet": "CursorField.jsx",
-      "preview": "#/lab/cursor-field"
+      "preview": "#/lab/cursor-field",
+      "defaults": {
+        "lag": 0.14,
+        "trail": 10,
+        "mode": "Aura",
+        "blend": true,
+        "autopilot": true
+      },
+      "controls": [
+        {
+          "type": "range",
+          "key": "lag",
+          "label": "Lag",
+          "min": 0.01,
+          "max": 0.5,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "type": "range",
+          "key": "trail",
+          "label": "Trail length",
+          "min": 0,
+          "max": 18,
+          "step": 1,
+          "unit": "dots"
+        },
+        {
+          "type": "select",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Aura",
+            "Minimal",
+            "X-Ray"
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "blend",
+          "label": "Difference ring"
+        },
+        {
+          "type": "toggle",
+          "key": "autopilot",
+          "label": "Autopilot"
+        }
+      ]
     },
     {
       "id": "kinetic-type",
+      "category": "Animated type",
+      "description": "Anime.js v5 animates each character span directly. Wave bobs through a sine keyframe arc, Flip tumbles characters on the X axis, and Rise clips them up from below. Stagger and duration are live parameters of the same tween.",
       "library": "Anime.js",
+      "dependencies": {
+        "react": "^19.3.1",
+        "animejs": "^5.1.0"
+      },
       "snippet": "KineticType.jsx",
-      "preview": "#/lab/kinetic-type"
+      "preview": "#/lab/kinetic-type",
+      "defaults": {
+        "style": "Wave",
+        "duration": 1200,
+        "stagger": 55,
+        "scale": 100,
+        "accent": "#d7ff5f",
+        "loop": true
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "style",
+          "label": "Style",
+          "options": [
+            "Wave",
+            "Flip",
+            "Rise"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "duration",
+          "label": "Duration",
+          "min": 600,
+          "max": 2200,
+          "step": 100,
+          "unit": "ms"
+        },
+        {
+          "type": "range",
+          "key": "stagger",
+          "label": "Stagger",
+          "min": 20,
+          "max": 120,
+          "step": 5,
+          "unit": "ms"
+        },
+        {
+          "type": "toggle",
+          "key": "loop",
+          "label": "Loop"
+        },
+        {
+          "type": "range",
+          "key": "scale",
+          "label": "Type size",
+          "min": 60,
+          "max": 115,
+          "step": 5,
+          "unit": "%"
+        },
+        {
+          "type": "color",
+          "key": "accent",
+          "label": "Accent color"
+        }
+      ]
     },
     {
       "id": "card-deck",
+      "category": "3D card transitions",
+      "description": "Cards never move in the DOM. Each pass is tweened to the transform of its slot, and a GSAP timeline locks input while the front card exits, rotates through Z and rejoins the back of the stack. Switch Stack, Fan or Tunnel to reshape every slot at once.",
       "library": "GSAP",
+      "dependencies": {
+        "react": "^19.3.1",
+        "gsap": "^3.15.1"
+      },
       "snippet": "CardDeck.jsx",
-      "preview": "#/lab/card-deck"
+      "preview": "#/lab/card-deck",
+      "defaults": {
+        "layout": "Stack",
+        "depth": 150,
+        "duration": 0.8,
+        "spin": true
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "layout",
+          "label": "Layout",
+          "options": [
+            "Stack",
+            "Fan",
+            "Tunnel"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "depth",
+          "label": "Depth",
+          "min": 40,
+          "max": 300,
+          "step": 10,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "key": "duration",
+          "label": "Morph time",
+          "min": 0.1,
+          "max": 2,
+          "step": 0.05,
+          "unit": "s"
+        },
+        {
+          "type": "toggle",
+          "key": "spin",
+          "label": "Spin exit"
+        }
+      ]
     },
     {
       "id": "particle-field",
+      "category": "Particle effects",
+      "description": "Three target buffers live on the GPU. A single uniform blends between orb, torus and tide formations while twinkle, drift and colour pick their attributes in the vertex shader. No per-frame CPU position writes are needed.",
       "library": "Three.js",
+      "dependencies": {
+        "react": "^19.3.1",
+        "three": "^0.188.0"
+      },
       "snippet": "ParticleField.jsx",
-      "preview": "#/lab/particle-field"
+      "preview": "#/lab/particle-field",
+      "defaults": {
+        "formation": "Orb",
+        "energy": 1,
+        "size": 2.2,
+        "glow": true
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "formation",
+          "label": "Formation",
+          "options": [
+            "Orb",
+            "Torus",
+            "Tide"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "energy",
+          "label": "Energy",
+          "min": 0.2,
+          "max": 2,
+          "step": 0.1,
+          "unit": ""
+        },
+        {
+          "type": "range",
+          "key": "size",
+          "label": "Particle size",
+          "min": 1,
+          "max": 4.5,
+          "step": 0.25,
+          "unit": ""
+        },
+        {
+          "type": "toggle",
+          "key": "glow",
+          "label": "Additive glow"
+        }
+      ]
     },
     {
       "id": "slow-scroll",
+      "category": "Smooth scrolling",
+      "description": "A dedicated Lenis instance drives an overflow-hidden wrapper and translates its inner content. The slider maps directly to lerp, while wheel speed scales each wheel tick. Chapter buttons use Lenis.scrollTo for eased jumps.",
       "library": "Lenis",
+      "dependencies": {
+        "react": "^19.3.1",
+        "lenis": "^1.3.32"
+      },
       "snippet": "SlowScroll.jsx",
-      "preview": "#/lab/slow-scroll"
+      "preview": "#/lab/slow-scroll",
+      "defaults": {
+        "glide": 0.07,
+        "multiplier": 1
+      },
+      "controls": [
+        {
+          "type": "range",
+          "key": "glide",
+          "label": "Glide (lerp)",
+          "min": 0.01,
+          "max": 0.5,
+          "step": 0.01,
+          "unit": ""
+        },
+        {
+          "type": "range",
+          "key": "multiplier",
+          "label": "Wheel speed",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "unit": "×"
+        }
+      ]
     },
     {
       "id": "page-wipe",
+      "category": "Page transitions",
+      "description": "Three buttons swap the content of a miniature studio site. A GSAP timeline drives coloured columns, a clipped sheet or an iris to cover the viewport, swaps the page exactly at midpoint, then uncovers the new page. The same idea powers the real route change on this website.",
       "library": "GSAP",
+      "dependencies": {
+        "react": "^19.3.1",
+        "gsap": "^3.15.1"
+      },
       "snippet": "PageWipe.jsx",
-      "preview": "#/lab/page-wipe"
+      "preview": "#/lab/page-wipe",
+      "defaults": {
+        "style": "Columns",
+        "duration": 1000,
+        "palette": "Citrus"
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "style",
+          "label": "Transition",
+          "options": [
+            "Columns",
+            "Sweep",
+            "Iris"
+          ]
+        },
+        {
+          "type": "select",
+          "key": "palette",
+          "label": "Palette",
+          "options": [
+            "Citrus",
+            "Ember",
+            "Mono"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "duration",
+          "label": "Wipe time",
+          "min": 200,
+          "max": 3000,
+          "step": 100,
+          "unit": "ms"
+        }
+      ]
     },
     {
       "id": "page-turn",
+      "category": "Page-turn animation",
+      "description": "Each leaf is a real 3D sheet with a front and back face. Dragging computes a progress value from pointer distance and velocity; releasing hands that value to a GSAP tween that either lands the page or lets it fall back. Under-pages, cast shadows and glossy sheen update in sync with the rotation.",
       "library": "GSAP",
+      "dependencies": {
+        "react": "^19.3.1",
+        "gsap": "^3.15.1"
+      },
       "snippet": "PageTurn.jsx",
-      "preview": "#/lab/page-turn"
+      "preview": "#/lab/page-turn",
+      "defaults": {
+        "perspective": 2400,
+        "weight": "Art Paper",
+        "paper": "Ivory"
+      },
+      "controls": [
+        {
+          "type": "range",
+          "key": "perspective",
+          "label": "Perspective",
+          "min": 800,
+          "max": 3600,
+          "step": 100,
+          "unit": "px"
+        },
+        {
+          "type": "select",
+          "key": "weight",
+          "label": "Paper weight",
+          "options": [
+            "Light",
+            "Art Paper",
+            "Heavy"
+          ]
+        },
+        {
+          "type": "select",
+          "key": "paper",
+          "label": "Stock",
+          "options": [
+            "Ivory",
+            "Archive",
+            "Blueprint"
+          ]
+        }
+      ]
     },
     {
       "id": "timeline-console",
+      "category": "Playback controls",
+      "description": "Motion’s imperative animate() drives a multi-property keyframe set on the orb. The transport above the stage and the mirrored console inside it share the same playback state, while the rail seeks by setting the animation time directly.",
       "library": "Motion",
+      "dependencies": {
+        "react": "^19.3.1",
+        "motion": "^15.0.3"
+      },
       "snippet": "TimelineConsole.jsx",
-      "preview": "#/lab/timeline-console"
+      "preview": "#/lab/timeline-console",
+      "defaults": {
+        "path": "Figure 8",
+        "duration": 2.8,
+        "easing": "Smooth",
+        "loop": true
+      },
+      "controls": [
+        {
+          "type": "select",
+          "key": "path",
+          "label": "Path",
+          "options": [
+            "Figure 8",
+            "Orbit",
+            "Zigzag"
+          ]
+        },
+        {
+          "type": "range",
+          "key": "duration",
+          "label": "Duration",
+          "min": 1.2,
+          "max": 4,
+          "step": 0.1,
+          "unit": "s"
+        },
+        {
+          "type": "select",
+          "key": "easing",
+          "label": "Easing",
+          "options": [
+            "Smooth",
+            "Snappy",
+            "Elastic"
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "loop",
+          "label": "Loop"
+        }
+      ]
     }
   ],
   "sections": [

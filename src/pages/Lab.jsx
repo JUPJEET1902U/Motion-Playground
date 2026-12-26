@@ -37,6 +37,7 @@ function formatValue(control, value) {
 }
 
 function Control({ control, value, onChange }) {
+  if (control.type === 'color') return <label className="ctl ctl__head">{control.label}<input type="color" value={value} onChange={event=>onChange(event.target.value)}/></label>
   if (control.type === 'range') {
     const min = control.min
     const max = control.max
@@ -154,7 +155,7 @@ function Workbench({ experiment, index, navigate }) {
           </button>
 
           <div className="transport__speeds" role="group" aria-label="Playback speed">
-            {SPEEDS.map((option) => (
+            {(experiment.id === "page-turn" || experiment.id === "page-wipe" ? [...SPEEDS, 2, 3] : [...SPEEDS, 2]).map((option) => (
               <button
                 key={option}
                 type="button"
