@@ -10,6 +10,7 @@
  */
 
 import { UPSTREAM } from '../reactbits/catalog.js'
+import { getSection, defaultContent, defaultDesign } from './sections.js'
 import rendererRaw from '../components/sections/SectionRenderer.jsx?raw'
 import baseCssRaw from '../styles/sections-base.css?raw'
 import cardsCssRaw from '../styles/sections-cards.css?raw'
@@ -197,4 +198,70 @@ export function parseSectionConfig(text, section) {
 
   if (!applied) throw new Error('No recognised content fields or design tokens were found.')
   return { content, design, applied }
+}
+
+const SHARED_TOKEN_DEFAULTS = { bg: '#07080a', ink: '#f4f1ea', accent: '#d7ff5f', font: 'sans', radius: 22 }
+const MAX_COMPOSITION_SECTIONS = 14
+
+/**
+ * Validate a composition config exported from Composition Studio and turn it
+ * back into builder state. Unknown section ids and extra sections beyond the
+ * 14-section cap are skipped and reported; never mutates anything on failure.
+ */
+export function parseCompositionConfig(text) {
+  let parsed
+  try {
+    parsed = JSON.parse(text)
+  } catch {
+    throw new Error('That file is not valid JSON.')
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('Expected a composition config object.')
+  }
+  if (parsed.kind && parsed.kind !== 'motion-playground-composition') {
+    throw new Error('That JSON is not a Motion Playground composition config.')
+  }
+  if (!Array.isArray(parsed.sections)) {
+    throw new Error('No "sections" list was found in that composition config.')
+  }
+
+  const tokens = { ...SHARED_TOKEN_DEFAULTS }
+  const incomingTokens = parsed.sharedTokens && typeof parsed.sharedTokens === 'object' ? parsed.sharedTokens : {}
+  for (const key of ['bg', 'ink', 'accent']) {
+    if (typeof incomingTokens[key] === 'string' && /^#[0-9a-f]{6}$/i.test(incomingTokens[key])) {
+      tokens[key] = incomingTokens[key].toLowerCase()
+    }
+  }
+  if (['sans', 'serif', 'mono'].includes(incomingTokens.font)) tokens.font = incomingTokens.font
+  if (incomingTokens.radius !== undefined) tokens.radius = clampNumber(incomingTokens.radius, 22, 0, 48)
+
+  const sections = []
+  let skipped = 0
+  for (const entry of parsed.sections) {
+    if (!entry || typeof entry !== 'object') {
+      skipped += 1
+      continue
+    }
+    const section = getSection(entry.id)
+    if (!section || sections.length >= MAX_COMPOSITION_SECTIONS) {
+      skipped += 1
+      continue
+    }
+    let applied = { content: {}, design: {} }
+    try {
+      applied = parseSectionConfig(JSON.stringify({ content: entry.content, design: entry.design }), section)
+    } catch {
+      // A section entry with no recognisable fields keeps the section defaults.
+    }
+    sections.push({
+      id: section.id,
+      useShared: entry.useSharedTokens !== false && entry.useShared !== false,
+      content: { ...defaultContent(section), ...applied.content },
+      design: { ...defaultDesign(section), ...applied.design },
+    })
+  }
+  if (!sections.length) throw new Error('No recognised sections were found in that composition config.')
+
+  const name = typeof parsed.name === 'string' && parsed.name.trim() ? parsed.name.trim().slice(0, 60) : 'Imported composition'
+  return { name, tokens, sections, skipped }
 }

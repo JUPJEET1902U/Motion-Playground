@@ -10,12 +10,13 @@ import {
   buildSectionGlue,
   buildSectionsCss,
   buildSectionNotice,
-  buildSectionInstall
+  buildSectionInstall,
+  parseCompositionConfig
 } from '../data/sectionUsage.js'
 import SectionCanvas from '../components/sections/SectionCanvas.jsx'
 import { ContentFields, DesignFields } from '../components/sections/SectionFields.jsx'
 import { ArrowDown, ArrowUp, Check, Copy, Play, Replay } from '../components/Icons.jsx'
-import { DownloadIcon, ExpandIcon, MonitorIcon, PhoneIcon, TabletIcon, TrashIcon } from '../components/Ui.jsx'
+import { DownloadIcon, ExpandIcon, MonitorIcon, PhoneIcon, TabletIcon, TrashIcon, UploadIcon } from '../components/Ui.jsx'
 import { useStoredState } from '../hooks/useStoredState.js'
 import { copyToClipboard, downloadText } from '../lib/codeExport.js'
 import { prefersReducedMotion } from '../hooks/useInViewport.js'
@@ -194,7 +195,10 @@ export default function Compose() {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [loadName, setLoadName] = useState('')
   const [message, setMessage] = useState(null)
+  const [importText, setImportText] = useState('')
+  const [importMessage, setImportMessage] = useState(null)
   const previewRef = useRef(null)
+  const fileRef = useRef(null)
   const requestedRef = useRef(false)
 
   // Normalise a possibly stale stored composition (older shape / removed ids).
@@ -418,6 +422,47 @@ export default function Compose() {
   const downloadGlue = (kind) => {
     if (kind === 'glue') downloadText('sections/SectionRenderer.jsx', buildSectionGlue(), 'text/javascript')
     else if (kind === 'css') downloadText('sections/sections.css', buildSectionsCss(), 'text/css')
+  }
+
+  const applyCompositionImport = () => {
+    try {
+      const result = parseCompositionConfig(importText)
+      const nextItems = result.sections.map((entry) => ({
+        uid: nextUid(entry.id),
+        id: entry.id,
+        useShared: entry.useShared,
+        content: entry.content,
+        design: entry.design
+      }))
+      mutate({ name: result.name, tokens: result.tokens, items: nextItems })
+      setActiveUid(nextItems[0]?.uid || null)
+      setLoadName('')
+      setImportText('')
+      setRenderKey((value) => value + 1)
+      setBuilderTab('structure')
+      setMessage(null)
+      const skipped = result.skipped ? ` · ${result.skipped} skipped` : ''
+      setImportMessage({
+        tone: 'ok',
+        text: `Imported composition “${result.name}” with ${nextItems.length} section${nextItems.length === 1 ? '' : 's'}${skipped}.`
+      })
+    } catch (error) {
+      setImportMessage({ tone: 'error', text: error.message })
+    }
+  }
+
+  const readImportFile = async (file) => {
+    if (!file) return
+    if (file.size > 256 * 1024) {
+      setImportMessage({ tone: 'error', text: 'That file is larger than 256 KB and is not a composition config.' })
+      return
+    }
+    try {
+      setImportText(await file.text())
+      setImportMessage({ tone: 'ok', text: `Loaded ${file.name}. Review it and press “Apply config”.` })
+    } catch {
+      setImportMessage({ tone: 'error', text: 'Could not read that file.' })
+    }
   }
 
   const toggleFullscreen = async () => {
@@ -793,6 +838,49 @@ export default function Compose() {
                 React Bits licence: MIT + Commons Clause v1.0 · Copyright 2026 David Haz. Install each component with the commands on
                 the “Install commands” tab, then copy <code>SectionRenderer.jsx</code> and <code>sections.css</code> next to your app.
               </p>
+              <div className="sx-import compose-import">
+                <h3>Import a composition config</h3>
+                <p>
+                  Paste a Config JSON export from this page or another composition. Sections, shared tokens and per-section
+                  content are validated before anything changes; unknown sections are skipped.
+                </p>
+                <label className="sr-only" htmlFor="compose-import-text">
+                  Composition config JSON
+                </label>
+                <textarea
+                  id="compose-import-text"
+                  rows={6}
+                  value={importText}
+                  onChange={(event) => setImportText(event.target.value)}
+                  placeholder={'{ "kind": "motion-playground-composition", "name": "…", "sections": [ … ] }'}
+                  spellCheck="false"
+                />
+                <div className="sx-import__actions">
+                  <button type="button" className="btn btn--accent btn--sm" onClick={applyCompositionImport} disabled={!importText.trim()}>
+                    Apply config
+                  </button>
+                  <button type="button" className="btn btn--ghost btn--sm" onClick={() => fileRef.current?.click()}>
+                    <UploadIcon size={14} /> Choose file
+                  </button>
+                  <CopyButton className="btn btn--ghost btn--sm" text={configJson} label="Copy current config" />
+                  <input
+                    ref={fileRef}
+                    type="file"
+                    accept="application/json,.json"
+                    className="sr-only"
+                    tabIndex={-1}
+                    onChange={(event) => {
+                      readImportFile(event.target.files?.[0])
+                      event.target.value = ''
+                    }}
+                  />
+                </div>
+                {importMessage ? (
+                  <p className={`sx-import__msg sx-import__msg--${importMessage.tone}`} role={importMessage.tone === 'error' ? 'alert' : 'status'}>
+                    {importMessage.text}
+                  </p>
+                ) : null}
+              </div>
             </div>
           ) : null}
         </aside>

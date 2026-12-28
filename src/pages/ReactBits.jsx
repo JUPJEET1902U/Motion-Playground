@@ -202,7 +202,7 @@ export default function ReactBits() {
   const onGridKeyDown = (event) => {
     const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']
     if (!keys.includes(event.key)) return
-    const cards = Array.from(gridRef.current?.querySelectorAll('[data-rb-card] a.rb-card__title') || [])
+    const cards = Array.from(gridRef.current?.querySelectorAll('[data-rb-card] .rb-card__title a') || [])
     const current = cards.indexOf(document.activeElement)
     if (current === -1) return
     const columns = window.innerWidth >= 1180 ? 3 : window.innerWidth >= 720 ? 2 : 1

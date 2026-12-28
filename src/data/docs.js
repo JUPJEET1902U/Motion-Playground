@@ -338,7 +338,7 @@ export const DOCS = [
           '1 · Arrange — add a section from the grouped picker (capped at 14 sections to keep previews responsive), select a row, reorder with the up/down buttons, or remove it. The combined preview updates immediately and highlights the active section.',
           '2 · Content — edit the active section with the same field controls used on the section detail page. Each section can inherit the shared tokens or switch them off for its own design override.',
           '3 · Shared tokens — set background, ink, accent, display font and radius for the whole composition, with quick palettes and accent swatches. Only sections using shared tokens change.',
-          '4 · Export — Composition JSX (renders every section with your content and tokens), config JSON (sections, shared tokens, React Bits install commands), install commands and licence notices. Glue files can be downloaded here too.'
+          '4 · Export — Composition JSX (renders every section with your content and tokens), config JSON (sections, shared tokens, React Bits install commands), install commands and licence notices. Glue files can be downloaded here too, and the Import a composition config panel validates a pasted or chosen Config JSON (sections, tokens, content) before replacing the canvas; unknown sections are skipped and reported.'
         ]
       },
       { type: 'h', text: 'Saving and restoring' },
@@ -411,7 +411,7 @@ export const DOCS = [
         type: 'links',
         items: [
           { label: 'Open the AI Toolkit', to: '/ai-toolkit' },
-          { label: 'Skill authoring guide (AI_SKILLS_GUIDE.md)', to: '/docs/licensing' }
+          { label: 'AI Toolkit guide (AI_SKILLS_GUIDE.md)', to: '/docs/ai-toolkit' }
         ]
       }
     ]

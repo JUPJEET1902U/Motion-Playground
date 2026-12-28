@@ -706,7 +706,15 @@ function StudioWorkbench({ item }) {
               <div>
                 <dt>Local files</dt>
                 <dd>
-                  <code>{item.localPath}</code> + <code>{item.localPath.replace('.jsx', '.css')}</code>
+                  <code>{item.localPath}</code>
+                  {item.hasCss ? (
+                    <>
+                      {' '}
+                      + <code>{item.localPath.replace('.jsx', '.css')}</code>
+                    </>
+                  ) : (
+                    ' (single file, no companion CSS)'
+                  )}
                 </dd>
               </div>
               <div>

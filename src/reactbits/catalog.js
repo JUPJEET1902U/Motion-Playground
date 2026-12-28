@@ -790,12 +790,17 @@ const ENTRY_META = {
   },
 }
 
+// These JS-CSS registry items ship as a single self-contained .jsx file with
+// no companion stylesheet under src/reactbits/.
+export const NO_CSS_COMPONENTS = new Set(['AnimatedContent', 'BlurText', 'ClickSpark', 'CountUp', 'Magnet', 'SplitText'])
+
 export const REACT_BITS = Object.entries(ENTRY_META).map(([id, meta]) => ({
   id,
   ...meta,
   upstreamFolder: meta.folder,
   upstreamPath: `src/content/${meta.folder}/${meta.name}`,
   localPath: `src/reactbits/${meta.name}.jsx`,
+  hasCss: !NO_CSS_COMPONENTS.has(meta.name),
   registryItem: `${meta.name}-JS-CSS`,
   installCommand: `npx shadcn@latest add @react-bits/${meta.name}-JS-CSS`,
   registryFile: `https://reactbits.dev/r/${meta.name}-JS-CSS.json`,

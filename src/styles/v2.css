@@ -2415,44 +2415,44 @@
   scrollbar-color: rgba(244, 241, 234, 0.2) transparent;
 }
 
-.ctl {
+.studio__controls .ctl {
   padding: 9px 0;
   border-bottom: 1px solid rgba(244, 241, 234, 0.055);
 }
 
-.ctl:last-child {
+.studio__controls .ctl:last-child {
   border-bottom: 0;
 }
 
-.ctl label {
+.studio__controls .ctl label {
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--ink-2);
 }
 
-.ctl--range-row .ctl__top,
-.ctl--select-row,
-.ctl--toggle-row,
-.ctl--color-row {
+.studio__controls .ctl--range-row .ctl__top,
+.studio__controls .ctl--select-row,
+.studio__controls .ctl--toggle-row,
+.studio__controls .ctl--color-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
-.ctl--select-row,
-.ctl--toggle-row,
-.ctl--color-row {
+.studio__controls .ctl--select-row,
+.studio__controls .ctl--toggle-row,
+.studio__controls .ctl--color-row {
   min-height: 42px;
 }
 
-.ctl__top output {
+.studio__controls .ctl__top output {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--lime);
 }
 
-.ctl--range-row input[type='range'] {
+.studio__controls .ctl--range-row input[type='range'] {
   width: 100%;
   height: 22px;
   margin-top: 2px;
@@ -2462,13 +2462,13 @@
   cursor: pointer;
 }
 
-.ctl--range-row input[type='range']::-webkit-slider-runnable-track {
+.studio__controls .ctl--range-row input[type='range']::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
   background: linear-gradient(to right, var(--lime) 0 var(--fill, 50%), rgba(244, 241, 234, 0.14) var(--fill, 50%) 100%);
 }
 
-.ctl--range-row input[type='range']::-webkit-slider-thumb {
+.studio__controls .ctl--range-row input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 16px;
   height: 16px;
@@ -2479,19 +2479,19 @@
   box-shadow: 0 0 0 1px rgba(244, 241, 234, 0.25);
 }
 
-.ctl--range-row input[type='range']::-moz-range-track {
+.studio__controls .ctl--range-row input[type='range']::-moz-range-track {
   height: 4px;
   border-radius: 999px;
   background: rgba(244, 241, 234, 0.14);
 }
 
-.ctl--range-row input[type='range']::-moz-range-progress {
+.studio__controls .ctl--range-row input[type='range']::-moz-range-progress {
   height: 4px;
   border-radius: 999px;
   background: var(--lime);
 }
 
-.ctl--range-row input[type='range']::-moz-range-thumb {
+.studio__controls .ctl--range-row input[type='range']::-moz-range-thumb {
   width: 12px;
   height: 12px;
   border-radius: 50%;
@@ -2499,15 +2499,15 @@
   border: 2px solid #0d1015;
 }
 
-.ctl--range-row input[type='range']:focus-visible,
-.ctl--select:focus-visible,
-.ctl--text:focus-visible,
-.ctl--switch:focus-visible {
+.studio__controls .ctl--range-row input[type='range']:focus-visible,
+.studio__controls .ctl--select:focus-visible,
+.studio__controls .ctl--text:focus-visible,
+.studio__controls .ctl--switch:focus-visible {
   outline: 2px solid var(--lime);
   outline-offset: 2px;
 }
 
-.ctl--select {
+.studio__controls .ctl--select {
   height: 34px;
   min-width: 132px;
   max-width: 60%;
@@ -2522,7 +2522,7 @@
   cursor: pointer;
 }
 
-.ctl--switch {
+.studio__controls .ctl--switch {
   position: relative;
   width: 42px;
   height: 24px;
@@ -2533,7 +2533,7 @@
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.ctl--switch span {
+.studio__controls .ctl--switch span {
   position: absolute;
   top: 50%;
   left: 3px;
@@ -2545,23 +2545,23 @@
   transition: transform 0.24s var(--ease-out), background-color 0.2s ease;
 }
 
-.ctl--switch.is-on {
+.studio__controls .ctl--switch.is-on {
   background: rgba(215, 255, 95, 0.25);
   border-color: rgba(215, 255, 95, 0.6);
 }
 
-.ctl--switch.is-on span {
+.studio__controls .ctl--switch.is-on span {
   transform: translate(17px, -50%);
   background: var(--lime);
 }
 
-.ctl__color {
+.studio__controls .ctl__color {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.ctl__color input[type='color'] {
+.studio__controls .ctl__color input[type='color'] {
   width: 30px;
   height: 30px;
   padding: 0;
@@ -2571,19 +2571,19 @@
   cursor: pointer;
 }
 
-.ctl__color code {
+.studio__controls .ctl__color code {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--muted);
 }
 
-.ctl--text-row {
+.studio__controls .ctl--text-row {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.ctl--text {
+.studio__controls .ctl--text {
   width: 100%;
   min-height: 36px;
   padding: 8px 10px;
