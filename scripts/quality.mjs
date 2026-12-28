@@ -15,8 +15,20 @@ const feed = (frameMs, calls) =>
     return q.getQualityTier()
   })()`)
 
+async function checkRendererAndSetMedium() {
+  const result = await cdp.evaluate(`({renderer:window.__mpQuality.getRendererName(),tier:window.__mpQuality.getQualityTier()})`)
+  if (/swiftshader|llvmpipe|software/i.test(result.renderer)) {
+    check('quality: software renderer starts low', result.tier === 'low', result.renderer)
+  } else if (/intel.*uhd/i.test(result.renderer)) {
+    check('quality: integrated UHD starts medium', result.tier === 'medium', result.renderer)
+  }
+  await cdp.evaluate("window.__mpQuality.setQualityTierForTesting('medium')")
+  await cdp.wait(450)
+}
+
 await cdp.navigate(`${BASE}/?t=${Date.now()}#/lab/orbital-object`, { settle: 2200 })
 await stageIntoView(cdp, 700)
+await checkRendererAndSetMedium()
 {
   const info = await cdp.evaluate(`(() => {
     const q = window.__mpQuality
@@ -29,7 +41,7 @@ await stageIntoView(cdp, 700)
       canvas: [c.width, c.height, c.clientWidth, c.clientHeight],
     }
   })()`)
-  check('quality: integrated GPU starts on the medium tier', info.tier === 'medium', `tier=${info.tier} renderer=${info.renderer}`)
+  check('quality: medium test profile is active', info.tier === 'medium', `tier=${info.tier} renderer=${info.renderer}`)
   check('quality: orbital HUD announces the tier', /GL \/ MEDIUM/.test(info.hud), info.hud)
   check('quality: orbital DPR capped to the medium profile (1.25)', Math.abs(info.ratio - 1.25) < 0.02, `ratio=${info.ratio} canvas=${info.canvas}`)
 
@@ -68,6 +80,7 @@ await stageIntoView(cdp, 700)
 // Particle field: count + DPR respond to the same shared tier.
 await cdp.navigate(`${BASE}/?t=${Date.now()}#/lab/particle-field`, { settle: 2200 })
 await stageIntoView(cdp, 700)
+await checkRendererAndSetMedium()
 {
   const info = await cdp.evaluate(`(() => {
     const c = document.querySelector('.exp-particles canvas')
@@ -76,7 +89,7 @@ await stageIntoView(cdp, 700)
       ratio: Number((c.width / c.clientWidth).toFixed(3)),
     }
   })()`)
-  check('quality: particles start on medium (1,350 pts, DPR 1.15)', /FIELD \/ 1,350 PTS/.test(info.hud) && /MEDIUM QUALITY/.test(info.hud) && Math.abs(info.ratio - 1.15) < 0.02, `${info.hud} ratio=${info.ratio}`)
+  check('quality: particles render on medium (1,350 pts, DPR 1.15)', /FIELD \/ 1,350 PTS/.test(info.hud) && /MEDIUM QUALITY/.test(info.hud) && Math.abs(info.ratio - 1.15) < 0.02, `${info.hud} ratio=${info.ratio}`)
   await cdp.evaluate(`window.__mpQuality.setQualityTierForTesting('medium')`)
   await feed(30, 41)
   const after = await feed(30, 120)

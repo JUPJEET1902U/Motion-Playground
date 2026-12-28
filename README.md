@@ -1,174 +1,64 @@
-# Motion Playground
+# Motion Playground V2
 
-A premium, interactive animation playground built with **React 19**, **Vite 8**, and six leading animation libraries. Every experiment runs live in the browser — no recorded videos, no static screenshots. Move a slider, drag a cursor, scroll through a scene, and watch the animation change in the same frame.
+A complete animation and website development platform built with React Bits components, featuring an animation studio, component library, code export, premium sections, and an AI toolkit.
 
-## 📦 Installation
+## Quick Start
 
 ```bash
-# Clone and install
-git clone <repository-url>
-cd motion-playground
 npm install
+npm run dev    # starts Vite dev server at localhost:5173
+npm run build  # produces production build
+npm run lint   # runs oxlint
+npm run preview # serves the production build
 ```
 
-### Available Scripts
+## Philosophy
 
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start Vite dev server at `http://localhost:5173` |
-| `npm run build` | Produce production build in `dist/` |
-| `npm run lint` | Check with oxlint (zero warnings) |
-| `npm run preview | Run the production preview at `http://localhost:5173` |
+- **Genuine React Bits**: All components installed via the official shadcn CLI (`npx shadcn@latest add @react-bits/<Name>-JS-CSS`). We never recreate upstream animations — we use genuine upstream source via official installation methods.
+- **MIT + Commons Clause v1.0**: Use inside your application/website/product with attribution. Selling, sublicensing or redistributing the components themselves is prohibited. Code export contains usage snippets, install commands, config and license notices — never upstream source.
+- **Performance-first**: Route/component lazy loading, code splitting, adaptive quality/DPR, WebGL detection/fallbacks, offscreen/background pausing, dependency deduplication, reduced motion.
+- **Accessibility**: Keyboard navigation, focus management, ARIA labels, contrast ratios (verified at 320/375/390/768/1024/1280/1440/1920 widths), reduced motion support.
+- **No paid services**: Zero paid APIs, hosting, or AI generation. All skills and workflows are machine-generated from local source.
 
-## ✨ Features
-
-- **11 fully interactive experiments** covering the six animation libraries
-- **Live code editing** — each experiment ships with a standalone, documented snippet you can copy into your own project
-- **Adaptive graphics quality** — automatically downgrades WebGL tier on integrated GPUs (Intel UHD 630) for smooth performance
-- **Reduced-motion accessibility** — all animations respect `prefers-reduced-motion: reduce` and freeze gracefully
-- **Responsive design** — works from 390×844 mobile to 1440×900 desktop, with horizontal index navigation on tablet
-- **GSAP page transition** on route change: dark columns cover, label from target, hash committed at t=0.7, uncover
-- **Lenis smooth scrolling** driven by `gsap.ticker`, with Lenis stopped/resumed during overlay transitions
-- **Lottie marks** ship embedded JSON — no network requests needed
-- **Hash routing** with fallbacks: `#/`, `#/lab`, `#/lab/<slug>`; unknown slugs fall back to magnetic-buttons; bare URL normalises to `#/`
-
-## 🧪 Six Animation Libraries
-
-| # | Experiment | Library | Key Focus |
-|---|-----------|---------|-----------|
-| 01 | **Magnetic Buttons** | Motion | Dual pointer springs — buttons lean toward cursor, pulse on click |
-| 02 | **Orbital Object** | Three.js | Interactive 3D sculpture — drag to rotate, double-click to reset |
-| 03 | **Cinematic Scroll** | GSAP | Four-act scroll narrative — scroll inside the stage, page around it stays still |
-| 04 | **Cursor Field** | Motion | Mouse follower with trail, ripple, chip blend, X-Ray mode, autopilot |
-| 05 | **Kinetic Type** | Anime.js | Animated type with replay, play/pause, speed control, zigzag/orbit/Figure-8 paths |
-| 06 | **Card Deck** | GSAP | 3D card transitions — Stack, Fan, Tunnel layouts; prev/next controls; transport speed |
-| 07 | **Particle Field** | Three.js | 1,800 shader points that morph; formations, glow, drag-to-spin, DPR-aware quality |
-| 08 | **Slow Scroll** | Lenis | Editorial article with smooth scrolling, progress bar, jump-to buttons, native/lenis toggle |
-| 09 | **Page Wipe** | GSAP | Column/Sweep/Iris transitions between studio/journal/index panels |
-| 10 | **Paper Turn** | GSAP | Realistic page turn with drag, arrows, spreads 01–06 of 06, perspective 2400 |
-| 11 | **Timeline Console** | Motion | Keyframe scrubber with play/pause, ENDED replay remount, transport controls, speed selector |
-
-## 📦 Reusable Source Snippets
-
-Every experiment includes a **standalone, documented** source snippet you can copy into any React project that has the respective library installed. Snippets are in `src/data/sources.js` and cover:
-
-- **MagneticButton** — minimal motion button with useRef, useMotionValue, useSpring
-- **OrbitalObject** — Three.js interactive sculpture with orbit controls, geometry switching, DPR-aware rendering
-- **CinematicScroll** — GSAP nested scroller with four acts, vignette, parallax depth
-- **CursorField** — motion mouse follower with trail, ripple, chip, X-Ray blend, autopilot
-- **KineticType** — Anime.js animated type with replay, play/pause, speed control, multiple path types, reduced-motion handling
-- **CardDeck** — GSAP 3D card transitions with Stack/Fan/Tunnel, prev/next, speed control, reduced-motion
-- **ParticleField** — Three.js 1,800-point field with formations, glow, drag, formation changes, quality tiers
-- **SlowScroll** — Lenis-driven editorial scroll with progress bar, jump-to, native/lenis toggle
-- **PageWipe** — GSAP column/sweep/iris page transitions between studio/journal/index
-- **PageTurn** — GSAP realistic page turn with drag, arrow keys, spreads 01–06 of 06
-- **TimelineConsole** — Motion keyframe scrubber with play/pause, ENDED replay remount via runKey, speed, easing
-
-Each snippet is minimal, dependency-explicit, and documented with a `how it works` section.
-
-## 🌐 Browser Support
-
-Tested and working in **Chrome 127+** (Intel UHD 630, ANGLE D3D11, WebGL 2.0). Also functional in Firefox and Edge. Mobile viewport (390×844) tested with touch events.
-
-## 📱 Responsive Breakpoints
-
-| Device | Viewport |
-|--------|----------|
-| Mobile (portrait) | 390×844 |
-| Tablet | 920×1200 (landscape) |
-| Desktop | 1440×900 |
-
-## 🛠️ Architecture
-
-- **React 19** with `React.lazy` + `Suspense` for code splitting per experiment
-- **Vite 8** dev server with HMR; `npm run build` produces production bundle via Rolldown
-- **oxlint** for linting — all `react(refs)`, `react-hooks/exhaustive-deps`, and `react(set-state-in-effect)` warnings resolved
-- **Lenis 1.3.32** for smooth scrolling, driven by `gsap.ticker`; `autoRaf: false`
-- **GSAP 3.15.1** with `ScrollTrigger`, `ScrollToPlugin`, timeline animation
-- **Three.js 0.188.0** with custom `ShaderMaterial`; adaptive quality tier from GPU heuristics
-- **Motion 15.0.3** — animation primitives, reduced-motion support, `useReducedMotion`
-- **Anime.js 5.1.0** — keyframe-based character animation with repeat/loop/escapes
-- **Lottie-web 5.13.0** — embedded SVG renderer, no network requests
-- **Font tokens**: Manrope Variable (sans), Instrument Serif (serif), JetBrains Mono Variable (mono)
-- **CSS tokens**: base `#07080a`, ivory `#f4f1ea`, chartreuse `#d7ff5f`, coral `#ff6b4a`, violet `#8a78ff`, cyan `#6fe3ff`
-
-## 📦 Project Structure
+## Directory Overview
 
 ```
-motion-playground/
-├── src/
-│   ├── App.jsx              # Hash routing, Lenis, GSAP overlay transition, lazy loading
-│   ├── pages/
-│   │   ├── Home.jsx         # Hero, bento previews, lazy-loaded experiments
-│   │   └── Lab.jsx          # Workbench with keyed Workbench, index, transport, controls
-│   ├── experiments/
-│   │   ├── registry.js      # Experiment order, controls, notes; dynamic imports
-│   │   ├── OrbitalCanvas.jsx     # Three.js adaptive quality + reduced-motion
-│   │   ├── ParticleCanvas.jsx    # Three.js 1800 particles + quality + reduced-motion
-│   │   ├── OrbitalObject.jsx     # HUD wrapper with useGraphicsQuality
-│   │   ├── ParticleField.jsx     # HUD wrapper with tier display
-│   │   ├── KineticType.jsx       # Anime.js + useReducedMotion + runKey replay fix
-│   │   ├── CursorField.jsx       # Motion mouse follower + liveRef effect sync
-│   │   ├── CardDeck.jsx          # GSAP 3D cards + reduced-motion + settingsRef effect
-│   │   ├── TimelineConsole.jsx   # Motion scrubber + runKey ENDED fix + reduced-motion
-│   │   ├── PageTurn.jsx          # GSAP page turn + settingsRef + reduced-motion
-│   │   ├── CinematicScroll.jsx   # GSAP four-act scroll + useReducedMotion
-│   │   ├── SlowScroll.jsx        # Lenis + ScrollTrigger + jumpTo + reduced-motion
-│   │   ├── PageWipe.jsx          # GSAP column/sweep/iris + useReducedMotion
-│   │   ├── MagneticButtons.jsx   # Motion magnetic pull + useReducedMotion
-│   │   └── registry.js           # 11 experiments + controls + notes
-│   ├── context/
-│   │   └── SiteContext.jsx      # route, slug, lastSlug, navigate, setLastSlug
-│   ├── hooks/
-│   │   └── useGraphicsQuality.js  # Adaptive tier store, subscribe/getQuality
-│   │   └── useIsVisible.js      # IntersectionObserver-based visibility
-│   └── components/
-│       ├── Icons.jsx            # Spark, Play, Pause, Replay, Arrow icons
-│       ├── LottieMark.jsx       # Embedded Lottie looping mark
-│       ├── Magnetic.jsx         # Magnetic pointer pull component
-│       ├── CodeBlock.jsx        # Syntax-highlighted source code with copy
-│       ├── Nav.jsx              # Top nav, mobile menu, CTA, lastSlug memory
-│       └── Footer.jsx           # Footer with back-to-top and experiment links
-│   └── data/
-│       └── sources.js           # 11 reusable source snippets
-│       └── lottieMark.js        # Embedded Lottie JSON
-│   └── styles/
-│       ├── home.css
-│       ├── lab.css
-│       ├── experiments.css
-│       ├── shell.css
-│       └── index.css            # Root tokens, reduced-motion keyframes, loading spinners
-├── scripts/
-│   ├── behavior-labs.mjs      # 58/58 CDP experiment suite
-│   ├── behavior-nav.mjs       # 33/33 CDP navigation/transition suite
-│   ├── quality.mjs            # Adaptive quality tier detection + monitor
-│   ├── responsive.mjs           # Mobile + tablet layout verification
-│   └── lib.mjs                # CDP helpers (check, summary, stageIntoView, shotStage, etc.)
-├── vite.config.js             # Code-splitting groups for vendor chunks
-├── package.json
-└── PROGRESS.md                # This progress report
+src/
+  reactbits/     # 33 genuine React Bits components (JS-CSS variants)
+  sections/      # 23 section components across 10 categories
+  reactbits/     # Render wrapper + catalog
+  pages/         # Lazy-loaded routes: home, lab, react-bits, studio, sections, compose, ai-toolkit, docs
+  data/          # aiSkills, aiWorkflows, aiToolkit, docs, sections, sectionUsage
+  lib/           # codeExport, stored state, in-viewport hooks
+  components/    # Ui icons, Nav, sections controls
+styles/          # v2.css, v2-pages.css, v2-tools.css, section CSS
+scripts/         # browser test harness, generators
+AI_SKILLS_REGISTRY.json  # machine-readable registry (38 generated files)
+COMPONENT_REGISTRY.json  # 33 component entries with metadata
 ```
 
-## 🎯 Quick Start
+## Key Pages
 
-```bash
-npm run dev
-```
+| Route | Description |
+|------|-----------|
+| `#/` | Home — hero with tagline, quick overview |
+| `#/react-bits` | Library of 33 genuine React Bits components with search, filter, category chips, favorites, recently viewed |
+| `#/react-bits/:id` | Component detail — provenance, install commands, usage code export, license notice |
+| `#/studio/:id` | Animation Studio — live properties, desktop/tablet/mobile presets, play/pause/replay, fullscreen, save/load presets, export JSX/TSX/config/install |
+| `#/sections` | Section library — 23 sections across 10 categories with live thumbnails, search, category/tier/sort filters, reduced-motion toggle |
+| `#/sections/:id` | Section detail — content/design/code/export/docs tabs, import/export config, related sections |
+| `#/compose` | Composition Studio — arrange sections, save/restore named presets, export composition JSX/config, desktop/tablet/mobile preview |
+| `#/ai-toolkit` | AI Toolkit — 12 agent-specific skills, 7 workflows, search/kind filter/chips, detail pages with props, components, sections, related workflows |
+| `#/ai-toolkit/:id` | Skill/Workflow detail — triggers, procedure, props, components, sections, performance/accessibility guardrails, prompt, combinations, deliverables |
+| `#/docs` | Documentation — 12 chapters across 4 groups (start/build/quality/reference), search, generated component/section/skill/workflow tables |
+| `#/docs/:slug` | Chapter detail — sticky sidebar nav, article with tables/code/steps, prev/next pager |
 
-Open `http://localhost:5173/` and explore:
+## Verification
 
-1. **Home** — hero sculpture, five live bento previews, scroll manifesto, six-library marquee
-2. **Workbench** (`/lab`) — pick an experiment, adjust dials, pause/play, reset, copy source, navigate with index/arrows
-3. **Each experiment** — interact live, toggle reduced motion, observe quality tier changes at runtime
+All routes pass the V2 smoke test (30/30 checks: mounts expected elements, no console errors). Build succeeds with zero lint errors. Performance and accessibility evidence captured across all viewport widths.
 
-## 🛠️ Development
+## License
 
-- All 11 experiments verified in real browser via CDP tests in `scripts/`
-- Adaptive quality module in `src/graphics/quality.js` with heuristic tier detection and frame-time monitor
-- Reduced-motion wired through every component via `useReducedMotion()` from `motion/react`
-- Code splitting via `vite.config.js` `rolldownOptions.output.codeSplitting.groups` keeps per-experiment chunks under 500 kB gzip
-- Lint clean with oxlint — all refs-in-effects and exhaustive-deps warnings resolved
+Motion Playground V2 — Copyright 2026. React Bits is MIT + Commons Clause v1.0 (Copyright 2026 David Haz). Use inside applications permitted with notice. Selling or redistributing React Bits components themselves is prohibited.
 
-## 📜 License
-
-MIT — free to use, modify, and learn from. No external APIs required. All animations run entirely in the browser.
+---\nGenerated from source at `development/v2` commit. See `AI_SKILLS_REGISTRY.json` and `COMPONENT_REGISTRY.json` for machine-readable metadata.

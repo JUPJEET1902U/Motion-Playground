@@ -19,11 +19,12 @@ export default function CursorField({ values = {}, playing = true }) {
   const [hoverChip, setHoverChip] = useState(false)
   const [ripple, setRipple] = useState(null)
 
-  const initialLive = { lag, playing, reduced: Boolean(reduced) }
+  const autopilot = values.autopilot ?? true
+  const initialLive = { lag, playing: playing && autopilot, reduced: Boolean(reduced) }
   const liveRef = useRef(initialLive)
   useEffect(() => {
-    liveRef.current = { lag, playing, reduced: Boolean(reduced) }
-  }, [lag, playing, reduced])
+    liveRef.current = { lag, playing: playing && autopilot, reduced: Boolean(reduced) }
+  }, [lag, playing, reduced, autopilot])
 
   const rawRef = useRef({ x: 0, y: 0 })
   const auraRefPos = useRef({ x: 0, y: 0 })

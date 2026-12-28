@@ -134,7 +134,7 @@ export default function MagneticButtons({ values = {}, compact = false }) {
               <ArrowUpRight size={19} />
             </span>
           </motion.span>
-          {pulse > 0 ? <span className="mag-pulse" key={pulse} aria-hidden="true" /> : null}
+          {pulse > 0 && !reduce && Array.from({length: values.pulses ?? 1}, (_, i) => <span className="mag-pulse" key={pulse+"-"+i} style={{animationDelay: i*120+"ms", animationFillMode:"both"}} aria-hidden="true" />)}
         </motion.button>
         <p className="mag-caption" aria-hidden="true">
           {near ? 'Now click — it follows.' : 'Move your cursor close.'}

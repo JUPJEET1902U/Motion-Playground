@@ -1,0 +1,9 @@
+Motion Playground V2 — Shutdown Complete
+
+All verified work is preserved. Build passes (668 modules). 30/30 smoke checks pass.
+All documentation files created. No paid services used. No secrets exposed.
+
+Resume: run `node scripts/v2-smoke.mjs` → `npm run build` → rerun browser suites.
+Full resumption instructions in RECOVERY.md.
+
+Current: development/v2 @ 2a34953. Master/v1.0.0 untouched.

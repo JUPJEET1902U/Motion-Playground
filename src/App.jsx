@@ -11,15 +11,30 @@ import './styles/experiments-b.css'
 import './styles/experiments-c.css'
 import './styles/experiments-d.css'
 import './styles/experiments-e.css'
+import './styles/v2.css'
+import './styles/sections-base.css'
+import './styles/sections-cards.css'
+import './styles/sections-commerce.css'
+import './styles/v2-pages.css'
+import './styles/v2-tools.css'
 import { SiteContext } from './context/SiteContext.js'
 import { EXPERIMENTS } from './experiments/registry.js'
+import { getReactBit } from './reactbits/catalog.js'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 
-// Route-level code splitting: the home page and the workbench arrive as their
-// own chunks after the shell has painted.
+// Route-level code splitting: every destination is its own chunk, so the
+// landing page never downloads the library, studio, sections or toolkit.
 const Home = lazy(() => import('./pages/Home.jsx'))
 const Lab = lazy(() => import('./pages/Lab.jsx'))
+const ReactBits = lazy(() => import('./pages/ReactBits.jsx'))
+const ReactBitDetail = lazy(() => import('./pages/ReactBitDetail.jsx'))
+const Studio = lazy(() => import('./pages/Studio.jsx'))
+const Sections = lazy(() => import('./pages/Sections.jsx'))
+const SectionDetail = lazy(() => import('./pages/SectionDetail.jsx'))
+const Compose = lazy(() => import('./pages/Compose.jsx'))
+const AiToolkit = lazy(() => import('./pages/AiToolkit.jsx'))
+const Docs = lazy(() => import('./pages/Docs.jsx'))
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -27,14 +42,76 @@ const VALID_IDS = new Set(EXPERIMENTS.map((experiment) => experiment.id))
 const DEFAULT_SLUG = EXPERIMENTS[0].id
 const OVERLAY_COLUMNS = ['#0a0c10', '#0e1117', '#12161d', '#0e1117', '#0a0c10']
 
-function parseHash() {
-  const raw = window.location.hash.replace(/^#\/?/, '')
-  const parts = raw.split('/').filter(Boolean).map((part) => part.split('?')[0])
-  if (parts[0] === 'lab') {
+const TOP_LEVEL_PAGES = new Set(['react-bits', 'studio', 'sections', 'compose', 'ai-toolkit', 'docs'])
+
+function parseHash(hash = window.location.hash) {
+  const raw = String(hash).replace(/^#\/?/, '')
+  const parts = raw
+    .split('/')
+    .filter(Boolean)
+    .map((part) => part.split('?')[0])
+  const head = parts[0] || 'home'
+
+  if (head === 'lab') {
     const slug = parts[1] && VALID_IDS.has(parts[1]) ? parts[1] : DEFAULT_SLUG
     return { page: 'lab', slug }
   }
+  if (TOP_LEVEL_PAGES.has(head)) {
+    const slug = parts[1] ? decodeURIComponent(parts[1]) : null
+    return { page: head, slug }
+  }
   return { page: 'home', slug: null }
+}
+
+function overlayLabelFor(target) {
+  if (target.startsWith('/lab/')) {
+    const targetId = target.split('/')[2]
+    const found = EXPERIMENTS.find((experiment) => experiment.id === targetId)
+    return found ? `${found.number} — ${found.title}` : 'The Workbench'
+  }
+  if (target === '/lab') return 'The Workbench'
+  if (target === '/') return 'Motion Playground'
+  const [, head, slug] = target.split('/')
+  if (head === 'react-bits') {
+    const item = slug ? getReactBit(slug) : null
+    return item ? `React Bits — ${item.name}` : 'React Bits Library'
+  }
+  if (head === 'studio') {
+    const item = slug ? getReactBit(slug) : null
+    return item ? `Animation Studio — ${item.name}` : 'Animation Studio'
+  }
+  if (head === 'sections') return slug ? 'Website Section' : 'Website Sections'
+  if (head === 'compose') return 'Composition Studio'
+  if (head === 'ai-toolkit') return 'AI Toolkit'
+  if (head === 'docs') return 'Documentation'
+  return 'Motion Playground'
+}
+
+function pageKey(route) {
+  if (route.page === 'home') return 'page-home'
+  if (route.page === 'lab') return `page-lab-${route.slug}`
+  return `page-${route.page}-${route.slug || 'index'}`
+}
+
+function renderRoute(route) {
+  switch (route.page) {
+    case 'lab':
+      return <Lab slug={route.slug} />
+    case 'react-bits':
+      return route.slug ? <ReactBitDetail id={route.slug} /> : <ReactBits />
+    case 'studio':
+      return <Studio id={route.slug} />
+    case 'sections':
+      return route.slug ? <SectionDetail id={route.slug} /> : <Sections />
+    case 'compose':
+      return <Compose />
+    case 'ai-toolkit':
+      return <AiToolkit section={route.slug} />
+    case 'docs':
+      return <Docs section={route.slug} />
+    default:
+      return <Home />
+  }
 }
 
 export default function App() {
@@ -120,7 +197,7 @@ export default function App() {
 
       if (transitioningRef.current) return
       if (currentHash === targetHash) {
-        scrollTo(0, { immediate: target === '/lab' })
+        scrollTo(0, { immediate: target.startsWith('/lab') })
         return
       }
 
@@ -133,9 +210,7 @@ export default function App() {
       const cols = overlay.querySelectorAll('.pagex__col')
       const mark = overlay.querySelector('.pagex__mark')
       const label = overlay.querySelector('.pagex__label')
-      const targetId = target.startsWith('/lab/') ? target.split('/')[2] : null
-      const found = targetId ? EXPERIMENTS.find((experiment) => experiment.id === targetId) : null
-      if (label) label.textContent = found ? `${found.number} — ${found.title}` : target.startsWith('/lab') ? 'The Workbench' : 'Motion Playground'
+      if (label) label.textContent = overlayLabelFor(target)
 
       transitioningRef.current = true
       lenisRef.current?.stop()
@@ -182,7 +257,7 @@ export default function App() {
           Skip to content
         </a>
         <Nav />
-        <main id="main" className="site-main" key={route.page === 'home' ? 'page-home' : `page-lab-${route.slug}`}>
+        <main id="main" className="site-main" key={pageKey(route)} tabIndex={-1}>
           <Suspense
             fallback={
               <div className="page-loading" role="status" aria-live="polite">
@@ -191,7 +266,7 @@ export default function App() {
               </div>
             }
           >
-            {route.page === 'home' ? <Home /> : <Lab slug={route.slug} />}
+            {renderRoute(route)}
           </Suspense>
         </main>
         <Footer />

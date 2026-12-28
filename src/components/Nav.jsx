@@ -1,15 +1,36 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSite } from '../context/SiteContext.js'
 import { EXPERIMENTS } from '../experiments/registry.js'
 import Magnetic from './Magnetic.jsx'
 import LottieMark from './LottieMark.jsx'
 import { ArrowUpRight, CloseIcon, LogoMark, MenuIcon } from './Icons.jsx'
 
+const LIBRARY_LINKS = [
+  { label: 'React Bits Library', to: '/react-bits', hint: '33 genuine components' },
+  { label: 'Website Sections', to: '/sections', hint: 'Premium section blocks' },
+  { label: 'Composition Studio', to: '/compose', hint: 'Arrange sections together' },
+  { label: 'AI Toolkit', to: '/ai-toolkit', hint: 'Skills for coding agents' },
+  { label: 'Documentation', to: '/docs', hint: 'Guides and references' },
+]
+
+const LIBRARY_PAGES = new Set(['react-bits', 'sections', 'compose', 'ai-toolkit', 'docs'])
+
 export default function Nav() {
   const { route, navigate, lastSlug, menuOpen, setMenuOpen, closeMenu, lenisRef } = useSite()
   const [scrolled, setScrolled] = useState(false)
+  const routeKey = `${route.page}/${route.slug || ''}`
+  const [libOpen, setLibOpen] = useState(false)
+  const [libRouteKey, setLibRouteKey] = useState(routeKey)
+  const moreRef = useRef(null)
+  if (libRouteKey !== routeKey) {
+    // Close the Library dropdown whenever the route changes (navigation, back/forward, manual hash edits).
+    setLibRouteKey(routeKey)
+    setLibOpen(false)
+  }
   const isHome = route.page === 'home'
   const isLab = route.page === 'lab'
+  const isStudio = route.page === 'studio'
+  const isLibrary = LIBRARY_PAGES.has(route.page)
 
   /* Pause the smooth scroller while the mobile menu covers the page */
   useEffect(() => {
@@ -27,7 +48,7 @@ export default function Nav() {
 
   /* The menu closes whichever way the viewport changes (e.g. rotating a phone) */
   useEffect(() => {
-    const query = window.matchMedia('(min-width: 861px)')
+    const query = window.matchMedia('(min-width: 901px)')
     const onChange = (event) => {
       if (event.matches) closeMenu()
     }
@@ -51,7 +72,27 @@ export default function Nav() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen, closeMenu])
 
+  useEffect(() => {
+    if (!libOpen) return undefined
+    const onKey = (event) => {
+      if (event.key === 'Escape') {
+        setLibOpen(false)
+        moreRef.current?.querySelector('button')?.focus()
+      }
+    }
+    const onPointer = (event) => {
+      if (!moreRef.current?.contains(event.target)) setLibOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onPointer)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onPointer)
+    }
+  }, [libOpen])
+
   const go = (to) => {
+    setLibOpen(false)
     closeMenu()
     navigate(to)
   }
@@ -94,6 +135,7 @@ export default function Nav() {
             </button>
             <a className="nav__anchor" href="#experiments" onClick={(event) => {
               event.preventDefault()
+              setLibOpen(false)
               closeMenu()
               if (isHome) {
                 const target = document.getElementById('experiments')
@@ -105,6 +147,51 @@ export default function Nav() {
             }}>
               Experiments
             </a>
+
+            <div className={`nav__more ${libOpen ? 'is-open' : ''}`} ref={moreRef}>
+              <button
+                type="button"
+                className={isLibrary ? 'is-active nav__more-btn' : 'nav__more-btn'}
+                aria-haspopup="true"
+                aria-expanded={libOpen}
+                aria-controls="nav-library-menu"
+                onClick={() => setLibOpen((value) => !value)}
+              >
+                Library
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </button>
+              <div id="nav-library-menu" className="nav__dropdown" role="menu" aria-label="Library">
+                {LIBRARY_LINKS.map((link) => (
+                  <a
+                    key={link.to}
+                    role="menuitem"
+                    href={`#${link.to}`}
+                    className={`nav__dropdown-item ${route.page === link.to.slice(1) ? 'is-current' : ''}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      go(link.to)
+                    }}
+                  >
+                    <span>
+                      <strong>{link.label}</strong>
+                      <i>{link.hint}</i>
+                    </span>
+                    <ArrowUpRight size={15} />
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className={isStudio ? 'is-active' : ''}
+              aria-current={isStudio ? 'page' : undefined}
+              onClick={() => go('/studio')}
+            >
+              Studio
+            </button>
           </nav>
 
           <div className="nav__right">
@@ -160,6 +247,23 @@ export default function Nav() {
               <span>02</span> Workbench <em>↗</em>
             </button>
           </nav>
+
+          <div className="mmenu__list mmenu__lib">
+            <span className="mmenu__label">Library &amp; studio</span>
+            <div className="mmenu__libgrid">
+              {LIBRARY_LINKS.concat([{ label: 'Animation Studio', to: '/studio', hint: 'Tune any React Bit live' }]).map((link, index) => (
+                <button
+                  key={link.to}
+                  type="button"
+                  className={route.page === link.to.slice(1) ? 'is-active' : ''}
+                  onClick={() => go(link.to)}
+                >
+                  <i>{String(index + 1).padStart(2, '0')}</i>
+                  {link.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           <div className="mmenu__list">
             <span className="mmenu__label">Jump to an experiment</span>

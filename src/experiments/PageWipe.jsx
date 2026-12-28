@@ -146,7 +146,7 @@ export default function PageWipe({ values = {}, speed = 1 }) {
 
     lockRef.current = true
     setBusy(true)
-    const total = Math.max(0.46, duration / 1000 / Math.max(0.5, speed))
+    const total = Math.max(0.18, duration / 1000 / Math.max(0.5, speed))
     overlay.style.display = 'block'
     const timeline = gsap.timeline({
       onComplete: () => {

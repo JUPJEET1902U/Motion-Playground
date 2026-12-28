@@ -187,7 +187,7 @@ export default function CinematicScroll({ depth = 0.6, pace = 1 }) {
     const track = trackRef.current
 
     const update = (progress) => {
-      barRef.current.style.transform = 'scaleX(' + progress + ')'
+      if (barRef.current) barRef.current.style.transform = 'scaleX(' + progress + ')'
       const width = pin.clientWidth
       const maxX = track.scrollWidth - width
       track.querySelectorAll('.cine-panel').forEach((panel, index) => {
@@ -263,6 +263,7 @@ export default function CursorField({ lag = 0.14, trailCount = 10, children }) {
     let raf = 0
     let ready = false
     const tick = (now) => {
+      if (!stageRef.current || !ringRef.current || !auraRef.current) return
       raf = requestAnimationFrame(tick)
       const rect = stageRef.current.getBoundingClientRect()
       if (!ready) {
@@ -588,7 +589,7 @@ export default function ParticleField({ mix = 0, size = 2.2 }) {
 
 // Formation map: Orb = 0, Torus = 1, Tide = 2. The shader blends adjacent targets.`,
 
-  'slow-scroll': String.raw`import { useEffect, useRef } from 'react'
+  'slow-scroll': String.raw`import React, { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
 
 export default function SlowScroll({ lerp = 0.07, wheelMultiplier = 1, children }) {
@@ -610,7 +611,7 @@ export default function SlowScroll({ lerp = 0.07, wheelMultiplier = 1, children 
     })
     lenisRef.current = lenis
     lenis.on('scroll', ({ progress }) => {
-      barRef.current.style.transform = 'scaleX(' + progress + ')'
+      if (barRef.current) barRef.current.style.transform = 'scaleX(' + progress + ')'
     })
 
     let raf = 0
@@ -646,7 +647,7 @@ export default function SlowScroll({ lerp = 0.07, wheelMultiplier = 1, children 
         <span ref={barRef} style={{ display: 'block', height: '100%', background: '#d7ff5f', transformOrigin: 'left' }} />
       </div>
       <button onClick={() => jumpTo(0)}>Back to top</button>
-      <button onClick={() => jumpTo(contentRef.current.children[2])}>Jump to chapter three</button>
+      {React.Children.count(children) >= 3 && <button onClick={() => jumpTo(contentRef.current.children[2])}>Jump to chapter three</button>}
     </div>
   )
 }

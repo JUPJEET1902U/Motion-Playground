@@ -734,7 +734,9 @@
   transform: translate(2px, -2px);
 }
 
-@media (max-width: 920px) {
+/* Keep the two-column bento at the 920px tablet breakpoint; only collapse
+   once the viewport is narrower than that. */
+@media (max-width: 900px) {
   .bento__card--magnetic,
   .bento__card--orbital,
   .bento__card--kinetic,
@@ -1099,4 +1101,9 @@
   color: var(--muted);
   font-size: 1rem;
   line-height: 1.65;
+}
+
+@media (min-width: 800px) and (max-width: 920px) {
+  .bento__grid .bento__card:not(.bento__card--particles) { grid-column: span 6; }
+  .bento__foot { flex-wrap: wrap; }
 }
