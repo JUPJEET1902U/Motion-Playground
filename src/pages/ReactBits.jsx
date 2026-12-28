@@ -33,17 +33,14 @@ function matchesText(item, needle) {
 function PreviewCard({ item, favorites, onToggleFavorite, onOpen }) {
   const stageRef = useRef(null)
   const inView = useInViewport(stageRef, { rootMargin: '140px' })
-  const [mounted, setMounted] = useState(false)
+  const [seen, setSeen] = useState(false)
   const [failed, setFailed] = useState(false)
   const fav = favorites.includes(item.id)
   const values = useMemo(() => getDefaults(item), [item])
-
-  useEffect(() => {
-    // Mount when the card approaches the viewport; unmount canvas previews once
-    // they leave it so at most a handful of live animations run at once.
-    if (inView) setMounted(true)
-    else if (item.tier === 'Heavy' || item.engine === 'webgl') setMounted(false)
-  }, [inView, item.tier, item.engine])
+  if (inView && !seen) setSeen(true)
+  // Mount when the card approaches the viewport; unmount canvas previews once
+  // they leave it so at most a handful of live animations run at once.
+  const mounted = inView || (item.tier !== 'Heavy' && item.engine !== 'webgl' && seen)
 
   return (
     <article className="rb-card" data-rb-card={item.id} data-tier={item.tier}>
@@ -135,13 +132,9 @@ export default function ReactBits() {
   const [sort, setSort] = useState('curated')
   const [favOnly, setFavOnly] = useState(false)
   const [favorites, setFavorites] = useStoredState('favorites', [])
-  const [recent, setRecent] = useState(() => readStore('recent', []))
+  const [recent] = useState(() => readStore('recent', []))
   const searchRef = useRef(null)
   const gridRef = useRef(null)
-
-  useEffect(() => {
-    setRecent(readStore('recent', []))
-  }, [])
 
   /* "/" focuses search, Escape clears it — unless the user is typing somewhere else. */
   useEffect(() => {

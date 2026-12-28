@@ -18,8 +18,15 @@ const LIBRARY_PAGES = new Set(['react-bits', 'sections', 'compose', 'ai-toolkit'
 export default function Nav() {
   const { route, navigate, lastSlug, menuOpen, setMenuOpen, closeMenu, lenisRef } = useSite()
   const [scrolled, setScrolled] = useState(false)
+  const routeKey = `${route.page}/${route.slug || ''}`
   const [libOpen, setLibOpen] = useState(false)
+  const [libRouteKey, setLibRouteKey] = useState(routeKey)
   const moreRef = useRef(null)
+  if (libRouteKey !== routeKey) {
+    // Close the Library dropdown whenever the route changes (navigation, back/forward, manual hash edits).
+    setLibRouteKey(routeKey)
+    setLibOpen(false)
+  }
   const isHome = route.page === 'home'
   const isLab = route.page === 'lab'
   const isStudio = route.page === 'studio'
@@ -64,10 +71,6 @@ export default function Nav() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen, closeMenu])
-
-  useEffect(() => {
-    setLibOpen(false)
-  }, [route.page, route.slug])
 
   useEffect(() => {
     if (!libOpen) return undefined

@@ -147,7 +147,16 @@ export async function connect({ preferUrl = 'about:blank' } = {}) {
     const rect = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return null; el.scrollIntoView({ block: 'center', inline: 'center' }); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()`)
     if (!rect) throw new Error(`clickSelector: not found: ${selector}`)
     await wait(350)
-    const fresh = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()`)
+    let fresh = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()`)
+    // Elements inside tall sticky columns can stay outside the viewport after a single
+    // scrollIntoView because the sticky box pins to its top edge. Nudge the window until
+    // the target's centre is actually on screen before dispatching pointer events.
+    const vp = await evaluate('({ w: innerWidth, h: innerHeight })')
+    if (fresh.y < 8 || fresh.y > vp.h - 8 || fresh.x < 4 || fresh.x > vp.w - 4) {
+      await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); if (!el) return; const r = el.getBoundingClientRect(); window.scrollBy(0, r.top + r.height / 2 - innerHeight / 2); })()`)
+      await wait(450)
+      fresh = await evaluate(`(() => { const el = document.querySelector(${JSON.stringify(selector)}); const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, h: r.height }; })()`)
+    }
     await click(fresh.x, fresh.y)
     await wait(120)
     return fresh

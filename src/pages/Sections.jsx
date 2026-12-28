@@ -36,12 +36,10 @@ function matches(item, needle) {
 function SectionCard({ section, reduced, index, onOpen, onFocusCard }) {
   const stageRef = useRef(null)
   const inView = useInViewport(stageRef, { rootMargin: '180px' })
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    if (inView) setMounted(true)
-    else if (section.tier === 'Heavy') setMounted(false)
-  }, [inView, section.tier])
+  const [seen, setSeen] = useState(false)
+  if (inView && !seen) setSeen(true)
+  // Light/Medium previews stay mounted once first seen; Heavy ones unmount when off-screen.
+  const mounted = inView || (section.tier !== 'Heavy' && seen)
 
   const handleKey = (event) => {
     const keys = ['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End']

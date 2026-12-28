@@ -1,4 +1,4 @@
-import { REACT_BITS, CATEGORIES, UPSTREAM } from '../src/reactbits/catalog.js'
+import { REACT_BITS, UPSTREAM } from '../src/reactbits/catalog.js'
 import { SECTION_BY_ID } from '../src/data/sections.js'
 
 const entries = REACT_BITS.map(item => ({

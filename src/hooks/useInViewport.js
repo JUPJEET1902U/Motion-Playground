@@ -6,15 +6,12 @@ import { useEffect, useState } from 'react'
  * the number of simultaneously animating components small.
  */
 export function useInViewport(ref, { rootMargin = '160px', once = false, threshold = 0 } = {}) {
-  const [inView, setInView] = useState(false)
+  // Without IntersectionObserver (very old browsers / SSR) treat content as visible.
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined')
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return undefined
-    if (typeof IntersectionObserver === 'undefined') {
-      setInView(true)
-      return undefined
-    }
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]

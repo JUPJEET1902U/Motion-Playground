@@ -47,7 +47,7 @@ function inkOn(hex) {
   return luminance > 0.62 ? '#0b0e06' : '#ffffff'
 }
 
-export function designVars(design) {
+function designVars(design) {
   const d = design || {}
   return {
     '--sx-accent': d.accent || '#d7ff5f',
@@ -298,7 +298,7 @@ function HeroEditorial({ content, design, reduced }) {
    Product showcases
    ========================================================================== */
 
-function ShowcaseSpotlight({ content, design, reduced }) {
+function ShowcaseSpotlight({ content, design }) {
   const features = lines(content.features).map((line) => {
     const [num, rest] = line.split('::').map((part) => part.trim())
     const [title, desc] = pipe(rest || '')
@@ -932,7 +932,7 @@ function TestimonialsFeature({ content, design, reduced }) {
    Image galleries
    ========================================================================== */
 
-function GalleryCircular({ content, design, reduced }) {
+function GalleryCircular({ content, reduced }) {
   const art = getArtSet(content.set || 'Aurora')
   const items = art.map((entry) => ({ image: entry.image, text: entry.title }))
   return (
@@ -1538,10 +1538,6 @@ const COMPONENTS = {
   'cta-starborder': CtaStarborder,
   'cta-magnet': CtaMagnet,
   'cta-newsletter': CtaNewsletter
-}
-
-export function sectionComponentIds() {
-  return Object.keys(COMPONENTS)
 }
 
 export default function SectionRenderer({ id, section, content, design, reduced = false, preview = true, className = '' }) {

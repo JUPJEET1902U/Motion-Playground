@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 /**
  * Small localStorage-backed state hook. All keys live under the "mp.v2."
@@ -53,9 +53,9 @@ export function useStoredState(key, initialValue) {
 }
 
 export function useHydrated() {
-  const [hydrated, setHydrated] = useState(false)
-  useEffect(() => {
-    setHydrated(true)
-  }, [])
-  return hydrated
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 }

@@ -44,7 +44,7 @@ const OVERLAY_COLUMNS = ['#0a0c10', '#0e1117', '#12161d', '#0e1117', '#0a0c10']
 
 const TOP_LEVEL_PAGES = new Set(['react-bits', 'studio', 'sections', 'compose', 'ai-toolkit', 'docs'])
 
-export function parseHash(hash = window.location.hash) {
+function parseHash(hash = window.location.hash) {
   const raw = String(hash).replace(/^#\/?/, '')
   const parts = raw
     .split('/')
