@@ -94,6 +94,23 @@ export default function SectionDetail({ id }) {
   )
   const [draft, setDraft] = useStoredState(`section.draft.${id}`, initial)
 
+  // Derive content, tokens and export code together so exports stay stable across
+  // unrelated re-renders (for example pressing Copy) and only change with edits.
+  const model = useMemo(() => {
+    if (!section) return null
+    const content = { ...initial.content, ...(draft.content || {}) }
+    const design = { ...initial.design, ...(draft.design || {}) }
+    const codeTexts = {
+      jsx: buildSectionJsx(section, content, design),
+      tsx: `${buildSectionTsxNote(section)}\n${buildSectionJsx(section, content, design)}`,
+      css: buildSectionTokensCss(section, design),
+      config: JSON.stringify(buildSectionConfig(section, content, design), null, 2),
+      install: buildSectionInstall(section),
+      notice: buildSectionNotice(section)
+    }
+    return { content, design, codeTexts }
+  }, [section, initial, draft])
+
   useEffect(() => {
     const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement))
     document.addEventListener('fullscreenchange', onFs)
@@ -122,8 +139,7 @@ export default function SectionDetail({ id }) {
     )
   }
 
-  const content = { ...initial.content, ...(draft.content || {}) }
-  const design = { ...initial.design, ...(draft.design || {}) }
+  const { content, design, codeTexts } = model
 
   const updateContent = (patch) => {
     setDraft((previous) => ({
@@ -143,14 +159,6 @@ export default function SectionDetail({ id }) {
     setImportMessage({ tone: 'ok', text: 'Restored the original content and design tokens.' })
   }
 
-  const codeTexts = {
-    jsx: buildSectionJsx(section, content, design),
-    tsx: `${buildSectionTsxNote(section)}\n${buildSectionJsx(section, content, design)}`,
-    css: buildSectionTokensCss(section, design),
-    config: JSON.stringify(buildSectionConfig(section, content, design), null, 2),
-    install: buildSectionInstall(section),
-    notice: buildSectionNotice(section)
-  }
   const activeCodeTab = CODE_TABS.find((tab) => tab.id === codeTab) || CODE_TABS[0]
   const activeCode = codeTexts[codeTab]
 

@@ -164,9 +164,9 @@ function HeroAurora({ content, design, reduced }) {
           <StarBorder
             color={design.accent}
             trailColor={rgba(design.ink, 0.4)}
-            duration="5s"
-            thickness="1px"
-            radius="999px"
+            duration={5}
+            thickness={1}
+            radius={999}
             hover="lap"
             className="sx-starborder"
           >
@@ -381,9 +381,9 @@ function ShowcaseTilted({ content, design }) {
           <StarBorder
             color={design.accent}
             trailColor={rgba(design.ink, 0.4)}
-            duration="4.5s"
-            thickness="1.5px"
-            radius="999px"
+            duration={4.5}
+            thickness={1.5}
+            radius={999}
             hover="lap"
             className="sx-starborder"
           >
@@ -554,7 +554,7 @@ function NavPill({ content, design, reduced }) {
           />
         </div>
         <span className="sx-nav-pill__cta">
-          <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.35)} duration="5s" thickness="1px" radius="999px" hover="lap" className="sx-starborder sx-starborder--sm">
+          <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.35)} duration={5} thickness={1} radius={999} hover="lap" className="sx-starborder sx-starborder--sm">
             {content.ctaLabel}
           </StarBorder>
         </span>
@@ -731,7 +731,7 @@ function PricingSpotlight({ content, design, reduced }) {
                 </ul>
                 <div className="sx-plan__action">
                   {isFeatured ? (
-                    <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration="5s" thickness="1.5px" radius="999px" hover="lap" className="sx-starborder sx-starborder--block">
+                    <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration={5} thickness={1.5} radius={999} hover="lap" className="sx-starborder sx-starborder--block">
                       {content.ctaLabel} {plan.name}
                     </StarBorder>
                   ) : (
@@ -795,7 +795,7 @@ function PricingStarborder({ content, design }) {
                 </p>
                 <p className="sx-plan__billing">{yearly ? 'billed yearly' : 'billed monthly'}</p>
                 {isFeatured ? (
-                  <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration="5s" thickness="1.5px" radius="999px" hover="lap" className="sx-starborder sx-starborder--block">
+                  <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration={5} thickness={1.5} radius={999} hover="lap" className="sx-starborder sx-starborder--block">
                     {content.ctaLabel} {plan.name}
                   </StarBorder>
                 ) : (
@@ -1109,7 +1109,7 @@ function LandingSaas({ content, design, reduced }) {
           <h3>{content.ctaTitle}</h3>
           <p className="sx-note">Set up in minutes. Cancel anytime.</p>
         </div>
-        <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration="5s" thickness="1.5px" radius="999px" hover="lap" className="sx-starborder">
+        <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.4)} duration={5} thickness={1.5} radius={999} hover="lap" className="sx-starborder">
           {content.ctaLabel} <Arrow />
         </StarBorder>
       </div>
@@ -1395,7 +1395,7 @@ function CtaStarborder({ content, design, reduced }) {
         <p className="sx-lead sx-lead--center">{content.body}</p>
         <div className="sx-cta-starborder__actions">
           <Magnet padding={70} magnetStrength={3.4} disabled={reduced} wrapperClassName="sx-magnet" innerClassName="sx-magnet__inner">
-            <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.45)} duration="4s" thickness="2px" radius="999px" hover="lap" sparkle className="sx-starborder sx-starborder--lg">
+            <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.45)} duration={4} thickness={2} radius={999} hover="lap" sparkle className="sx-starborder sx-starborder--lg">
               {content.ctaLabel} <Arrow />
             </StarBorder>
           </Magnet>
@@ -1431,7 +1431,7 @@ function CtaMagnet({ content, design }) {
               {content.ctaLabel} <Arrow />
             </button>
           </Magnet>
-          <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.35)} duration="5s" thickness="1px" radius="999px" hover="lap" className="sx-starborder">
+          <StarBorder color={design.accent} trailColor={rgba(design.ink, 0.35)} duration={5} thickness={1} radius={999} hover="lap" className="sx-starborder">
             {content.secondaryLabel}
           </StarBorder>
         </div>

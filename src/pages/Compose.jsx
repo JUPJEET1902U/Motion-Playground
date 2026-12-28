@@ -380,9 +380,9 @@ export default function Compose() {
     setMessage({ tone: 'ok', text: 'Restored the shared design tokens to Motion Playground defaults.' })
   }
 
-  const compositionConfig = buildCompositionConfig(safeComposition)
-  const configJson = JSON.stringify(compositionConfig, null, 2)
-  const jsxCode = buildCompositionJsx(safeComposition)
+  const compositionConfig = useMemo(() => buildCompositionConfig(safeComposition), [safeComposition])
+  const configJson = useMemo(() => JSON.stringify(compositionConfig, null, 2), [compositionConfig])
+  const jsxCode = useMemo(() => buildCompositionJsx(safeComposition), [safeComposition])
   const installCode = useMemo(() => {
     const seen = new Set()
     const blocks = []
@@ -440,12 +440,10 @@ export default function Compose() {
       setImportText('')
       setRenderKey((value) => value + 1)
       setBuilderTab('structure')
-      setMessage(null)
       const skipped = result.skipped ? ` · ${result.skipped} skipped` : ''
-      setImportMessage({
-        tone: 'ok',
-        text: `Imported composition “${result.name}” with ${nextItems.length} section${nextItems.length === 1 ? '' : 's'}${skipped}.`
-      })
+      const text = `Imported composition “${result.name}” with ${nextItems.length} section${nextItems.length === 1 ? '' : 's'}${skipped}.`
+      setMessage({ tone: 'ok', text })
+      setImportMessage({ tone: 'ok', text })
     } catch (error) {
       setImportMessage({ tone: 'error', text: error.message })
     }
@@ -490,15 +488,7 @@ export default function Compose() {
           </p>
         </div>
         <div className="compose-head__meta" aria-label="Composition summary">
-          <span>
-            <strong>{items.length}</strong> sections
-          </span>
-          <span>
-            <strong>{compositionConfig.reactBits.length}</strong> React Bits
-          </span>
-          <span>
-            <strong>{savedNames.length}</strong> saved locally
-          </span>
+          <span>{items.length} sections {compositionConfig.reactBits.length} React Bits {savedNames.length} saved locally</span>
         </div>
       </header>
 
