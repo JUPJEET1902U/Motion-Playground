@@ -29,13 +29,14 @@ export const EXPERIMENTS = [
     description:
       'Pointer distance is converted into a pull vector, then handed to two Motion springs. The pill follows the cursor through a stiff spring while its label drifts through a softer one, creating a subtle parallax depth.',
     notes: ['Two springs, one pointer listener', 'Label parallax is offset by a softer spring', 'Touch devices fall back to a pure press state'],
-    defaults: { strength: 0.45, radius: 150, feel: 'Balanced', drift: 0.22, field: true },
+    defaults: { strength: 0.45, radius: 150, feel: 'Balanced', drift: 0.22, field: true, pulses: 1 },
     controls: [
-      { type: 'range', key: 'strength', label: 'Magnetic pull', min: 0.15, max: 0.85, step: 0.05, unit: '×' },
-      { type: 'range', key: 'radius', label: 'Field radius', min: 80, max: 220, step: 10, unit: 'px' },
+      { type: 'range', key: 'strength', label: 'Magnetic pull', min: 0, max: 1, step: 0.05, unit: '×' },
+      { type: 'range', key: 'radius', label: 'Field radius', min: 50, max: 300, step: 10, unit: 'px' },
       { type: 'select', key: 'feel', label: 'Spring feel', options: ['Snappy', 'Balanced', 'Soft'] },
       { type: 'range', key: 'drift', label: 'Label drift', min: 0, max: 0.5, step: 0.02, unit: '' },
       { type: 'toggle', key: 'field', label: 'Show field rings' },
+      { type: 'range', key: 'pulses', label: 'Pulse count', min: 1, max: 5, step: 1 },
     ],
     component: MagneticButtons,
   },
@@ -54,7 +55,7 @@ export const EXPERIMENTS = [
     defaults: { geometry: 'Knot', distortion: 0.28, spin: 0.45, palette: 'Aurora' },
     controls: [
       { type: 'select', key: 'geometry', label: 'Geometry', options: ['Knot', 'Gem', 'Ring'] },
-      { type: 'select', key: 'palette', label: 'Palette', options: ['Aurora', 'Solar', 'Prism'] },
+      { type: 'select', key: 'palette', label: 'Palette', options: ['Aurora', 'Solar', 'Prism', 'Coral', 'Violet', 'Cyan'] },
       { type: 'range', key: 'distortion', label: 'Distortion', min: 0, max: 1.2, step: 0.02, unit: '' },
       { type: 'range', key: 'spin', label: 'Auto-spin', min: 0, max: 1.4, step: 0.05, unit: '×' },
     ],
@@ -75,7 +76,7 @@ export const EXPERIMENTS = [
     defaults: { pace: 'Balanced', depth: 0.6, vignette: true },
     controls: [
       { type: 'select', key: 'pace', label: 'Scroll length', options: ['Brisk', 'Balanced', 'Slow'] },
-      { type: 'range', key: 'depth', label: 'Layer depth', min: 0, max: 1, step: 0.05, unit: '' },
+      { type: 'range', key: 'depth', label: 'Layer depth', min: 0, max: 2, step: 0.05, unit: '' },
       { type: 'toggle', key: 'vignette', label: 'Film vignette' },
     ],
     component: CinematicScroll,
@@ -92,12 +93,13 @@ export const EXPERIMENTS = [
     description:
       'One transform-only RAF loop moves three layers toward the pointer at different rates: a slow aura, a quick ring and an eighteen-point trail. When the pointer leaves, an autopilot path takes over so the stage never feels empty.',
     notes: ['All position updates use translate3d', 'Autopilot resumes after pointer leave or touch idle', 'Click spawns a rippling ring at the pointer'],
-    defaults: { lag: 0.14, trail: 10, mode: 'Aura', blend: true },
+    defaults: { lag: 0.14, trail: 10, mode: 'Aura', blend: true, autopilot: true },
     controls: [
-      { type: 'range', key: 'lag', label: 'Lag', min: 0.04, max: 0.4, step: 0.02, unit: '' },
+      { type: 'range', key: 'lag', label: 'Lag', min: 0.01, max: 0.5, step: 0.01, unit: '' },
       { type: 'range', key: 'trail', label: 'Trail length', min: 0, max: 18, step: 1, unit: 'dots' },
       { type: 'select', key: 'mode', label: 'Mode', options: ['Aura', 'Minimal', 'X-Ray'] },
       { type: 'toggle', key: 'blend', label: 'Difference ring' },
+      { type: 'toggle', key: 'autopilot', label: 'Autopilot' },
     ],
     component: CursorField,
   },
@@ -113,12 +115,14 @@ export const EXPERIMENTS = [
     description:
       'Anime.js v5 animates each character span directly. Wave bobs through a sine keyframe arc, Flip tumbles characters on the X axis, and Rise clips them up from below. Stagger and duration are live parameters of the same tween.',
     notes: ['Characters are plain inline-block spans', 'Wave and Flip return to rest; Rise snaps cleanly on loop', 'Animation instances are reverted before every rebuild'],
-    defaults: { style: 'Wave', duration: 1200, stagger: 55, loop: true },
+    defaults: { style: 'Wave', duration: 1200, stagger: 55, scale: 100, accent: "#d7ff5f", loop: true },
     controls: [
       { type: 'select', key: 'style', label: 'Style', options: ['Wave', 'Flip', 'Rise'] },
       { type: 'range', key: 'duration', label: 'Duration', min: 600, max: 2200, step: 100, unit: 'ms' },
       { type: 'range', key: 'stagger', label: 'Stagger', min: 20, max: 120, step: 5, unit: 'ms' },
       { type: 'toggle', key: 'loop', label: 'Loop' },
+      { type: 'range', key: 'scale', label: 'Type size', min: 60, max: 115, step: 5, unit: '%' },
+      { type: 'color', key: 'accent', label: 'Accent color' },
     ],
     component: KineticType,
   },
@@ -137,8 +141,8 @@ export const EXPERIMENTS = [
     defaults: { layout: 'Stack', depth: 150, duration: 0.8, spin: true },
     controls: [
       { type: 'select', key: 'layout', label: 'Layout', options: ['Stack', 'Fan', 'Tunnel'] },
-      { type: 'range', key: 'depth', label: 'Depth', min: 40, max: 220, step: 10, unit: 'px' },
-      { type: 'range', key: 'duration', label: 'Morph time', min: 0.4, max: 1.2, step: 0.05, unit: 's' },
+      { type: 'range', key: 'depth', label: 'Depth', min: 40, max: 300, step: 10, unit: 'px' },
+      { type: 'range', key: 'duration', label: 'Morph time', min: 0.1, max: 2, step: 0.05, unit: 's' },
       { type: 'toggle', key: 'spin', label: 'Spin exit' },
     ],
     component: CardDeck,
@@ -178,8 +182,8 @@ export const EXPERIMENTS = [
     notes: ['The nested viewport opts out of the site-wide Lenis', 'Reduced-motion users get native scrolling', 'Scroll progress writes the DOM directly, no re-renders'],
     defaults: { glide: 0.07, multiplier: 1 },
     controls: [
-      { type: 'range', key: 'glide', label: 'Glide (lerp)', min: 0.03, max: 0.18, step: 0.01, unit: '' },
-      { type: 'range', key: 'multiplier', label: 'Wheel speed', min: 0.5, max: 2, step: 0.1, unit: '×' },
+      { type: 'range', key: 'glide', label: 'Glide (lerp)', min: 0.01, max: 0.5, step: 0.01, unit: '' },
+      { type: 'range', key: 'multiplier', label: 'Wheel speed', min: 0.1, max: 5, step: 0.1, unit: '×' },
     ],
     component: SlowScroll,
   },
@@ -199,7 +203,7 @@ export const EXPERIMENTS = [
     controls: [
       { type: 'select', key: 'style', label: 'Transition', options: ['Columns', 'Sweep', 'Iris'] },
       { type: 'select', key: 'palette', label: 'Palette', options: ['Citrus', 'Ember', 'Mono'] },
-      { type: 'range', key: 'duration', label: 'Wipe time', min: 600, max: 1600, step: 100, unit: 'ms' },
+      { type: 'range', key: 'duration', label: 'Wipe time', min: 200, max: 3000, step: 100, unit: 'ms' },
     ],
     component: PageWipe,
   },
@@ -217,7 +221,7 @@ export const EXPERIMENTS = [
     notes: ['Drag distance and release velocity decide the landing', 'Backface-hidden faces keep each sheet two-sided', 'Only transforms, opacity and CSS variables animate'],
     defaults: { perspective: 2400, weight: 'Art Paper', paper: 'Ivory' },
     controls: [
-      { type: 'range', key: 'perspective', label: 'Perspective', min: 1400, max: 3600, step: 100, unit: 'px' },
+      { type: 'range', key: 'perspective', label: 'Perspective', min: 800, max: 3600, step: 100, unit: 'px' },
       { type: 'select', key: 'weight', label: 'Paper weight', options: ['Light', 'Art Paper', 'Heavy'] },
       { type: 'select', key: 'paper', label: 'Stock', options: ['Ivory', 'Archive', 'Blueprint'] },
     ],

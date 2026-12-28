@@ -1102,3 +1102,8 @@
   font-size: 1rem;
   line-height: 1.65;
 }
+
+@media (min-width: 800px) and (max-width: 920px) {
+  .bento__grid .bento__card:not(.bento__card--particles) { grid-column: span 6; }
+  .bento__foot { flex-wrap: wrap; }
+}

@@ -97,7 +97,7 @@ export default function KineticType({ values = {}, playing = true, speed = 1 }) 
 
       <div className="kt-stage">
         <span className="kt-pretitle">Kinetic typography</span>
-        <h3 ref={titleRef} className="kt-title" aria-label="Make it move.">
+        <h3 ref={titleRef} style={{ '--lime': values.accent, fontSize: values.scale ? 'clamp(2rem, '+(13*values.scale/100)+'cqw, '+(8.2*values.scale/100)+'rem)' : undefined }} className="kt-title" aria-label="Make it move.">
           {LINES.map((line) => (
             <span key={line.line} className={`kt-line ${line.accent ? 'kt-line--accent' : ''}`} aria-hidden="true">
               {line.text.split('').map((char, index) => (

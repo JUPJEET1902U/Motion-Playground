@@ -7,6 +7,9 @@ import { reportFrameDuration, supportsWebGL2 } from '../graphics/quality.js'
 
 const PALETTES = {
   Aurora: { a: '#d7ff5f', b: '#ff6b4a', c: '#7b61ff', dark: '#090a12' },
+  Coral: { a: '#ffcca6', b: '#ff675e', c: '#c21a66', dark: '#170708' },
+  Violet: { a: '#e5cfff', b: '#983cff', c: '#491ab3', dark: '#100823' },
+  Cyan: { a: '#aaffff', b: '#00ddee', c: '#1759ea', dark: '#01141d' },
   Solar: { a: '#ffd166', b: '#ff5a36', c: '#a13bff', dark: '#110a08' },
   Prism: { a: '#7df9ff', b: '#ff7ac8', c: '#9273ff', dark: '#080b16' },
 }
