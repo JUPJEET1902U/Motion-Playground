@@ -1,7 +1,31 @@
 /* ==========================================================================
-   Motion Playground V2 — library, detail, studio, sections, compose,
-   AI toolkit and documentation. Built on the existing shell tokens.
+   NEXORA V2.1 — Creative Development Engine
+   Cyberpunk Violet & Cyan theme. Built on custom shell tokens.
+   Root variables define the palette. Update these + the CSS that
+   references them to change the entire UI.
    ========================================================================== */
+:root {
+  /* Background & surface */
+  --bg: #0a0c10;
+  --bg-soft: #0e1117;
+  --card: #11141d;
+  --card-soft: rgba(10, 12, 16, 0.8);
+
+  /* Accents */
+  --violet: #a855f7;
+  --violet-subtle: rgba(168, 85, 247, 0.15);
+  --cyan: #22d3ee;
+  --cyan-subtle: rgba(34, 211, 238, 0.15);
+
+  /* Foreground */
+  --ink: #f8fafc;
+  --muted: #a3b1c6;
+  --faint: #6b7a8c;
+
+  /* Borders & lines */
+  --line: #3a4255;
+  --line-2: #4a5268;
+}
 
 .sr-only {
   position: absolute;

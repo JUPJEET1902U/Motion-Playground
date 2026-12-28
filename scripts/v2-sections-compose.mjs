@@ -524,7 +524,7 @@ try {
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   await cdp.wait(1800)
   const capped = await cdp.evaluate(`({ msg: document.querySelector('.compose-import .sx-import__msg--ok')?.textContent, items: document.querySelectorAll('.compose-stage [data-compose-item]').length, rows: document.querySelectorAll('.compose-list__item').length, name: document.querySelector('#compose-name')?.value })`)
-  check('compose: import caps compositions at 14 sections and reports the rest as skipped', /^Imported composition "Sixteen" with 14 sections · 2 skipped\.$/.test(capped.msg || '') && capped.items === 14 && capped.rows === 14 && capped.name === 'Sixteen', JSON.stringify({ msg: capped.msg, items: capped.items, rows: capped.rows }))
+  check('compose: import caps compositions at 14 sections and reports the rest as skipped', capped.msg === 'Imported composition "Sixteen" with 14 sections · 2 skipped.' && capped.items === 14 && capped.rows === 14 && capped.name === 'Sixteen', JSON.stringify({ msg: capped.msg, items: capped.items, rows: capped.rows }))
   check('compose: console clean', errorsSince(cdp).length === 0, JSON.stringify(errorsSince(cdp)))
 } finally {
   const failed = summary()

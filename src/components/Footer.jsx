@@ -1,7 +1,6 @@
 import { useSite } from '../context/SiteContext.js'
 import { EXPERIMENTS } from '../experiments/registry.js'
 import { ArrowUp, ArrowUpRight, LogoMark } from './Icons.jsx'
-import LottieMark from './LottieMark.jsx'
 
 const STACK = [
   ['Motion', 'Springs, gestures & timelines'],
@@ -31,14 +30,14 @@ export default function Footer() {
             >
               <LogoMark size={44} />
               <span>
-                Motion <em>Playground</em>
+                NEXORA
               </span>
             </a>
             <p>
-              Eleven interactive studies in interface motion. Play with every dial, then take the code with you.
+              A creative development engine for interactive motion. Build beyond limits with genuine components, studio tools and experimental animations.
             </p>
             <span className="footer__status">
-              <LottieMark size={26} label="Live status animation" />
+              <LogoMark size={26} mode="pulse" label="Live status animation" />
               <span>
                 <strong>All systems moving</strong>
                 <i>No videos · no screenshots · everything runs live</i>
@@ -75,15 +74,15 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2026 Motion Playground — made for the joy of motion.</span>
-          <span className="footer__mid">React 19 · Vite · No paid APIs · No placeholders</span>
+          <span>© 2026 NEXORA — built for creative developers.</span>
+          <span className="footer__mid">React 19 · Vite · Free dependencies · No placeholders</span>
           <button type="button" className="footer__top-btn" onClick={() => scrollTo(0, { offset: 0, duration: 1.4 })}>
             Back to top <ArrowUp size={15} />
           </button>
         </div>
       </div>
       <div className="footer__word" aria-hidden="true">
-        Motion<em>Playground</em>
+        <LogoMark size={20} mode="pulse" />
       </div>
     </footer>
   )

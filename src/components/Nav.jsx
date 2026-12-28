@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useSite } from '../context/SiteContext.js'
 import { EXPERIMENTS } from '../experiments/registry.js'
 import Magnetic from './Magnetic.jsx'
-import LottieMark from './LottieMark.jsx'
-import { ArrowUpRight, CloseIcon, LogoMark, MenuIcon } from './Icons.jsx'
+import LogoMark from './LogoMark.jsx'
+import { ArrowUpRight, CloseIcon, MenuIcon } from './Icons.jsx'
 
 const LIBRARY_LINKS = [
   { label: 'React Bits Library', to: '/react-bits', hint: '33 genuine components' },
@@ -108,7 +108,7 @@ export default function Nav() {
               event.preventDefault()
               go('/')
             }}
-            aria-label="Motion Playground — home"
+            aria-label="NEXORA — home"
           >
             <LogoMark size={34} />
             <span className="nav__brand-text">
@@ -228,9 +228,9 @@ export default function Nav() {
       <div id="mobile-menu" className={`mmenu ${menuOpen ? 'is-open' : ''}`} aria-hidden={!menuOpen}>
         <div className="mmenu__top container">
           <span className="nav__brand">
-            <LogoMark size={34} />
+            <LogoMark size={34} mode="assemble" />
             <span className="nav__brand-text">
-              Motion <em>Playground</em>
+              NEXORA
             </span>
           </span>
           <button type="button" className="nav__menu-btn is-close" onClick={closeMenu} aria-label="Close menu">

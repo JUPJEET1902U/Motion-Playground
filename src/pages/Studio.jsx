@@ -38,12 +38,11 @@ const VIEWPORTS = [
 ]
 
 const BACKGROUNDS = [
-  { label: 'Ink', value: '#07080a' },
+  { label: 'Near-black', value: '#0a0c10' },
   { label: 'Panel', value: '#0e1117' },
-  { label: 'Ivory', value: '#f4f1ea' },
-  { label: 'Violet', value: '#181330' },
-  { label: 'Ember', value: '#2a130d' },
-  { label: 'Deep sea', value: '#07161c' }
+  { label: 'Violet', value: '#7c3aed' },
+  { label: 'Cyan', value: '#22d3ee' },
+  { label: 'Mica', value: '#64748b' }
 ]
 
 const CATEGORY_LABEL = Object.fromEntries(CATEGORIES.map((entry) => [entry.id, entry.label]))

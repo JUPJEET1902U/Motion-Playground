@@ -204,8 +204,8 @@ export default function Home() {
             <span className="hero__eyebrow" data-hero-fade>
               <LottieMark size={30} label="Looping orbited dot mark" />
               <span>
-                <strong>Eleven living experiments</strong>
-                <i>Six animation libraries · one playground</i>
+                <strong>NEXORA experiments</strong>
+                <i>Interactive motion libraries</i>
               </span>
             </span>
 
@@ -225,13 +225,13 @@ export default function Home() {
             </h1>
 
             <p className="hero__lead" data-hero-fade>
-              Eleven interactive studies in interface motion — magnetic pull, WebGL sculptures, scroll cinema, realistic
-              paper turns. Play with every dial, pause it, slow it down, then copy the code that makes it run.
+              A creative development engine for interface motion — magnetic pull, WebGL sculptures, scroll cinema, realistic
+              paper turns. Build beyond limits with genuine components, studio tools and experimental animations.
             </p>
 
             <div className="hero__actions" data-hero-fade>
               <Magnetic as="button" type="button" className="btn btn--lime btn--lg" strength={0.3} radius={120} onClick={() => navigate('/lab')}>
-                Enter the lab
+                Explore Studio
                 <ArrowUpRight size={18} />
               </Magnetic>
               <button
@@ -242,27 +242,26 @@ export default function Home() {
                   if (target) scrollTo(target, { offset: -84, duration: 1.4 })
                 }}
               >
-                See them running
-                <ArrowDown size={17} />
+                Browse Components
               </button>
             </div>
 
             <dl className="hero__stats" data-hero-fade>
               <div>
-                <dt>Experiments</dt>
-                <dd>11</dd>
+                <dt>Components</dt>
+                <dd>19</dd>
               </div>
               <div>
-                <dt>Libraries</dt>
-                <dd>06</dd>
+                <dt>Sections</dt>
+                <dd>23</dd>
               </div>
               <div>
-                <dt>Videos or GIFs</dt>
-                <dd>00</dd>
+                <dt>AI Skills</dt>
+                <dd>12</dd>
               </div>
               <div>
-                <dt>Source included</dt>
-                <dd>100%</dd>
+                <dt>Studio presets</dt>
+                <dd>23</dd>
               </div>
             </dl>
           </div>
@@ -275,7 +274,7 @@ export default function Home() {
             </div>
             <div className="hero__visual-foot">
               <span className="hero__chip">
-                <i aria-hidden="true" /> WebGL · custom ShaderMaterial
+                <i aria-hidden="true" /> Custom shaders · GLSL
               </span>
               <button type="button" className="hero__chip hero__chip--link" onClick={() => openExperiment('orbital-object')}>
                 Open experiment 02 <ArrowUpRight size={13} />
@@ -287,7 +286,7 @@ export default function Home() {
         <div className="container hero__scroll" data-hero-fade aria-hidden="true">
           <span>Scroll to explore</span>
           <i />
-          <span>Playground / 2026</span>
+          <span>NEXORA / 2026</span>
         </div>
       </section>
 
@@ -550,15 +549,15 @@ export default function Home() {
         <div className="closing__glow" aria-hidden="true" />
         <div className="container closing__inner" data-reveal>
           <LottieMark size={56} label="Looping orbited dot mark" />
-          <span className="closing__eyebrow">The workbench is open</span>
+          <span className="closing__eyebrow">NEXORA is open</span>
           <h2 className="closing__title">
             Stop reading about it.
             <br />
-            <em>Go play.</em>
+            <em>Build beyond limits.</em>
           </h2>
-          <p>Eleven experiments, dozens of live controls, full reusable source for every one.</p>
-          <Magnetic as="button" type="button" className="btn btn--lime btn--lg" strength={0.3} radius={130} onClick={() => navigate('/lab')}>
-            Open the workbench
+          <p>19 components, 23 sections, 12 AI skills — all with reusable source.</p>
+          <Magnetic as="button" type="button" className="btn btn--violet btn--lg" strength={0.3} radius={130} onClick={() => navigate('/studio')}>
+            Open Studio
             <ArrowUpRight size={18} />
           </Magnetic>
         </div>

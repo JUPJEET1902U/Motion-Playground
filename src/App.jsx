@@ -70,7 +70,7 @@ function overlayLabelFor(target) {
     return found ? `${found.number} — ${found.title}` : 'The Workbench'
   }
   if (target === '/lab') return 'The Workbench'
-  if (target === '/') return 'Motion Playground'
+  if (target === '/') return 'NEXORA'
   const [, head, slug] = target.split('/')
   if (head === 'react-bits') {
     const item = slug ? getReactBit(slug) : null
@@ -280,7 +280,7 @@ export default function App() {
             ))}
           </div>
           <div className="pagex__mark">
-            <span className="pagex__eyebrow">Motion Playground — changing scene</span>
+            <span className="pagex__eyebrow">NEXORA — changing scene</span>
             <strong className="pagex__title">
               Turning to <em>the next page.</em>
             </strong>
