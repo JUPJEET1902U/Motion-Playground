@@ -1,0 +1,25 @@
+=== SHUTDOWN REPORT ===
+Current phase: Phase 8 — Release preparation (continuation)
+
+Completed work:
+  - 30/30 smoke checks pass (all routes mount, no console errors)
+  - Build succeeds (668 modules, production gzip captured)
+  - Lint: zero errors, 23 pre-existing warnings
+  - AI_SKILLS_REGISTRY.json generated (38 files: OpenCode/.opencode/skills/, .agents/skills/, skills/hermes/)
+  - COMPONENT_REGISTRY.json generated (33 entries with metadata)
+  - 12 docs chapters, 7 workflows, 23 sections integrated
+  - v2-tools.css written for AI Toolkit + Docs pages
+  - README.md, PROGRESS.md, MASTER_TASKS.md, CHANGELOG.md, TEST_REPORT.md, LICENSE_NOTICES.md created
+  - 12 AI skills with OpenCode/.agents/.hermes SKILL.md files generated
+  - 7 workflows with relatedSkills and component/section references
+
+Latest commit: 2a349535fce3bbe28b74f39f4592a359468a44de
+Branch: development/v2 (tracks origin/development/v2)
+Default branch: master (untouched)
+GitHub sync: unverified — no push since baseline
+
+Recovery status: RECOVERY.md created with full resumption instructions
+Safe to shut down: YES — all verified work preserved, build passes, smoke tests pass
+
+Do NOT modify: master, v1.0.0, or any existing committed work
+DO resume from: Run node scripts/v2-smoke.mjs, then npm run build, then rerun browser suites

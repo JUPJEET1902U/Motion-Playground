@@ -1,100 +1,2168 @@
 {
-  "project": "Motion Playground V2",
-  "version": "2.0.0-dev",
-  "lastUpdated": "2026-12-25T14:55:00",
-  "license": "MIT + Commons Clause (original components); project source: MIT",
-  "description": "Component catalogue and compatibility registry for Motion Playground V2. Categories, dependencies, properties, and installation instructions for integrated and upstream components.",
-  "categories": {
-    "text-animations": {
-      "description": "Animated text, typewriters, split words, scroll reveals",
-      "originalExperiments": ["kinetic-type"],
-      "upstreamComponents": ["@react-bits/SplitText", "@react-bits/Typewriter", "@react-bits/RotatingWord"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
-    },
-    "animated-backgrounds": {
-      "description": "Shader-based backgrounds, particle fields, gradient animations",
-      "originalExperiments": ["orbital-object", "particle-field", "cinematic-scroll"],
-      "upstreamComponents": ["@react-bits/BackgroundStudio", "@react-bits/FluidGlass"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
-    },
-    "interactive-buttons": {
-      "description": "Magnetic pull, spring-loaded, hover effects, toggle buttons",
-      "originalExperiments": ["magnetic-buttons"],
-      "upstreamComponents": ["@react-bits/MagneticButton", "@react-bits/HoverCard"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
-    },
-    "cursor-effects": {
-      "description": "Mouse followers, trails, ripple, X-Ray, autopilot",
-      "originalExperiments": ["cursor-field"],
-      "upstreamComponents": ["@react-bits/CursorTrail", "@react-bits/Ripple"],
-      "dependencies": ["react", "motion"],
-      "compat": "React 19, Vite 8"
-    },
-    "particle-effects": {
-      "description": "Shader points, morphing formations, glow, drag-to-spin",
-      "originalExperiments": ["particle-field"],
-      "upstreamComponents": ["@react-bits/ParticleField", "@react-bits/PointCloud"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
-    },
-    "interactive-cards": {
-      "description": "3D card transitions, flip, stack, fan, tunnel layouts",
-      "originalExperiments": ["card-deck"],
-      "upstreamComponents": ["@react-bits/CardFlip", "@react-bits/CardStack"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8, GSAP 3.15"
-    },
-    "3d-galleries": {
-      "description": "Orbitals, turntables, shader galleries, 3D portfolios",
-      "originalExperiments": ["orbital-object"],
-      "upstreamComponents": ["@react-bits/OrbitGallery", "@react-bits/Turntable"],
-      "dependencies": ["react", "three", "motion"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
-    },
-    "navigation": {
-      "description": "Smooth scroll, lenis-driven, page transitions, scroll animations",
-      "originalExperiments": ["slow-scroll", "page-wipe", "page-turn"],
-      "upstreamComponents": ["@react-bits/SmoothScroll", "@react-bits/PageTurn"],
-      "dependencies": ["react", "lenis", "gsap"],
-      "compat": "React 19, Vite 8, Lenis 1.3"
-    },
-    "scroll-animations": {
-      "description": "Scroll triggers, reveal-on-enter, progression bars, staggered entries",
-      "originalExperiments": ["cinematic-scroll", "timeline-console"],
-      "upstreamComponents": ["@react-bits/ScrollReveal", "@react-bits/ProgressBar"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8, GSAP 3.15"
-    },
-    "page-transitions": {
-      "description": "Overlay covers, hash routing transitions, route change animations",
-      "originalExperiments": ["page-wipe"],
-      "upstreamComponents": ["@react-bits/RouteTransition", "@react-bits/OverlayCover"],
-      "dependencies": ["react", "gsap"],
-      "compat": "React 19, Vite 8"
-    },
-    "visual-effects": {
-      "description": "Shaders, GLSL, chromatic aberration, glow, distortions",
-      "originalExperiments": ["orbital-object", "particle-field"],
-      "upstreamComponents": ["@react-bits/ShaderEffect", "@react-bits/ChromaticAberration"],
-      "dependencies": ["react", "three"],
-      "compat": "React 19, Vite 8, Three.js 0.188"
-    }
+  "$schema": "https://motion-playground.local/schemas/component-registry.v1.json",
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-25T12:44:23.321Z",
+  "upstream": {
+    "variant": "JS-CSS",
+    "commit": "b63089a93961"
   },
-  "preservedExperiments": [
-    "magnetic-buttons",
-    "orbital-object",
-    "cinematic-scroll",
-    "cursor-field",
-    "kinetic-type",
-    "card-deck",
-    "particle-field",
-    "slow-scroll",
-    "page-wipe",
-    "page-turn",
-    "timeline-console"
-  ],
-  "notes": "Component catalogue for Motion Playground V2. Populate during Phase 2-3. Delete entries for components under incompatible licenses. All 11 original experiments preserved. Performance-optimized for Intel UHD 630, Core i5-10505, 16GB RAM."
+  "engineCount": {
+    "gsap": 7,
+    "motion": 4,
+    "css": 14,
+    "webgl": 8
+  },
+  "categoryCounts": {
+    "text": 7,
+    "scroll": 3,
+    "backgrounds": 6,
+    "particles": 2,
+    "buttons": 4,
+    "cursor": 1,
+    "cards": 4,
+    "galleries": 1,
+    "navigation": 4,
+    "effects": 1
+  },
+  "entries": [
+    {
+      "id": "split-text",
+      "name": "SplitText",
+      "upstreamPath": "src/content/TextAnimations/SplitText",
+      "localPath": "src/reactbits/SplitText.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/SplitText-JS-CSS",
+      "dependencies": [
+        "gsap",
+        "@gsap/react"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Headline",
+          "type": "text"
+        },
+        {
+          "key": "effect",
+          "label": "Effect",
+          "type": "select"
+        },
+        {
+          "key": "splitType",
+          "label": "Split by",
+          "type": "select"
+        },
+        {
+          "key": "trigger",
+          "label": "Trigger",
+          "type": "select"
+        },
+        {
+          "key": "hoverEffect",
+          "label": "Hover effect",
+          "type": "select"
+        },
+        {
+          "key": "delay",
+          "label": "Stagger",
+          "type": "range"
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "loop",
+          "label": "Loop",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/split-text",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "blur-text",
+      "name": "BlurText",
+      "upstreamPath": "src/content/TextAnimations/BlurText",
+      "localPath": "src/reactbits/BlurText.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/BlurText-JS-CSS",
+      "dependencies": [
+        "motion"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Headline",
+          "type": "text"
+        },
+        {
+          "key": "effect",
+          "label": "Effect",
+          "type": "select"
+        },
+        {
+          "key": "animateBy",
+          "label": "Animate by",
+          "type": "select"
+        },
+        {
+          "key": "trigger",
+          "label": "Trigger",
+          "type": "select"
+        },
+        {
+          "key": "delay",
+          "label": "Stagger",
+          "type": "range"
+        },
+        {
+          "key": "stepDuration",
+          "label": "Step duration",
+          "type": "range"
+        },
+        {
+          "key": "blur",
+          "label": "Blur",
+          "type": "range"
+        },
+        {
+          "key": "loop",
+          "label": "Loop",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "motion",
+      "previewRoute": "/react-bits/blur-text",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "shiny-text",
+      "name": "ShinyText",
+      "upstreamPath": "src/content/TextAnimations/ShinyText",
+      "localPath": "src/reactbits/ShinyText.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/ShinyText-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "text",
+          "label": "Text",
+          "type": "text"
+        },
+        {
+          "key": "color",
+          "label": "Base colour",
+          "type": "color"
+        },
+        {
+          "key": "shineColor",
+          "label": "Shine colour",
+          "type": "color"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "shineWidth",
+          "label": "Shine width",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "type": "range"
+        },
+        {
+          "key": "trigger",
+          "label": "Trigger",
+          "type": "select"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/shiny-text",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "text-type",
+      "name": "TextType",
+      "upstreamPath": "src/content/TextAnimations/TextType",
+      "localPath": "src/reactbits/TextType.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/TextType-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "text",
+          "label": "Sentence",
+          "type": "text"
+        },
+        {
+          "key": "typingSpeed",
+          "label": "Typing speed",
+          "type": "range"
+        },
+        {
+          "key": "deletingSpeed",
+          "label": "Deleting speed",
+          "type": "range"
+        },
+        {
+          "key": "pauseDuration",
+          "label": "Pause",
+          "type": "range"
+        },
+        {
+          "key": "initialDelay",
+          "label": "Initial delay",
+          "type": "range"
+        },
+        {
+          "key": "loop",
+          "label": "Loop",
+          "type": "toggle"
+        },
+        {
+          "key": "showCursor",
+          "label": "Show cursor",
+          "type": "toggle"
+        },
+        {
+          "key": "cursorStyle",
+          "label": "Cursor style",
+          "type": "select"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/text-type",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "rotating-text",
+      "name": "RotatingText",
+      "upstreamPath": "src/content/TextAnimations/RotatingText",
+      "localPath": "src/reactbits/RotatingText.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/RotatingText-JS-CSS",
+      "dependencies": [
+        "motion"
+      ],
+      "props": [
+        {
+          "key": "texts",
+          "label": "Phrases (comma separated)",
+          "type": "text"
+        },
+        {
+          "key": "effect",
+          "label": "Effect",
+          "type": "select"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "rotationInterval",
+          "label": "Interval",
+          "type": "range"
+        },
+        {
+          "key": "staggerDuration",
+          "label": "Stagger",
+          "type": "range"
+        },
+        {
+          "key": "highlightColor",
+          "label": "Highlight",
+          "type": "color"
+        },
+        {
+          "key": "auto",
+          "label": "Auto rotate",
+          "type": "toggle"
+        },
+        {
+          "key": "loop",
+          "label": "Loop",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "motion",
+      "previewRoute": "/react-bits/rotating-text",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "count-up",
+      "name": "CountUp",
+      "upstreamPath": "src/content/TextAnimations/CountUp",
+      "localPath": "src/reactbits/CountUp.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/CountUp-JS-CSS",
+      "dependencies": [
+        "motion"
+      ],
+      "props": [
+        {
+          "key": "to",
+          "label": "Target",
+          "type": "range"
+        },
+        {
+          "key": "from",
+          "label": "Start",
+          "type": "range"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "delay",
+          "label": "Delay",
+          "type": "range"
+        },
+        {
+          "key": "prefix",
+          "label": "Prefix",
+          "type": "text"
+        },
+        {
+          "key": "suffix",
+          "label": "Suffix",
+          "type": "text"
+        },
+        {
+          "key": "separator",
+          "label": "Separator",
+          "type": "select"
+        },
+        {
+          "key": "decimals",
+          "label": "Decimals",
+          "type": "range"
+        },
+        {
+          "key": "replayOnHover",
+          "label": "Replay on hover",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "motion",
+      "previewRoute": "/react-bits/count-up",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "true-focus",
+      "name": "TrueFocus",
+      "upstreamPath": "src/content/TextAnimations/TrueFocus",
+      "localPath": "src/reactbits/TrueFocus.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/TrueFocus-JS-CSS",
+      "dependencies": [
+        "motion"
+      ],
+      "props": [
+        {
+          "key": "sentence",
+          "label": "Sentence",
+          "type": "text"
+        },
+        {
+          "key": "focusStyle",
+          "label": "Focus style",
+          "type": "select"
+        },
+        {
+          "key": "blurAmount",
+          "label": "Blur",
+          "type": "range"
+        },
+        {
+          "key": "focusScale",
+          "label": "Focus scale",
+          "type": "range"
+        },
+        {
+          "key": "animationDuration",
+          "label": "Move duration",
+          "type": "range"
+        },
+        {
+          "key": "pauseBetweenAnimations",
+          "label": "Pause",
+          "type": "range"
+        },
+        {
+          "key": "borderColor",
+          "label": "Frame colour",
+          "type": "color"
+        },
+        {
+          "key": "order",
+          "label": "Order",
+          "type": "select"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "motion",
+      "previewRoute": "/react-bits/true-focus",
+      "testStatus": "pending",
+      "category": "text",
+      "sectionRefs": []
+    },
+    {
+      "id": "animated-content",
+      "name": "AnimatedContent",
+      "upstreamPath": "src/content/Animations/AnimatedContent",
+      "localPath": "src/reactbits/AnimatedContent.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/AnimatedContent-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "distance",
+          "label": "Distance",
+          "type": "range"
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "delay",
+          "label": "Delay",
+          "type": "range"
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range"
+        },
+        {
+          "key": "blur",
+          "label": "Blur",
+          "type": "range"
+        },
+        {
+          "key": "wipe",
+          "label": "Wipe",
+          "type": "select"
+        },
+        {
+          "key": "rotate",
+          "label": "Rotate",
+          "type": "range"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/animated-content",
+      "testStatus": "pending",
+      "category": "scroll",
+      "sectionRefs": []
+    },
+    {
+      "id": "scroll-reveal",
+      "name": "ScrollReveal",
+      "upstreamPath": "src/content/TextAnimations/ScrollReveal",
+      "localPath": "src/reactbits/ScrollReveal.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/ScrollReveal-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "paragraph",
+          "label": "Paragraph",
+          "type": "text"
+        },
+        {
+          "key": "effect",
+          "label": "Effect",
+          "type": "select"
+        },
+        {
+          "key": "baseOpacity",
+          "label": "Base opacity",
+          "type": "range"
+        },
+        {
+          "key": "blurStrength",
+          "label": "Blur strength",
+          "type": "range"
+        },
+        {
+          "key": "stagger",
+          "label": "Word stagger",
+          "type": "range"
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "splitBy",
+          "label": "Split by",
+          "type": "select"
+        },
+        {
+          "key": "enableBlur",
+          "label": "Enable blur",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/scroll-reveal",
+      "testStatus": "pending",
+      "category": "scroll",
+      "sectionRefs": []
+    },
+    {
+      "id": "scroll-float",
+      "name": "ScrollFloat",
+      "upstreamPath": "src/content/TextAnimations/ScrollFloat",
+      "localPath": "src/reactbits/ScrollFloat.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/ScrollFloat-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "paragraph",
+          "label": "Text",
+          "type": "text"
+        },
+        {
+          "key": "effect",
+          "label": "Effect",
+          "type": "select"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "splitBy",
+          "label": "Split by",
+          "type": "select"
+        },
+        {
+          "key": "distance",
+          "label": "Distance",
+          "type": "range"
+        },
+        {
+          "key": "stagger",
+          "label": "Stagger",
+          "type": "range"
+        },
+        {
+          "key": "animationDuration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "fromColor",
+          "label": "Start colour",
+          "type": "color"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/scroll-float",
+      "testStatus": "pending",
+      "category": "scroll",
+      "sectionRefs": []
+    },
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "upstreamPath": "src/content/Backgrounds/Aurora",
+      "localPath": "src/reactbits/Aurora.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/Aurora-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "colorA",
+          "label": "Colour A",
+          "type": "color"
+        },
+        {
+          "key": "colorB",
+          "label": "Colour B",
+          "type": "color"
+        },
+        {
+          "key": "amplitude",
+          "label": "Amplitude",
+          "type": "range"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "blend",
+          "label": "Blend",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "height",
+          "label": "Band height",
+          "type": "range"
+        },
+        {
+          "key": "layers",
+          "label": "Layers",
+          "type": "select"
+        },
+        {
+          "key": "mouseInteraction",
+          "label": "Follow pointer",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/aurora",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "light-rays",
+      "name": "LightRays",
+      "upstreamPath": "src/content/Backgrounds/LightRays",
+      "localPath": "src/reactbits/LightRays.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/LightRays-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "raysOrigin",
+          "label": "Origin",
+          "type": "select"
+        },
+        {
+          "key": "raysColor",
+          "label": "Ray colour",
+          "type": "color"
+        },
+        {
+          "key": "raysSpeed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "lightSpread",
+          "label": "Spread",
+          "type": "range"
+        },
+        {
+          "key": "rayLength",
+          "label": "Length",
+          "type": "range"
+        },
+        {
+          "key": "rayDensity",
+          "label": "Density",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "tilt",
+          "label": "Tilt",
+          "type": "range"
+        },
+        {
+          "key": "pulsating",
+          "label": "Pulsating",
+          "type": "toggle"
+        },
+        {
+          "key": "followMouse",
+          "label": "Follow pointer",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/light-rays",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "dot-grid",
+      "name": "DotGrid",
+      "upstreamPath": "src/content/Backgrounds/DotGrid",
+      "localPath": "src/reactbits/DotGrid.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/DotGrid-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "dotSize",
+          "label": "Dot size",
+          "type": "range"
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "type": "range"
+        },
+        {
+          "key": "baseColor",
+          "label": "Base colour",
+          "type": "color"
+        },
+        {
+          "key": "activeColor",
+          "label": "Active colour",
+          "type": "color"
+        },
+        {
+          "key": "proximity",
+          "label": "Proximity",
+          "type": "range"
+        },
+        {
+          "key": "strength",
+          "label": "Push strength",
+          "type": "range"
+        },
+        {
+          "key": "bounce",
+          "label": "Bounce",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "shape",
+          "label": "Dot shape",
+          "type": "select"
+        },
+        {
+          "key": "clickShock",
+          "label": "Click shockwave",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/dot-grid",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "silk",
+      "name": "Silk",
+      "upstreamPath": "src/content/Backgrounds/Silk",
+      "localPath": "src/reactbits/Silk.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/Silk-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range"
+        },
+        {
+          "key": "color",
+          "label": "Base colour",
+          "type": "color"
+        },
+        {
+          "key": "sheenColor",
+          "label": "Sheen",
+          "type": "color"
+        },
+        {
+          "key": "noiseIntensity",
+          "label": "Noise",
+          "type": "range"
+        },
+        {
+          "key": "sheen",
+          "label": "Sheen strength",
+          "type": "range"
+        },
+        {
+          "key": "depth",
+          "label": "Depth",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "ripple",
+          "label": "Ripple",
+          "type": "range"
+        },
+        {
+          "key": "variation",
+          "label": "Variation",
+          "type": "range"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/silk",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "grid-motion",
+      "name": "GridMotion",
+      "upstreamPath": "src/content/Backgrounds/GridMotion",
+      "localPath": "src/reactbits/GridMotion.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/GridMotion-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "rows",
+          "label": "Rows",
+          "type": "range"
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "type": "range"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "type": "range"
+        },
+        {
+          "key": "radius",
+          "label": "Tile radius",
+          "type": "range"
+        },
+        {
+          "key": "parallax",
+          "label": "Parallax",
+          "type": "range"
+        },
+        {
+          "key": "spotlight",
+          "label": "Spotlight",
+          "type": "range"
+        },
+        {
+          "key": "dim",
+          "label": "Dim",
+          "type": "range"
+        },
+        {
+          "key": "grayscale",
+          "label": "Grayscale",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/grid-motion",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "pixel-blast",
+      "name": "PixelBlast",
+      "upstreamPath": "src/content/Backgrounds/PixelBlast",
+      "localPath": "src/reactbits/PixelBlast.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/PixelBlast-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "variant",
+          "label": "Variant",
+          "type": "select"
+        },
+        {
+          "key": "pixelSize",
+          "label": "Pixel size",
+          "type": "range"
+        },
+        {
+          "key": "color",
+          "label": "Colour",
+          "type": "color"
+        },
+        {
+          "key": "accentColor",
+          "label": "Accent",
+          "type": "color"
+        },
+        {
+          "key": "patternScale",
+          "label": "Pattern scale",
+          "type": "range"
+        },
+        {
+          "key": "patternDensity",
+          "label": "Density",
+          "type": "range"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "twinkle",
+          "label": "Twinkle",
+          "type": "range"
+        },
+        {
+          "key": "edgeFade",
+          "label": "Edge fade",
+          "type": "range"
+        },
+        {
+          "key": "enableRipples",
+          "label": "Ripples",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/pixel-blast",
+      "testStatus": "pending",
+      "category": "backgrounds",
+      "sectionRefs": []
+    },
+    {
+      "id": "particles",
+      "name": "Particles",
+      "upstreamPath": "src/content/Backgrounds/Particles",
+      "localPath": "src/reactbits/Particles.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/Particles-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "particleCount",
+          "label": "Particles",
+          "type": "range"
+        },
+        {
+          "key": "tint",
+          "label": "Tint",
+          "type": "color"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "particleSpread",
+          "label": "Spread",
+          "type": "range"
+        },
+        {
+          "key": "particleBaseSize",
+          "label": "Base size",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "twinkle",
+          "label": "Twinkle",
+          "type": "range"
+        },
+        {
+          "key": "connections",
+          "label": "Constellation lines",
+          "type": "toggle"
+        },
+        {
+          "key": "connectionDistance",
+          "label": "Line distance",
+          "type": "range"
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "type": "select"
+        },
+        {
+          "key": "alphaParticles",
+          "label": "Alpha particles",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/particles",
+      "testStatus": "pending",
+      "category": "particles",
+      "sectionRefs": []
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "upstreamPath": "src/content/Backgrounds/Threads",
+      "localPath": "src/reactbits/Threads.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/Threads-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "color",
+          "label": "Colour",
+          "type": "color"
+        },
+        {
+          "key": "lineCount",
+          "label": "Lines",
+          "type": "range"
+        },
+        {
+          "key": "amplitude",
+          "label": "Amplitude",
+          "type": "range"
+        },
+        {
+          "key": "distance",
+          "label": "Distance",
+          "type": "range"
+        },
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "thickness",
+          "label": "Thickness",
+          "type": "range"
+        },
+        {
+          "key": "softness",
+          "label": "Softness",
+          "type": "range"
+        },
+        {
+          "key": "fray",
+          "label": "Fray",
+          "type": "range"
+        },
+        {
+          "key": "angle",
+          "label": "Angle",
+          "type": "range"
+        },
+        {
+          "key": "enableMouseInteraction",
+          "label": "Follow pointer",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/threads",
+      "testStatus": "pending",
+      "category": "particles",
+      "sectionRefs": []
+    },
+    {
+      "id": "click-spark",
+      "name": "ClickSpark",
+      "upstreamPath": "src/content/Animations/ClickSpark",
+      "localPath": "src/reactbits/ClickSpark.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/ClickSpark-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "sparkColor",
+          "label": "Spark colour",
+          "type": "color"
+        },
+        {
+          "key": "sparkSize",
+          "label": "Spark size",
+          "type": "range"
+        },
+        {
+          "key": "sparkRadius",
+          "label": "Radius",
+          "type": "range"
+        },
+        {
+          "key": "sparkCount",
+          "label": "Count",
+          "type": "range"
+        },
+        {
+          "key": "sparkWidth",
+          "label": "Width",
+          "type": "range"
+        },
+        {
+          "key": "duration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "type": "select"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "ring",
+          "label": "Shock ring",
+          "type": "toggle"
+        },
+        {
+          "key": "disabled",
+          "label": "Disabled",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/click-spark",
+      "testStatus": "pending",
+      "category": "buttons",
+      "sectionRefs": []
+    },
+    {
+      "id": "glare-hover",
+      "name": "GlareHover",
+      "upstreamPath": "src/content/Animations/GlareHover",
+      "localPath": "src/reactbits/GlareHover.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/GlareHover-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "glareColor",
+          "label": "Glare colour",
+          "type": "color"
+        },
+        {
+          "key": "glareOpacity",
+          "label": "Opacity",
+          "type": "range"
+        },
+        {
+          "key": "glareAngle",
+          "label": "Angle",
+          "type": "range"
+        },
+        {
+          "key": "glareSize",
+          "label": "Size",
+          "type": "range"
+        },
+        {
+          "key": "softness",
+          "label": "Softness",
+          "type": "range"
+        },
+        {
+          "key": "variant",
+          "label": "Profile",
+          "type": "select"
+        },
+        {
+          "key": "mode",
+          "label": "Mode",
+          "type": "select"
+        },
+        {
+          "key": "transitionDuration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "interval",
+          "label": "Loop interval",
+          "type": "range"
+        },
+        {
+          "key": "rimGlint",
+          "label": "Rim glint",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/glare-hover",
+      "testStatus": "pending",
+      "category": "buttons",
+      "sectionRefs": []
+    },
+    {
+      "id": "magnet",
+      "name": "Magnet",
+      "upstreamPath": "src/content/Animations/Magnet",
+      "localPath": "src/reactbits/Magnet.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/Magnet-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "magnetStrength",
+          "label": "Strength",
+          "type": "range"
+        },
+        {
+          "key": "padding",
+          "label": "Field padding",
+          "type": "range"
+        },
+        {
+          "key": "tilt",
+          "label": "Tilt",
+          "type": "range"
+        },
+        {
+          "key": "scale",
+          "label": "Scale",
+          "type": "range"
+        },
+        {
+          "key": "axis",
+          "label": "Axis",
+          "type": "select"
+        },
+        {
+          "key": "disabled",
+          "label": "Disabled",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/magnet",
+      "testStatus": "pending",
+      "category": "buttons",
+      "sectionRefs": []
+    },
+    {
+      "id": "star-border",
+      "name": "StarBorder",
+      "upstreamPath": "src/content/Components/StarBorder",
+      "localPath": "src/reactbits/StarBorder.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/StarBorder-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "color",
+          "label": "Star colour",
+          "type": "color"
+        },
+        {
+          "key": "trailColor",
+          "label": "Trail colour",
+          "type": "color"
+        },
+        {
+          "key": "duration",
+          "label": "Orbit duration",
+          "type": "range"
+        },
+        {
+          "key": "thickness",
+          "label": "Thickness",
+          "type": "range"
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "type": "range"
+        },
+        {
+          "key": "stars",
+          "label": "Stars",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "hover",
+          "label": "Hover",
+          "type": "select"
+        },
+        {
+          "key": "sparkle",
+          "label": "Stardust",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/star-border",
+      "testStatus": "pending",
+      "category": "buttons",
+      "sectionRefs": []
+    },
+    {
+      "id": "glow-cursor",
+      "name": "GlowCursor",
+      "upstreamPath": "src/content/Backgrounds/GlowCursor",
+      "localPath": "src/reactbits/GlowCursor.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/GlowCursor-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "color",
+          "label": "Hot colour",
+          "type": "color"
+        },
+        {
+          "key": "secondaryColor",
+          "label": "Cooling colour",
+          "type": "color"
+        },
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "type": "range"
+        },
+        {
+          "key": "trailWidth",
+          "label": "Trail width",
+          "type": "range"
+        },
+        {
+          "key": "linger",
+          "label": "Linger",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "followSpeed",
+          "label": "Follow speed",
+          "type": "range"
+        },
+        {
+          "key": "quality",
+          "label": "Quality",
+          "type": "select"
+        },
+        {
+          "key": "clickBurst",
+          "label": "Click burst",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Heavy",
+      "engine": "webgl",
+      "previewRoute": "/react-bits/glow-cursor",
+      "testStatus": "pending",
+      "category": "cursor",
+      "sectionRefs": []
+    },
+    {
+      "id": "spotlight-card",
+      "name": "SpotlightCard",
+      "upstreamPath": "src/content/Components/SpotlightCard",
+      "localPath": "src/reactbits/SpotlightCard.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/SpotlightCard-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "spotlightColor",
+          "label": "Spotlight",
+          "type": "color"
+        },
+        {
+          "key": "intensity",
+          "label": "Intensity",
+          "type": "range"
+        },
+        {
+          "key": "spotlightSize",
+          "label": "Size",
+          "type": "range"
+        },
+        {
+          "key": "softness",
+          "label": "Softness",
+          "type": "range"
+        },
+        {
+          "key": "borderGlow",
+          "label": "Border glow",
+          "type": "range"
+        },
+        {
+          "key": "proximity",
+          "label": "Proximity",
+          "type": "range"
+        },
+        {
+          "key": "shape",
+          "label": "Shape",
+          "type": "select"
+        },
+        {
+          "key": "theme",
+          "label": "Theme",
+          "type": "select"
+        },
+        {
+          "key": "ambient",
+          "label": "Ambient drift",
+          "type": "toggle"
+        },
+        {
+          "key": "flare",
+          "label": "Flare",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/spotlight-card",
+      "testStatus": "pending",
+      "category": "cards",
+      "sectionRefs": []
+    },
+    {
+      "id": "tilted-card",
+      "name": "TiltedCard",
+      "upstreamPath": "src/content/Components/TiltedCard",
+      "localPath": "src/reactbits/TiltedCard.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/TiltedCard-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "captionText",
+          "label": "Caption",
+          "type": "text"
+        },
+        {
+          "key": "art",
+          "label": "Artwork",
+          "type": "select"
+        },
+        {
+          "key": "rotateAmplitude",
+          "label": "Tilt amount",
+          "type": "range"
+        },
+        {
+          "key": "scaleOnHover",
+          "label": "Hover scale",
+          "type": "range"
+        },
+        {
+          "key": "glare",
+          "label": "Glare",
+          "type": "range"
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "type": "range"
+        },
+        {
+          "key": "shadow",
+          "label": "Shadow",
+          "type": "range"
+        },
+        {
+          "key": "showTooltip",
+          "label": "Caption",
+          "type": "toggle"
+        },
+        {
+          "key": "floating",
+          "label": "Floating",
+          "type": "toggle"
+        },
+        {
+          "key": "flipOnClick",
+          "label": "Click to flip",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/tilted-card",
+      "testStatus": "pending",
+      "category": "cards",
+      "sectionRefs": []
+    },
+    {
+      "id": "bounce-cards",
+      "name": "BounceCards",
+      "upstreamPath": "src/content/Animations/BounceCards",
+      "localPath": "src/reactbits/BounceCards.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/BounceCards-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "spread",
+          "label": "Spread",
+          "type": "range"
+        },
+        {
+          "key": "rotation",
+          "label": "Rotation",
+          "type": "range"
+        },
+        {
+          "key": "arc",
+          "label": "Arc",
+          "type": "range"
+        },
+        {
+          "key": "cardSize",
+          "label": "Card size",
+          "type": "range"
+        },
+        {
+          "key": "pushDistance",
+          "label": "Push distance",
+          "type": "range"
+        },
+        {
+          "key": "hoverScale",
+          "label": "Hover scale",
+          "type": "range"
+        },
+        {
+          "key": "bounciness",
+          "label": "Bounciness",
+          "type": "range"
+        },
+        {
+          "key": "borderWidth",
+          "label": "Border",
+          "type": "range"
+        },
+        {
+          "key": "radius",
+          "label": "Radius",
+          "type": "range"
+        },
+        {
+          "key": "shadow",
+          "label": "Shadow",
+          "type": "toggle"
+        },
+        {
+          "key": "enableHover",
+          "label": "Enable hover",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/bounce-cards",
+      "testStatus": "pending",
+      "category": "cards",
+      "sectionRefs": []
+    },
+    {
+      "id": "chroma-grid",
+      "name": "ChromaGrid",
+      "upstreamPath": "src/content/Components/ChromaGrid",
+      "localPath": "src/reactbits/ChromaGrid.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/ChromaGrid-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "columns",
+          "label": "Columns",
+          "type": "range"
+        },
+        {
+          "key": "minCardWidth",
+          "label": "Min card width",
+          "type": "range"
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "type": "range"
+        },
+        {
+          "key": "radius",
+          "label": "Spotlight radius",
+          "type": "range"
+        },
+        {
+          "key": "grayscale",
+          "label": "Grayscale",
+          "type": "range"
+        },
+        {
+          "key": "dim",
+          "label": "Dim",
+          "type": "range"
+        },
+        {
+          "key": "glow",
+          "label": "Glow",
+          "type": "range"
+        },
+        {
+          "key": "borderGlow",
+          "label": "Border glow",
+          "type": "range"
+        },
+        {
+          "key": "cardRadius",
+          "label": "Card radius",
+          "type": "range"
+        },
+        {
+          "key": "reveal",
+          "label": "Reveal",
+          "type": "select"
+        },
+        {
+          "key": "aspectRatio",
+          "label": "Aspect ratio",
+          "type": "select"
+        },
+        {
+          "key": "showInfo",
+          "label": "Show labels",
+          "type": "toggle"
+        },
+        {
+          "key": "frame",
+          "label": "Frame",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/chroma-grid",
+      "testStatus": "pending",
+      "category": "cards",
+      "sectionRefs": []
+    },
+    {
+      "id": "circular-gallery",
+      "name": "CircularGallery",
+      "upstreamPath": "src/content/Components/CircularGallery",
+      "localPath": "src/reactbits/CircularGallery.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/CircularGallery-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "bend",
+          "label": "Bend",
+          "type": "range"
+        },
+        {
+          "key": "itemSize",
+          "label": "Item size",
+          "type": "range"
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "type": "range"
+        },
+        {
+          "key": "scrollSpeed",
+          "label": "Scroll speed",
+          "type": "range"
+        },
+        {
+          "key": "scrollEase",
+          "label": "Easing",
+          "type": "range"
+        },
+        {
+          "key": "wave",
+          "label": "Wave",
+          "type": "range"
+        },
+        {
+          "key": "fadeEdges",
+          "label": "Edge fade",
+          "type": "range"
+        },
+        {
+          "key": "shadow",
+          "label": "Shadow",
+          "type": "range"
+        },
+        {
+          "key": "autoScroll",
+          "label": "Auto scroll",
+          "type": "range"
+        },
+        {
+          "key": "borderRadius",
+          "label": "Corner radius",
+          "type": "range"
+        },
+        {
+          "key": "art",
+          "label": "Artwork set",
+          "type": "select"
+        },
+        {
+          "key": "grayscale",
+          "label": "Grayscale",
+          "type": "toggle"
+        },
+        {
+          "key": "showTitles",
+          "label": "Titles",
+          "type": "toggle"
+        },
+        {
+          "key": "snap",
+          "label": "Snap",
+          "type": "toggle"
+        },
+        {
+          "key": "openOnClick",
+          "label": "Open on click",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "css",
+      "previewRoute": "/react-bits/circular-gallery",
+      "testStatus": "pending",
+      "category": "galleries",
+      "sectionRefs": []
+    },
+    {
+      "id": "pill-nav",
+      "name": "PillNav",
+      "upstreamPath": "src/content/Components/PillNav",
+      "localPath": "src/reactbits/PillNav.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/PillNav-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "theme",
+          "label": "Theme",
+          "type": "select"
+        },
+        {
+          "key": "layout",
+          "label": "Layout",
+          "type": "select"
+        },
+        {
+          "key": "itemStyle",
+          "label": "Item style",
+          "type": "select"
+        },
+        {
+          "key": "hoverEffect",
+          "label": "Hover effect",
+          "type": "select"
+        },
+        {
+          "key": "indicator",
+          "label": "Indicator",
+          "type": "select"
+        },
+        {
+          "key": "surface",
+          "label": "Surface",
+          "type": "select"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "type": "select"
+        },
+        {
+          "key": "highlightColor",
+          "label": "Highlight",
+          "type": "color"
+        },
+        {
+          "key": "bounce",
+          "label": "Bounce",
+          "type": "range"
+        },
+        {
+          "key": "stretch",
+          "label": "Stretch",
+          "type": "range"
+        },
+        {
+          "key": "intro",
+          "label": "Intro animation",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/pill-nav",
+      "testStatus": "pending",
+      "category": "navigation",
+      "sectionRefs": []
+    },
+    {
+      "id": "bubble-menu",
+      "name": "BubbleMenu",
+      "upstreamPath": "src/content/Components/BubbleMenu",
+      "localPath": "src/reactbits/BubbleMenu.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/BubbleMenu-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "menuBg",
+          "label": "Menu background",
+          "type": "color"
+        },
+        {
+          "key": "menuContentColor",
+          "label": "Menu content",
+          "type": "color"
+        },
+        {
+          "key": "animationDuration",
+          "label": "Duration",
+          "type": "range"
+        },
+        {
+          "key": "staggerDelay",
+          "label": "Stagger",
+          "type": "range"
+        },
+        {
+          "key": "animationEase",
+          "label": "Ease",
+          "type": "select"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/bubble-menu",
+      "testStatus": "pending",
+      "category": "navigation",
+      "sectionRefs": []
+    },
+    {
+      "id": "staggered-menu",
+      "name": "StaggeredMenu",
+      "upstreamPath": "src/content/Components/StaggeredMenu",
+      "localPath": "src/reactbits/StaggeredMenu.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/StaggeredMenu-JS-CSS",
+      "dependencies": [
+        "gsap"
+      ],
+      "props": [
+        {
+          "key": "position",
+          "label": "Open from",
+          "type": "select"
+        },
+        {
+          "key": "accentColor",
+          "label": "Accent",
+          "type": "color"
+        },
+        {
+          "key": "menuButtonColor",
+          "label": "Button",
+          "type": "color"
+        },
+        {
+          "key": "openMenuButtonColor",
+          "label": "Open button",
+          "type": "color"
+        },
+        {
+          "key": "panelColor",
+          "label": "Panel",
+          "type": "color"
+        },
+        {
+          "key": "displaySocials",
+          "label": "Social links",
+          "type": "toggle"
+        },
+        {
+          "key": "displayItemNumbering",
+          "label": "Number links",
+          "type": "toggle"
+        },
+        {
+          "key": "closeOnClickAway",
+          "label": "Close on outside click",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Medium",
+      "engine": "gsap",
+      "previewRoute": "/react-bits/staggered-menu",
+      "testStatus": "pending",
+      "category": "navigation",
+      "sectionRefs": []
+    },
+    {
+      "id": "gooey-nav",
+      "name": "GooeyNav",
+      "upstreamPath": "src/content/Components/GooeyNav",
+      "localPath": "src/reactbits/GooeyNav.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/GooeyNav-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "color",
+          "label": "Pill colour",
+          "type": "color"
+        },
+        {
+          "key": "size",
+          "label": "Size",
+          "type": "select"
+        },
+        {
+          "key": "theme",
+          "label": "Theme",
+          "type": "select"
+        },
+        {
+          "key": "animationTime",
+          "label": "Animation time",
+          "type": "range"
+        },
+        {
+          "key": "particleCount",
+          "label": "Particles",
+          "type": "range"
+        },
+        {
+          "key": "spread",
+          "label": "Spread",
+          "type": "range"
+        },
+        {
+          "key": "gooeyness",
+          "label": "Gooeyness",
+          "type": "range"
+        },
+        {
+          "key": "wobble",
+          "label": "Wobble",
+          "type": "range"
+        },
+        {
+          "key": "frame",
+          "label": "Frame",
+          "type": "toggle"
+        },
+        {
+          "key": "hoverEffect",
+          "label": "Hover effect",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/gooey-nav",
+      "testStatus": "pending",
+      "category": "navigation",
+      "sectionRefs": []
+    },
+    {
+      "id": "logo-loop",
+      "name": "LogoLoop",
+      "upstreamPath": "src/content/Animations/LogoLoop",
+      "localPath": "src/reactbits/LogoLoop.jsx",
+      "installCommand": "npx shadcn@latest add @react-bits/LogoLoop-JS-CSS",
+      "dependencies": [],
+      "props": [
+        {
+          "key": "speed",
+          "label": "Speed",
+          "type": "range"
+        },
+        {
+          "key": "direction",
+          "label": "Direction",
+          "type": "select"
+        },
+        {
+          "key": "layout",
+          "label": "Layout",
+          "type": "select"
+        },
+        {
+          "key": "logoHeight",
+          "label": "Item height",
+          "type": "range"
+        },
+        {
+          "key": "gap",
+          "label": "Gap",
+          "type": "range"
+        },
+        {
+          "key": "bend",
+          "label": "Bend",
+          "type": "range"
+        },
+        {
+          "key": "fadeOutWidth",
+          "label": "Fade width",
+          "type": "range"
+        },
+        {
+          "key": "muted",
+          "label": "Muted",
+          "type": "range"
+        },
+        {
+          "key": "fadeOut",
+          "label": "Fade edges",
+          "type": "toggle"
+        },
+        {
+          "key": "pauseOnHover",
+          "label": "Pause on hover",
+          "type": "toggle"
+        },
+        {
+          "key": "scaleOnHover",
+          "label": "Scale on hover",
+          "type": "toggle"
+        }
+      ],
+      "license": "MIT + Commons Clause License Condition v1.0",
+      "tier": "Light",
+      "engine": "css",
+      "previewRoute": "/react-bits/logo-loop",
+      "testStatus": "pending",
+      "category": "effects",
+      "sectionRefs": []
+    }
+  ]
 }

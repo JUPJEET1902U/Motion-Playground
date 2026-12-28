@@ -1,9 +1,14 @@
+import { fileURLToPath, URL } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    // Used by the official shadcn CLI when installing React Bits items.
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
   build: {
     // Route pages and experiments are React.lazy() imports, so Rollup/Rolldown
     // already emits one chunk per experiment. These groups keep each animation

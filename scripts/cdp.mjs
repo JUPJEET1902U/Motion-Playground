@@ -26,7 +26,6 @@ export async function connect({ preferUrl = 'about:blank' } = {}) {
     if (message.id) {
       const entry = pending.get(message.id)
       if (!entry) return
-      pending.delete(message.id)
       if (message.error) entry.reject(new Error(`${entry.method}: ${message.error.message}`))
       else entry.resolve(message.result)
       return
@@ -134,7 +133,7 @@ export async function connect({ preferUrl = 'about:blank' } = {}) {
     await wait(250)
   }
 
-  const mouse = async (type, x, y, { button = 'left', buttons = 0, clickCount = 0 } = {}) => {
+  const mouse = async (type, x, y, { button = 'left', buttons = 0, clickCount = 1 } = {}) => {
     await send('Input.dispatchMouseEvent', { type, x, y, button, buttons, clickCount })
   }
 
@@ -171,6 +170,7 @@ export async function connect({ preferUrl = 'about:blank' } = {}) {
   const key = async (keyName, { code = keyName, keyCode = 0 } = {}) => {
     await send('Input.dispatchKeyEvent', { type: 'keyDown', key: keyName, code, windowsVirtualKeyCode: keyCode })
     await send('Input.dispatchKeyEvent', { type: 'keyUp', key: keyName, code, windowsVirtualKeyCode: keyCode })
+    await wait(120)
   }
 
   const clearLogs = () => {
