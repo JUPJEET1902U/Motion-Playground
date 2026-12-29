@@ -51,7 +51,7 @@ Plan and build scroll-driven reveals, floating typography, animated counters and
 
 ## Genuine React Bits components
 
-Install only the components you use with the official shadcn registry. Do not copy component source out of Motion Playground.
+Install only the components you use with the official shadcn registry. Do not copy component source out of NEXORA.
 
 | Component | Tier | Engine | Runtime deps | Official install command | Preview |
 | --- | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Install only the components you use with the official shadcn registry. Do not co
 - **CountUp** — `to, from, direction, duration, delay, prefix, suffix, separator, decimals, replayOnHover, trigger`
 - **LogoLoop** — `logos, speed, direction, layout, logoHeight, gap, fadeOut, pauseOnHover, scaleOnHover, ariaLabel`
 
-## Motion Playground sections that already compose these
+## NEXORA sections that already compose these
 
 - **Creative Studio Page** (`landing-studio`, Business landing page, Light) — live preview `/sections/landing-studio`, add to composition `/compose?section=landing-studio`
 - **Spotlight Features** (`showcase-spotlight`, Product showcase, Medium) — live preview `/sections/showcase-spotlight`, add to composition `/compose?section=showcase-spotlight`
@@ -114,7 +114,7 @@ Compose a studio landing page using landing-studio as the base, add a ScrollReve
 - Use only components installed in this workspace (`src/reactbits/`) or install new ones with the official command above. Never invent props or component names.
 - Respect `prefers-reduced-motion`: every effect needs a static or paused path, and content must stay readable with motion off.
 - Budget: at most one WebGL/canvas background per viewport; cap DPR at 1.5 (1.2 on low-power devices); pause or unmount offscreen effects.
-- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and Motion Playground glue — never React Bits source.
+- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and NEXORA glue — never React Bits source.
 - Verify in a browser on the real routes: lint, production build and production preview are the minimum before claiming completion.
 
 ## Machine-readable references

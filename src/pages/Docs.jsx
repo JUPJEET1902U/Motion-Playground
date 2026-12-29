@@ -4,6 +4,7 @@ import { DOCS, DOC_BY_SLUG, DOC_GROUPS } from '../data/docs.js'
 import { ArrowLeft, ArrowUpRight, Check, Copy } from '../components/Icons.jsx'
 import { SearchIcon } from '../components/Ui.jsx'
 import { copyToClipboard } from '../lib/codeExport.js'
+import LiquidBackground from '../fx/LiquidBackground.jsx'
 
 function renderInline(text) {
   const parts = String(text).split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
@@ -185,6 +186,7 @@ function DocsIndex() {
 
   return (
     <div className="page page--docs">
+      <LiquidBackground className="nx-docs__liquid" />
       <header className="lib-hero container">
         <div className="lib-hero__copy">
           <span className="eyebrow">Documentation · {DOCS.length} chapters</span>
@@ -320,6 +322,7 @@ function DocsDetail({ slug, navigate }) {
 
   return (
     <div className="page page--docs-detail" ref={articleRef}>
+      <LiquidBackground className="nx-docs__liquid" />
       <div className="container sx-detail__crumbs">
         <a
           href="#/docs"

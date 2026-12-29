@@ -22,6 +22,9 @@ import { EXPERIMENTS } from './experiments/registry.js'
 import { getReactBit } from './reactbits/catalog.js'
 import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
+import PortalOverlay, { BootSequence } from './fx/PortalTransition.jsx'
+import CursorGlow from './fx/CursorGlow.jsx'
+import './styles/nexora.css'
 
 // Route-level code splitting: every destination is its own chunk, so the
 // landing page never downloads the library, studio, sections or toolkit.
@@ -40,8 +43,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const VALID_IDS = new Set(EXPERIMENTS.map((experiment) => experiment.id))
 const DEFAULT_SLUG = EXPERIMENTS[0].id
-const OVERLAY_COLUMNS = ['#0a0c10', '#0e1117', '#12161d', '#0e1117', '#0a0c10']
-
 const TOP_LEVEL_PAGES = new Set(['react-bits', 'studio', 'sections', 'compose', 'ai-toolkit', 'docs'])
 
 function parseHash(hash = window.location.hash) {
@@ -84,7 +85,7 @@ function overlayLabelFor(target) {
   if (head === 'compose') return 'Composition Studio'
   if (head === 'ai-toolkit') return 'AI Toolkit'
   if (head === 'docs') return 'Documentation'
-  return 'Motion Playground'
+  return 'NEXORA'
 }
 
 function pageKey(route) {
@@ -187,12 +188,11 @@ export default function App() {
     }
   }, [])
 
-  /* ---------- GSAP page transition: cover, commit the route, uncover ---------- */
+  /* ---------- Cinematic portal transition: open tunnel, commit route, fly through ---------- */
   const navigate = useCallback(
     (to) => {
       const target = to.startsWith('/') ? to : `/${to}`
       const targetHash = `#${target}`
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
       const currentHash = window.location.hash || '#/'
 
       if (transitioningRef.current) return
@@ -201,44 +201,26 @@ export default function App() {
         return
       }
 
-      const overlay = overlayRef.current
-      if (!overlay || reduce) {
+      const portal = overlayRef.current
+      if (!portal || typeof portal.play !== 'function') {
         window.location.hash = targetHash
         return
       }
 
-      const cols = overlay.querySelectorAll('.pagex__col')
-      const mark = overlay.querySelector('.pagex__mark')
-      const label = overlay.querySelector('.pagex__label')
-      if (label) label.textContent = overlayLabelFor(target)
-
       transitioningRef.current = true
       lenisRef.current?.stop()
-      overlay.classList.add('is-active')
-      overlay.setAttribute('aria-hidden', 'false')
-
-      gsap.killTweensOf([cols, mark])
-      gsap.set(cols, { yPercent: 100 })
-      gsap.set(mark, { opacity: 0, y: 22 })
-
-      const timeline = gsap.timeline({
-        onComplete: () => {
-          overlay.classList.remove('is-active')
-          overlay.setAttribute('aria-hidden', 'true')
-          transitioningRef.current = false
-          lenisRef.current?.start()
-        },
-      })
-
-      timeline
-        .to(cols, { yPercent: 0, duration: 0.56, ease: 'power4.inOut', stagger: 0.055 }, 0)
-        .to(mark, { opacity: 1, y: 0, duration: 0.34, ease: 'power2.out' }, 0.26)
-        .add(() => {
+      portal.play({
+        label: overlayLabelFor(target),
+        onMidpoint: () => {
           window.location.hash = targetHash
           window.scrollTo(0, 0)
-        }, 0.7)
-        .to(mark, { opacity: 0, y: -18, duration: 0.26, ease: 'power2.in' }, 0.8)
-        .to(cols, { yPercent: -100, duration: 0.56, ease: 'power4.inOut', stagger: 0.05 }, 0.88)
+        },
+        onComplete: () => {
+          transitioningRef.current = false
+          lenisRef.current?.start()
+          ScrollTrigger.refresh()
+        },
+      })
     },
     [scrollTo],
   )
@@ -271,26 +253,9 @@ export default function App() {
         </main>
         <Footer />
 
-        <div ref={overlayRef} className="pagex" aria-hidden="true">
-          <div className="pagex__cols">
-            {OVERLAY_COLUMNS.map((color, index) => (
-              <span key={index} className="pagex__col" style={{ background: color }}>
-                <i />
-              </span>
-            ))}
-          </div>
-          <div className="pagex__mark">
-            <span className="pagex__eyebrow">NEXORA — changing scene</span>
-            <strong className="pagex__title">
-              Turning to <em>the next page.</em>
-            </strong>
-            <span className="pagex__label">The Workbench</span>
-          </div>
-          <div className="pagex__corner pagex__corner--tl">
-            <span className="pagex__dot" /> MP — 2026
-          </div>
-          <div className="pagex__corner pagex__corner--br">GSAP overlay transition · 0.56s cover</div>
-        </div>
+        <CursorGlow />
+        <PortalOverlay ref={overlayRef} />
+        <BootSequence />
       </div>
     </SiteContext.Provider>
   )

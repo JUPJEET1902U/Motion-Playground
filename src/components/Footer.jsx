@@ -1,6 +1,7 @@
 import { useSite } from '../context/SiteContext.js'
 import { EXPERIMENTS } from '../experiments/registry.js'
-import { ArrowUp, ArrowUpRight, LogoMark } from './Icons.jsx'
+import { ArrowUp, ArrowUpRight } from './Icons.jsx'
+import LogoMark from './LogoMark.jsx'
 
 const STACK = [
   ['Motion', 'Springs, gestures & timelines'],
@@ -28,16 +29,17 @@ export default function Footer() {
                 navigate('/')
               }}
             >
-              <LogoMark size={44} />
-              <span>
+              <LogoMark size={44} mode="assemble" />
+              <span className="footer__wordmark">
                 NEXORA
+                <i>Build beyond limits</i>
               </span>
             </a>
             <p>
               A creative development engine for interactive motion. Build beyond limits with genuine components, studio tools and experimental animations.
             </p>
             <span className="footer__status">
-              <LogoMark size={26} mode="pulse" label="Live status animation" />
+              <LogoMark size={26} mode="pulse" label="NEXORA status animation" />
               <span>
                 <strong>All systems moving</strong>
                 <i>No videos · no screenshots · everything runs live</i>
@@ -74,8 +76,8 @@ export default function Footer() {
         </div>
 
         <div className="footer__bottom">
-          <span>© 2026 NEXORA — built for creative developers.</span>
-          <span className="footer__mid">React 19 · Vite · Free dependencies · No placeholders</span>
+          <span>© 2026 NEXORA — Build Beyond Limits. React Bits by David Haz (MIT + Commons Clause).</span>
+          <span className="footer__mid">React 19 · Vite · GSAP · Three.js · Motion · No videos or screenshots</span>
           <button type="button" className="footer__top-btn" onClick={() => scrollTo(0, { offset: 0, duration: 1.4 })}>
             Back to top <ArrowUp size={15} />
           </button>

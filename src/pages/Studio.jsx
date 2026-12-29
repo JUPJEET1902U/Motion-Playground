@@ -38,11 +38,12 @@ const VIEWPORTS = [
 ]
 
 const BACKGROUNDS = [
-  { label: 'Near-black', value: '#0a0c10' },
+  { label: 'Ink', value: '#07080a' },
   { label: 'Panel', value: '#0e1117' },
-  { label: 'Violet', value: '#7c3aed' },
-  { label: 'Cyan', value: '#22d3ee' },
-  { label: 'Mica', value: '#64748b' }
+  { label: 'Ivory', value: '#f4f1ea' },
+  { label: 'Violet', value: '#181330' },
+  { label: 'Ember', value: '#2a130d' },
+  { label: 'Deep sea', value: '#07161c' }
 ]
 
 const CATEGORY_LABEL = Object.fromEntries(CATEGORIES.map((entry) => [entry.id, entry.label]))
@@ -147,6 +148,7 @@ function StudioWorkbench({ item }) {
   const [importOpen, setImportOpen] = useState(false)
   const [importText, setImportText] = useState('')
   const [importError, setImportError] = useState('')
+  const [exported, setExported] = useState(false)
   const [savedPresets, setSavedPresets] = useStoredState(`studio.presets.${item.id}`, [])
   const previewRef = useRef(null)
   const messageTimer = useRef(0)
@@ -170,17 +172,20 @@ function StudioWorkbench({ item }) {
 
   const setValue = (key, value) => {
     setValues((previous) => ({ ...previous, [key]: value }))
+    setExported(false)
     if (!playing) setPlaying(true)
   }
 
   const reset = () => {
     setValues(getDefaults(item))
+    setExported(false)
     setRenderKey((key) => key + 1)
     flash('Reset to the default properties.')
   }
 
   const applyPreset = (preset) => {
     setValues(getPresetValues(item, preset))
+    setExported(false)
     setRenderKey((key) => key + 1)
     if (!playing) setPlaying(true)
     flash(`Applied “${preset.name}”.`)
@@ -234,6 +239,7 @@ function StudioWorkbench({ item }) {
     try {
       const { values: next, applied, ignored } = parseImportedConfig(importText, item)
       setValues(next)
+      setExported(false)
       setRenderKey((key) => key + 1)
       setImportError('')
       setImportOpen(false)
@@ -313,6 +319,34 @@ function StudioWorkbench({ item }) {
       </header>
 
       <div className="studio__layout container">
+        <aside className="studio__sidebar" aria-label="Components">
+          <div className="studio__sidebar-head">
+            <span className="nx-panel-label">Components</span>
+            <strong>{REACT_BITS.length}</strong>
+          </div>
+          <nav className="studio__side-list" aria-label="React Bits components">
+            {REACT_BITS.map((entry) => (
+              <a
+                key={entry.id}
+                href={`#/studio/${entry.id}`}
+                className={`studio__side-item ${entry.id === item.id ? 'is-active' : ''}`}
+                aria-current={entry.id === item.id ? 'page' : undefined}
+                onClick={(event) => {
+                  event.preventDefault()
+                  if (entry.id !== item.id) navigate(`/studio/${entry.id}`)
+                }}
+              >
+                <span>{entry.name}</span>
+                <i>{CATEGORY_LABEL[entry.category]}</i>
+              </a>
+            ))}
+          </nav>
+          <div className="studio__sidebar-foot">
+            <span className="studio__side-note">Studio · {ENGINE_LABEL[item.engine]}</span>
+            <span className="studio__side-note">Local · nothing uploaded</span>
+          </div>
+        </aside>
+
         <section className="studio__preview" ref={previewRef} aria-label={`${item.name} preview`}>
           <div className="studio__toolbar">
             <div className="studio__group" role="group" aria-label="Preview viewport">
@@ -360,6 +394,16 @@ function StudioWorkbench({ item }) {
                 <ExpandIcon size={15} />
                 <span>Fullscreen</span>
               </button>
+            </div>
+            <div className="studio__status" role="status" aria-live="polite">
+              <span className={`nx-status ${playing ? 'is-live' : 'is-paused'}`}>
+                <i aria-hidden="true" />
+                {playing ? 'Live' : 'Paused'}
+              </span>
+              <span className={`nx-status nx-status--export ${exported ? 'is-on' : 'is-idle'}`} data-exported={exported ? 'true' : 'false'}>
+                <i aria-hidden="true" />
+                {exported ? 'Exported' : 'Not exported'}
+              </span>
             </div>
           </div>
 
@@ -619,6 +663,7 @@ function StudioWorkbench({ item }) {
                 className="btn btn--ghost btn--sm"
                 onClick={() => {
                   downloadText(activeTab.filename, activeTab.text, activeTab.mime)
+                  setExported(true)
                   flash(`Downloaded ${activeTab.filename}.`)
                 }}
               >
@@ -630,6 +675,7 @@ function StudioWorkbench({ item }) {
                 onClick={() => {
                   setCodeTab('config')
                   downloadText(`${item.id}.config.json`, configText, 'application/json')
+                  setExported(true)
                   flash(`Exported ${item.id}.config.json.`)
                 }}
                 data-studio-action="export-config"

@@ -4,11 +4,17 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useSite } from '../context/SiteContext.js'
 import SectionHead from '../components/SectionHead.jsx'
 import Magnetic from '../components/Magnetic.jsx'
-import LottieMark from '../components/LottieMark.jsx'
-import { ArrowDown, ArrowUpRight, Spark } from '../components/Icons.jsx'
+import LogoMark from '../components/LogoMark.jsx'
+import { ArrowUpRight, Spark } from '../components/Icons.jsx'
 import { EXPERIMENTS, getExperiment } from '../experiments/registry.js'
+import NexoraCore from '../fx/NexoraCore.jsx'
+import LiquidBackground from '../fx/LiquidBackground.jsx'
+import HolographicCards from '../fx/HolographicCards.jsx'
+import QualitySwitch from '../fx/QualitySwitch.jsx'
+import { useCountUp, useReducedMotion } from '../fx/hooks.js'
+import { useScrollReveals } from '../fx/ScrollReveals.jsx'
 
-// The live previews are code-split just like in the workbench.
+// The live lab previews are code-split just like in the workbench.
 const MagneticButtons = lazy(() => import('../experiments/MagneticButtons.jsx'))
 const OrbitalObject = lazy(() => import('../experiments/OrbitalObject.jsx'))
 const KineticType = lazy(() => import('../experiments/KineticType.jsx'))
@@ -37,73 +43,90 @@ const TYPE = getExperiment('kinetic-type').defaults
 const TURN = getExperiment('page-turn').defaults
 const DUST = getExperiment('particle-field').defaults
 
-const MARQUEE = ['Motion', 'GSAP', 'Three.js', 'Lenis', 'Lottie', 'Anime.js']
+const BENTO_BIT_IDS = ['magnetic-buttons', 'orbital-object', 'kinetic-type', 'page-turn', 'particle-field']
 
-const MANIFESTO = [
-  { t: 'Motion' },
-  { t: 'is' },
-  { t: 'not' },
-  { t: 'decoration.' },
-  { t: 'It' },
-  { t: 'is' },
-  { t: 'how' },
-  { t: 'an' },
-  { t: 'interface' },
-  { t: 'tells' },
-  { t: 'you' },
-  { t: 'where you are,', em: true },
-  { t: 'where' },
-  { t: 'you' },
-  { t: 'came' },
-  { t: 'from,' },
-  { t: 'and' },
-  { t: 'where to look next.', em: true },
-  { t: 'So' },
-  { t: 'we' },
-  { t: 'built' },
-  { t: 'a' },
-  { t: 'place' },
-  { t: 'to' },
-  { t: 'practise' },
-  { t: 'it' },
-  { t: '—' },
-  { t: 'slowly,' },
-  { t: 'deliberately,' },
-  { t: 'one' },
-  { t: 'experiment' },
-  { t: 'at' },
-  { t: 'a' },
-  { t: 'time.' },
+const MARQUEE = ['React 19', 'Motion', 'GSAP', 'Three.js', 'Lenis', 'Anime.js', 'Lottie', 'React Bits']
+
+const FEATURES = [
+  {
+    title: 'React Bits Library',
+    meta: 'Library',
+    copy: '19 genuinely installed React Bits components across 33 studio presets — each with live controls, source and setup notes.',
+    cta: 'Browse library',
+    to: '/react-bits',
+    stat: '19 components · 33 presets',
+  },
+  {
+    title: 'Animation Studio',
+    meta: 'Studio',
+    copy: 'A three-panel workbench: pick a preset, tune every property on a live canvas, then copy or export JSX, TSX, config or install steps.',
+    cta: 'Open Studio',
+    to: '/studio',
+    stat: '33 presets · live controls',
+  },
+  {
+    title: 'Website Sections',
+    meta: 'Sections',
+    copy: '23 complete section blocks with themeable tokens, responsive previews and exportable glue code for your own React project.',
+    cta: 'Explore sections',
+    to: '/sections',
+    stat: '23 sections',
+  },
+  {
+    title: 'Composition Studio',
+    meta: 'Compose',
+    copy: 'Stack up to 14 sections, share or override design tokens per block, import a config and export the whole landing page as ready-to-run code.',
+    cta: 'Open Compose',
+    to: '/compose',
+    stat: 'Up to 14 sections',
+  },
+  {
+    title: 'AI Toolkit',
+    meta: 'Toolkit',
+    copy: '12 AI skills and 7 workflows in 3 agent formats — practical playbooks for building with coding agents without losing your design system.',
+    cta: 'Open AI Toolkit',
+    to: '/ai-toolkit',
+    stat: '12 skills · 7 workflows',
+  },
+  {
+    title: 'Documentation',
+    meta: 'Docs',
+    copy: 'Architecture, React Bits licensing, quality profiles and guides that explain how every layer of NEXORA fits together.',
+    cta: 'Read the docs',
+    to: '/docs',
+    stat: 'MIT + Commons Clause',
+  },
 ]
 
-const CRAFT_CARDS = [
-  {
-    no: 'A',
-    title: 'GPU where it matters',
-    copy: 'The shader sculpture and 1,800-particle field run in a single draw call each. Matrices and uniforms change; buffers are never rewritten per frame.',
-  },
-  {
-    no: 'B',
-    title: 'Sleeps when unseen',
-    copy: 'WebGL loops pause the moment a stage leaves the viewport, and the heavy scenes idle when you press pause. Your fans will not notice this site.',
-  },
-  {
-    no: 'C',
-    title: 'Motion with manners',
-    copy: 'Every transition, scrub and autoplay respects prefers-reduced-motion. Content stays fully usable with animation switched off.',
-  },
-  {
-    no: 'D',
-    title: 'Yours to take',
-    copy: 'Each experiment ships with a stripped-back standalone component you can copy from the workbench and drop into your own React project.',
-  },
+const STATS = [
+  { value: 33, label: 'Studio presets' },
+  { value: 19, label: 'React Bits components' },
+  { value: 23, label: 'Website sections' },
+  { value: 12, label: 'AI skills' },
 ]
+
+function Stat({ value, label, reduced }) {
+  const [ref, current] = useCountUp(value, { duration: 1500, reduced })
+  return (
+    <div className="nx-stat" ref={ref}>
+      <dt>{label}</dt>
+      <dd>
+        <span className="nx-stat__value">{current}</span>
+        <span className="nx-stat__plus" aria-hidden="true">
+          +
+        </span>
+      </dd>
+    </div>
+  )
+}
 
 export default function Home() {
   const { navigate, scrollTo } = useSite()
   const rootRef = useRef(null)
   const heroRef = useRef(null)
-  const manifestoRef = useRef(null)
+  const reduced = useReducedMotion()
+
+  useScrollReveals(rootRef)
 
   /* Scroll requests coming from the shared nav (e.g. "Experiments" link) */
   useEffect(() => {
@@ -115,72 +138,27 @@ export default function Home() {
     return () => window.removeEventListener('mp:scroll-to', onScrollTo)
   }, [scrollTo])
 
-  /* Hero entrance */
+  /* Hero entrance — wordmark lines rise, supporting copy fades in. */
   useEffect(() => {
     const scope = heroRef.current
     if (!scope) return undefined
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
     const ctx = gsap.context(() => {
-      // If we arrived through the page overlay, wait for it to clear before revealing.
-      const delay = document.querySelector('.pagex.is-active') ? 0.82 : 0.12
+      const delay = document.querySelector('.pagex.is-active') ? 0.82 : 0.16
       gsap
         .timeline({ delay })
         .fromTo(
           '.hero__line > span',
-          { yPercent: 114, rotate: 2.5 },
-          { yPercent: 0, rotate: 0, duration: 1.05, ease: 'power4.out', stagger: 0.09 },
+          { yPercent: 114, rotate: 2 },
+          { yPercent: 0, rotate: 0, duration: 1.15, ease: 'power4.out', stagger: 0.09 },
         )
         .fromTo(
           '[data-hero-fade]',
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 22 },
           { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out', stagger: 0.08 },
-          0.34,
+          0.3,
         )
-    }, scope)
-
-    return () => ctx.revert()
-  }, [])
-
-  /* Scroll-driven manifesto + reveal-on-enter cards */
-  useEffect(() => {
-    const scope = rootRef.current
-    if (!scope) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    const ctx = gsap.context(() => {
-      if (manifestoRef.current) {
-        gsap.fromTo(
-          '.mw',
-          { opacity: 0.14 },
-          {
-            opacity: 1,
-            ease: 'none',
-            duration: 0.55,
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: manifestoRef.current,
-              start: 'top 78%',
-              end: 'bottom 62%',
-              scrub: 0.5,
-            },
-          },
-        )
-      }
-
-      gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { opacity: 0, y: 46 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.95,
-            ease: 'power3.out',
-            scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-          },
-        )
-      })
     }, scope)
 
     return () => ctx.revert()
@@ -189,9 +167,11 @@ export default function Home() {
   const openExperiment = (id) => navigate(`/lab/${id}`)
 
   return (
-    <div className="home" ref={rootRef}>
+    <div className="home nx-home" ref={rootRef}>
+      <LiquidBackground className="nx-home__liquid" />
+
       {/* ------------------------------------------------ HERO */}
-      <section className="hero" ref={heroRef}>
+      <section className="hero nx-hero" id="hero" ref={heroRef}>
         <div className="hero__bg" aria-hidden="true">
           <span className="hero__glow hero__glow--a" />
           <span className="hero__glow hero__glow--b" />
@@ -199,99 +179,89 @@ export default function Home() {
           <span className="hero__noise" />
         </div>
 
-        <div className="container hero__inner">
-          <div className="hero__copy">
-            <span className="hero__eyebrow" data-hero-fade>
-              <LottieMark size={30} label="Looping orbited dot mark" />
-              <span>
-                <strong>NEXORA experiments</strong>
-                <i>Interactive motion libraries</i>
-              </span>
-            </span>
+        <div className="container nx-hero__inner">
+          <div className="hero__frame nx-hero__frame">
+            <NexoraCore className="exp-orbital nx-hero__core" />
 
-            <h1 className="hero__title">
-              <span className="hero__line">
-                <span>The playground</span>
-              </span>
-              <span className="hero__line">
-                <span>for things that</span>
-              </span>
-              <span className="hero__line hero__line--accent">
+            <div className="nx-hero__content">
+              <span className="hero__eyebrow nx-hero__eyebrow" data-hero-fade>
+                <LogoMark size={36} mode="assemble" label="NEXORA assembling mark" />
                 <span>
-                  <em>move.</em>
-                  <i className="hero__dot" aria-hidden="true" />
+                  <strong>The Creative Development Engine</strong>
+                  <i>React Bits · Studio · Sections · Compose · AI</i>
                 </span>
               </span>
-            </h1>
 
-            <p className="hero__lead" data-hero-fade>
-              A creative development engine for interface motion — magnetic pull, WebGL sculptures, scroll cinema, realistic
-              paper turns. Build beyond limits with genuine components, studio tools and experimental animations.
-            </p>
+              <h1 className="hero__title nx-hero__title">
+                <span className="hero__line">
+                  <span>NEXORA</span>
+                </span>
+              </h1>
 
-            <div className="hero__actions" data-hero-fade>
-              <Magnetic as="button" type="button" className="btn btn--lime btn--lg" strength={0.3} radius={120} onClick={() => navigate('/lab')}>
-                Explore Studio
-                <ArrowUpRight size={18} />
-              </Magnetic>
-              <button
-                type="button"
-                className="btn btn--ghost btn--lg"
-                onClick={() => {
-                  const target = document.getElementById('experiments')
-                  if (target) scrollTo(target, { offset: -84, duration: 1.4 })
-                }}
-              >
-                Browse Components
-              </button>
+              <p className="nx-hero__tagline" data-hero-fade>
+                <span aria-hidden="true" />
+                Build Beyond Limits
+                <span aria-hidden="true" />
+              </p>
+
+              <p className="hero__lead nx-hero__lead" data-hero-fade>
+                A creative development engine for interface motion: a genuine component library, a three-panel animation
+                studio, themeable website sections and an AI toolkit — with custom WebGL and motion effects baked in.
+              </p>
+
+              <div className="hero__actions nx-hero__actions" data-hero-fade>
+                <Magnetic
+                  as="button"
+                  type="button"
+                  className="btn btn--lime btn--lg"
+                  strength={0.3}
+                  radius={120}
+                  onClick={() => navigate('/studio')}
+                >
+                  Explore Studio
+                  <ArrowUpRight size={18} />
+                </Magnetic>
+                <Magnetic
+                  as="button"
+                  type="button"
+                  className="btn btn--ghost btn--lg"
+                  strength={0.24}
+                  radius={110}
+                  onClick={() => navigate('/react-bits')}
+                >
+                  Browse Components
+                </Magnetic>
+              </div>
+
+              <div className="nx-hero__chips" data-hero-fade>
+                <span className="nx-chip">
+                  <i aria-hidden="true" /> WebGL + GLSL live in browser
+                </span>
+                <span className="nx-chip">Live previews · no mockups</span>
+                <QualitySwitch compact />
+              </div>
             </div>
 
-            <dl className="hero__stats" data-hero-fade>
-              <div>
-                <dt>Components</dt>
-                <dd>19</dd>
-              </div>
-              <div>
-                <dt>Sections</dt>
-                <dd>23</dd>
-              </div>
-              <div>
-                <dt>AI Skills</dt>
-                <dd>12</dd>
-              </div>
-              <div>
-                <dt>Studio presets</dt>
-                <dd>23</dd>
-              </div>
-            </dl>
+            <div className="nx-hero__hud nx-hero__hud--tl" aria-hidden="true">
+              <span>NEXORA CORE</span>
+              <i>orbiting particles · mouse reactive</i>
+            </div>
+            <div className="nx-hero__hud nx-hero__hud--br" aria-hidden="true">
+              <span>SCROLL TO EXPLORE</span>
+              <i>NEXORA / 2026</i>
+            </div>
           </div>
 
-          <div className="hero__visual" data-hero-fade>
-            <div className="hero__frame">
-              <Preview label="Loading sculpture">
-                <OrbitalObject values={ORB} playing speed={1} />
-              </Preview>
-            </div>
-            <div className="hero__visual-foot">
-              <span className="hero__chip">
-                <i aria-hidden="true" /> Custom shaders · GLSL
-              </span>
-              <button type="button" className="hero__chip hero__chip--link" onClick={() => openExperiment('orbital-object')}>
-                Open experiment 02 <ArrowUpRight size={13} />
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="container hero__scroll" data-hero-fade aria-hidden="true">
-          <span>Scroll to explore</span>
-          <i />
-          <span>NEXORA / 2026</span>
+          <dl className="nx-stats" data-hero-fade aria-label="NEXORA in numbers">
+            {STATS.map((stat) => (
+              <Stat key={stat.label} value={stat.value} label={stat.label} reduced={reduced} />
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* ------------------------------------------------ LIBRARY MARQUEE */}
-      <section className="marquee" aria-label="Animation libraries used in this playground">
+      <section className="marquee" aria-label="Libraries and tools used in NEXORA">
         <div className="marquee__track">
           {[0, 1].map((copy) => (
             <div className="marquee__group" key={copy} aria-hidden={copy === 1}>
@@ -306,47 +276,55 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ MANIFESTO */}
-      <section className="manifesto" id="manifesto">
+      {/* ------------------------------------------------ FEATURE GRID */}
+      <section className="nx-features" id="features">
         <div className="container">
-          <span className="manifesto__label">
-            <i aria-hidden="true" /> Why another playground?
-          </span>
-          <p className="manifesto__text" ref={manifestoRef}>
-            {MANIFESTO.map((word, index) => (
-              <span key={`${word.t}-${index}`} className={`mw ${word.em ? 'mw--em' : ''}`}>
-                {word.t}{' '}
-              </span>
-            ))}
-          </p>
-          <div className="manifesto__foot" data-reveal>
-            <p>
-              Every demo here runs live in your browser. No recorded videos, no static screenshots. Move a slider and the
-              stage changes in the same frame.
-            </p>
-            <div className="manifesto__tags">
-              <span>Springs</span>
-              <span>ScrollTrigger</span>
-              <span>GLSL shaders</span>
-              <span>Stagger</span>
-              <span>Lerp</span>
-              <span>Clip-path</span>
-              <span>3D transforms</span>
+          <div data-nx-reveal>
+            <SectionHead
+              index="01"
+              label="Inside the engine"
+              title={
+                <>
+                  Six tools, <em>one creative engine.</em>
+                </>
+              }
+              aside={
+                <p>
+                  Everything is live and local: genuine React Bits components, a studio that tunes every property, 23
+                  themeable sections, a composition builder, AI playbooks and the docs that tie them together.
+                </p>
+              }
+            />
+          </div>
+
+          <div data-nx-reveal>
+            <HolographicCards items={FEATURES} />
+          </div>
+
+          <div className="nx-quality-panel" data-nx-reveal>
+            <div>
+              <span className="nx-quality-panel__label">Rendering budget</span>
+              <h3>Every effect adapts to your machine.</h3>
+              <p>
+                Eco, Balanced, Ultra or Auto — the whole engine shares one quality tier, pauses off-screen loops and
+                falls back to static artwork under reduced motion.
+              </p>
             </div>
+            <QualitySwitch />
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------ BENTO PREVIEWS */}
-      <section className="bento" id="experiments">
+      {/* ------------------------------------------------ LIVE EXPERIMENTS (BENTO) */}
+      <section className="bento nx-bento" id="experiments">
         <div className="container">
-          <div data-reveal>
+          <div data-nx-reveal>
             <SectionHead
-              index="01"
-              label="Live previews"
+              index="02"
+              label="Live workbench previews"
               title={
                 <>
-                  Five experiments, <em>running right now.</em>
+                  Eleven experiments, <em>running right now.</em>
                 </>
               }
               aside={
@@ -359,9 +337,9 @@ export default function Home() {
           </div>
 
           <div className="bento__grid">
-            <article className="bento__card bento__card--magnetic" data-reveal>
+            <article className="bento__card bento__card--magnetic" data-nx-reveal>
               <div className="bento__stage">
-                <Preview>
+                <Preview label="Loading magnetic buttons">
                   <MagneticButtons values={MAG} compact />
                 </Preview>
               </div>
@@ -379,9 +357,9 @@ export default function Home() {
               </footer>
             </article>
 
-            <article className="bento__card bento__card--orbital" data-reveal>
+            <article className="bento__card bento__card--orbital" data-nx-reveal>
               <div className="bento__stage">
-                <Preview>
+                <Preview label="Loading orbital object">
                   <OrbitalObject values={ORB} playing speed={1} compact />
                 </Preview>
               </div>
@@ -399,9 +377,9 @@ export default function Home() {
               </footer>
             </article>
 
-            <article className="bento__card bento__card--kinetic" data-reveal>
+            <article className="bento__card bento__card--kinetic" data-nx-reveal>
               <div className="bento__stage">
-                <Preview>
+                <Preview label="Loading kinetic type">
                   <KineticType values={TYPE} playing speed={1} />
                 </Preview>
               </div>
@@ -419,9 +397,9 @@ export default function Home() {
               </footer>
             </article>
 
-            <article className="bento__card bento__card--turn" data-reveal>
+            <article className="bento__card bento__card--turn" data-nx-reveal>
               <div className="bento__stage">
-                <Preview>
+                <Preview label="Loading paper turn">
                   <PageTurn values={TURN} speed={1} compact />
                 </Preview>
               </div>
@@ -439,9 +417,9 @@ export default function Home() {
               </footer>
             </article>
 
-            <article className="bento__card bento__card--particles" data-reveal>
+            <article className="bento__card bento__card--particles" data-nx-reveal>
               <div className="bento__stage">
-                <Preview>
+                <Preview label="Loading particle field">
                   <ParticleField values={DUST} playing speed={1} />
                 </Preview>
               </div>
@@ -460,13 +438,13 @@ export default function Home() {
             </article>
           </div>
 
-          <div className="bento__more" data-reveal>
+          <div className="bento__more" data-nx-reveal>
             <p>
               Six more live in the workbench — cinematic scroll, cursor fields, smooth editorial scroll, page wipes, 3D
               card decks and a full timeline console.
             </p>
             <div className="bento__more-list">
-              {EXPERIMENTS.filter((experiment) => !['magnetic-buttons', 'orbital-object', 'kinetic-type', 'page-turn', 'particle-field'].includes(experiment.id)).map((experiment) => (
+              {EXPERIMENTS.filter((experiment) => !BENTO_BIT_IDS.includes(experiment.id)).map((experiment) => (
                 <button type="button" key={experiment.id} onClick={() => openExperiment(experiment.id)}>
                   <i>{experiment.number}</i>
                   {experiment.title}
@@ -478,88 +456,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ CRAFT / PERFORMANCE */}
-      <section className="craft" id="craft">
-        <div className="container">
-          <div data-reveal>
-            <SectionHead
-              index="02"
-              label="Under the hood"
-              title={
-                <>
-                  Serious engineering, <em>light on its feet.</em>
-                </>
-              }
-              aside={
-                <p>
-                  Six libraries, each doing the job it does best. The whole playground is tuned for integrated graphics —
-                  here is exactly how the stack is put together.
-                </p>
-              }
-            />
-          </div>
-
-          <div className="craft__grid">
-            <div className="craft__stack" data-reveal>
-              <div className="craft__stack-head">
-                <span>Library</span>
-                <span>What it drives here</span>
-              </div>
-              {[
-                ['Motion', 'React springs, gestures, cursor fields & the keyframe console', '01'],
-                ['GSAP', 'ScrollTrigger cinema, 3D card dealing, page turns & route transitions', '02'],
-                ['Three.js', 'Shader sculpture and the morphing particle field', '03'],
-                ['Lenis', 'Site-wide smooth scroll plus a nested magazine scroller', '04'],
-                ['Anime.js', 'Staggered character animation in kinetic typography', '05'],
-                ['Lottie', 'Hand-authored vector marks in the hero, nav and footer', '06'],
-              ].map(([name, role, no]) => (
-                <div className="craft__stack-row" key={name}>
-                  <span className="craft__stack-no">{no}</span>
-                  <strong>{name}</strong>
-                  <p>{role}</p>
-                </div>
-              ))}
-              <div className="craft__meter">
-                <div className="craft__meter-head">
-                  <span>Frame budget</span>
-                  <span>60 fps target</span>
-                </div>
-                <div className="craft__meter-bar" aria-hidden="true">
-                  <span />
-                </div>
-                <p>DPR capped at 1.35–1.5 · off-screen loops paused · transforms and opacity only</p>
-              </div>
-            </div>
-
-            <div className="craft__cards">
-              {CRAFT_CARDS.map((card) => (
-                <article className="craft__card" key={card.no} data-reveal>
-                  <span className="craft__card-no">{card.no}</span>
-                  <h3>{card.title}</h3>
-                  <p>{card.copy}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ------------------------------------------------ CLOSING CTA */}
-      <section className="closing">
+      <section className="closing nx-closing" data-nx-reveal>
         <div className="closing__glow" aria-hidden="true" />
-        <div className="container closing__inner" data-reveal>
-          <LottieMark size={56} label="Looping orbited dot mark" />
+        <div className="container closing__inner">
+          <LogoMark size={64} mode="assemble" />
           <span className="closing__eyebrow">NEXORA is open</span>
           <h2 className="closing__title">
             Stop reading about it.
             <br />
             <em>Build beyond limits.</em>
           </h2>
-          <p>19 components, 23 sections, 12 AI skills — all with reusable source.</p>
-          <Magnetic as="button" type="button" className="btn btn--violet btn--lg" strength={0.3} radius={130} onClick={() => navigate('/studio')}>
-            Open Studio
-            <ArrowUpRight size={18} />
-          </Magnetic>
+          <p>19 React Bits components, 33 studio presets, 23 sections, 12 AI skills — all with reusable source.</p>
+          <div className="nx-closing__actions">
+            <Magnetic
+              as="button"
+              type="button"
+              className="btn btn--lime btn--lg"
+              strength={0.3}
+              radius={130}
+              onClick={() => navigate('/studio')}
+            >
+              Open Studio
+              <ArrowUpRight size={18} />
+            </Magnetic>
+            <Magnetic
+              as="button"
+              type="button"
+              className="btn btn--ghost btn--lg"
+              strength={0.24}
+              radius={110}
+              onClick={() => navigate('/docs')}
+            >
+              Read the docs
+            </Magnetic>
+          </div>
         </div>
       </section>
     </div>

@@ -156,13 +156,22 @@ export default function OrbitalCanvas({
     const container = containerRef.current
     if (!container || failed) return undefined
 
+    // Acquire the context ourselves first: if the tab's WebGL budget is exhausted,
+    // fall back quietly instead of letting THREE log a context-creation error.
+    const canvas = document.createElement('canvas')
+    let context = null
+    try {
+      context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance' })
+    } catch {
+      context = null
+    }
+    if (!context) {
+      queueMicrotask(() => setFailed(true))
+      return undefined
+    }
     let renderer
     try {
-      renderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance',
-      })
+      renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true })
     } catch {
       // Flip to the CSS fallback outside the effect pass; WebGL2 was probed up front.
       queueMicrotask(() => setFailed(true))

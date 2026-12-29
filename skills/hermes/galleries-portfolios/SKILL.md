@@ -50,7 +50,7 @@ Build portfolio indexes, case-study grids and image galleries with ChromaGrid, C
 
 ## Genuine React Bits components
 
-Install only the components you use with the official shadcn registry. Do not copy component source out of Motion Playground.
+Install only the components you use with the official shadcn registry. Do not copy component source out of NEXORA.
 
 | Component | Tier | Engine | Runtime deps | Official install command | Preview |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Install only the components you use with the official shadcn registry. Do not co
 - **TiltedCard** — `imageSrc, altText, captionText, containerWidth, containerHeight, imageWidth, imageHeight, rotateAmplitude, scaleOnHover, glare, radius, shadow, showTooltip, floating, backContent, flipOnClick`
 - **BounceCards** — `containerWidth, containerHeight, cardSize, images, spread, rotation, arc, pushDistance, hoverScale, bounciness, borderWidth, borderColor, radius, shadow, enableHover`
 
-## Motion Playground sections that already compose these
+## NEXORA sections that already compose these
 
 - **Chroma Grid Portfolio** (`portfolio-chroma`, Interactive portfolio, Medium) — live preview `/sections/portfolio-chroma`, add to composition `/compose?section=portfolio-chroma`
 - **Tilted Case Studies** (`portfolio-glass`, Interactive portfolio, Medium) — live preview `/sections/portfolio-glass`, add to composition `/compose?section=portfolio-glass`
@@ -111,7 +111,7 @@ Create a CircularGallery with six frames, bent layout, auto-scroll that stops un
 - Use only components installed in this workspace (`src/reactbits/`) or install new ones with the official command above. Never invent props or component names.
 - Respect `prefers-reduced-motion`: every effect needs a static or paused path, and content must stay readable with motion off.
 - Budget: at most one WebGL/canvas background per viewport; cap DPR at 1.5 (1.2 on low-power devices); pause or unmount offscreen effects.
-- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and Motion Playground glue — never React Bits source.
+- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and NEXORA glue — never React Bits source.
 - Verify in a browser on the real routes: lint, production build and production preview are the minimum before claiming completion.
 
 ## Machine-readable references

@@ -97,7 +97,7 @@ export function buildSkillMarkdown(skillOrId) {
   lines.push('## Genuine React Bits components')
   lines.push('')
   lines.push(
-    'Install only the components you use with the official shadcn registry. Do not copy component source out of Motion Playground.'
+    'Install only the components you use with the official shadcn registry. Do not copy component source out of NEXORA.'
   )
   lines.push('')
   lines.push('| Component | Tier | Engine | Runtime deps | Official install command | Preview |')
@@ -119,7 +119,7 @@ export function buildSkillMarkdown(skillOrId) {
     for (const [name, props] of propsEntries) lines.push(`- **${name}** — \`${props}\``)
     lines.push('')
   }
-  lines.push('## Motion Playground sections that already compose these')
+  lines.push('## NEXORA sections that already compose these')
   lines.push('')
   if (sections.length) {
     for (const section of sections) {
@@ -162,7 +162,7 @@ export function buildSkillMarkdown(skillOrId) {
   lines.push('- Use only components installed in this workspace (`src/reactbits/`) or install new ones with the official command above. Never invent props or component names.')
   lines.push('- Respect `prefers-reduced-motion`: every effect needs a static or paused path, and content must stay readable with motion off.')
   lines.push('- Budget: at most one WebGL/canvas background per viewport; cap DPR at 1.5 (1.2 on low-power devices); pause or unmount offscreen effects.')
-  lines.push(`- Licence: React Bits is ${UPSTREAM.license} (${UPSTREAM.copyright}). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and Motion Playground glue — never React Bits source.`)
+  lines.push(`- Licence: React Bits is ${UPSTREAM.license} (${UPSTREAM.copyright}). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and NEXORA glue — never React Bits source.`)
   lines.push('- Verify in a browser on the real routes: lint, production build and production preview are the minimum before claiming completion.')
   lines.push('')
   lines.push('## Machine-readable references')

@@ -51,7 +51,7 @@ Use SplitText, BlurText, ShinyText, TextType, RotatingText, CountUp and TrueFocu
 
 ## Genuine React Bits components
 
-Install only the components you use with the official shadcn registry. Do not copy component source out of Motion Playground.
+Install only the components you use with the official shadcn registry. Do not copy component source out of NEXORA.
 
 | Component | Tier | Engine | Runtime deps | Official install command | Preview |
 | --- | --- | --- | --- | --- | --- |
@@ -75,7 +75,7 @@ Install only the components you use with the official shadcn registry. Do not co
 - **CountUp** — `to, from, direction, duration, delay, prefix, suffix, separator, decimals, replayOnHover, trigger`
 - **TrueFocus** — `sentence, focusStyle, order, blurAmount, focusScale, borderColor, animationDuration, pauseBetweenAnimations`
 
-## Motion Playground sections that already compose these
+## NEXORA sections that already compose these
 
 - **Aurora Cinematic** (`hero-aurora`, Cinematic hero, Heavy) — live preview `/sections/hero-aurora`, add to composition `/compose?section=hero-aurora`
 - **Silk Monolith** (`hero-silk`, Cinematic hero, Heavy) — live preview `/sections/hero-silk`, add to composition `/compose?section=hero-silk`
@@ -120,7 +120,7 @@ Use RotatingText for four services after "We make" with coral highlight on ivory
 - Use only components installed in this workspace (`src/reactbits/`) or install new ones with the official command above. Never invent props or component names.
 - Respect `prefers-reduced-motion`: every effect needs a static or paused path, and content must stay readable with motion off.
 - Budget: at most one WebGL/canvas background per viewport; cap DPR at 1.5 (1.2 on low-power devices); pause or unmount offscreen effects.
-- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and Motion Playground glue — never React Bits source.
+- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and NEXORA glue — never React Bits source.
 - Verify in a browser on the real routes: lint, production build and production preview are the minimum before claiming completion.
 
 ## Machine-readable references

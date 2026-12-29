@@ -82,6 +82,7 @@ export default function SectionDetail({ id }) {
   const [importText, setImportText] = useState('')
   const [importMessage, setImportMessage] = useState(null)
   const [copiedLabel, setCopiedLabel] = useState('')
+  const [exported, setExported] = useState(false)
   const previewRef = useRef(null)
   const fileRef = useRef(null)
 
@@ -142,18 +143,21 @@ export default function SectionDetail({ id }) {
   const { content, design, codeTexts } = model
 
   const updateContent = (patch) => {
+    setExported(false)
     setDraft((previous) => ({
       design: { ...initial.design, ...(previous.design || {}) },
       content: { ...initial.content, ...(previous.content || {}), ...patch }
     }))
   }
   const updateDesign = (patch) => {
+    setExported(false)
     setDraft((previous) => ({
       content: { ...initial.content, ...(previous.content || {}) },
       design: { ...initial.design, ...(previous.design || {}), ...patch }
     }))
   }
   const resetDefaults = () => {
+    setExported(false)
     setDraft({ content: defaultContent(section), design: defaultDesign(section) })
     setRenderKey((value) => value + 1)
     setImportMessage({ tone: 'ok', text: 'Restored the original content and design tokens.' })
@@ -176,6 +180,7 @@ export default function SectionDetail({ id }) {
   const applyImport = () => {
     try {
       const result = parseSectionConfig(importText, section)
+      setExported(false)
       setDraft((previous) => ({
         content: { ...initial.content, ...(previous.content || {}), ...result.content },
         design: { ...initial.design, ...(previous.design || {}), ...result.design }
@@ -203,9 +208,11 @@ export default function SectionDetail({ id }) {
 
   const downloadCode = () => {
     downloadText(`section-${slugFile(section.id)}.${activeCodeTab.ext}`, activeCode, activeCodeTab.mime)
+    setExported(true)
   }
 
   const downloadGlue = (kind) => {
+    setExported(true)
     if (kind === 'glue') downloadText('sections/SectionRenderer.jsx', buildSectionGlue(), 'text/javascript')
     else if (kind === 'css') downloadText('sections/sections.css', buildSectionsCss(), 'text/css')
     else if (kind === 'example') downloadText(`sections/${section.id}.example.jsx`, codeTexts.jsx, 'text/javascript')
@@ -289,7 +296,56 @@ export default function SectionDetail({ id }) {
         </div>
       </header>
 
-      <section className="container sx-detail__preview" aria-label="Live preview">
+      <div className="container sx-workbench sx-detail__workspace">
+        <aside className="sx-rail" aria-label="Section workbench">
+          <span className="nx-panel-label">Workbench</span>
+          <div className="sx-workbench__tabs" role="tablist" aria-label="Section customiser">
+            {PANEL_TABS.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                id={`sx-tab-${tab.id}`}
+                aria-selected={panel === tab.id}
+                aria-controls="sx-panel"
+                className={panel === tab.id ? 'is-active' : ''}
+                onClick={() => setPanel(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <div className="sx-rail__status" role="status" aria-live="polite">
+            <span className={`nx-status ${paused ? 'is-paused' : reduced ? 'is-idle' : 'is-live'}`}>
+              <i aria-hidden="true" />
+              {paused ? 'Paused' : reduced ? 'Reduced' : 'Live'}
+            </span>
+            <span className={`nx-status nx-status--export ${exported ? 'is-on' : 'is-idle'}`} data-exported={exported ? 'true' : 'false'}>
+              <i aria-hidden="true" />
+              {exported ? 'Exported' : 'Not exported'}
+            </span>
+          </div>
+          <div className="sx-rail__meta">
+            <span className="nx-panel-label">Section</span>
+            <strong>{section.name}</strong>
+            <dl>
+              <div>
+                <dt>Tier</dt>
+                <dd>{section.tier}</dd>
+              </div>
+              <div>
+                <dt>Category</dt>
+                <dd>{section.categoryLabel}</dd>
+              </div>
+              <div>
+                <dt>React Bits</dt>
+                <dd>{section.bits.length}</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+
+        <section className="sx-detail__preview" aria-label="Live preview">
         <div className="sx-stage__toolbar">
           <div className="sx-viewports" role="group" aria-label="Preview viewport">
             {VIEWPORTS.map((entry) => {
@@ -346,26 +402,9 @@ export default function SectionDetail({ id }) {
           Live render · viewport {VIEWPORTS.find((entry) => entry.id === viewport)?.size} ·{' '}
           {reduced ? 'reduced motion on' : 'full motion'} · React Bits used: {section.bits.join(', ')}
         </p>
-      </section>
+        </section>
 
-      <section className="container sx-workbench">
-        <div className="sx-workbench__tabs" role="tablist" aria-label="Section customiser">
-          {PANEL_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              id={`sx-tab-${tab.id}`}
-              aria-selected={panel === tab.id}
-              aria-controls="sx-panel"
-              className={panel === tab.id ? 'is-active' : ''}
-              onClick={() => setPanel(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
+        <aside className="sx-workbench__panel" aria-label="Section properties">
         {panel === 'content' ? (
           <div className="sx-workbench__grid" id="sx-panel" role="tabpanel" aria-labelledby="sx-tab-content">
             <div>
@@ -388,7 +427,7 @@ export default function SectionDetail({ id }) {
             </div>
             <aside className="sx-import">
               <h3>Import a config</h3>
-              <p>Paste a config exported from this page or another Motion Playground section. Content fields and design tokens are validated before anything changes.</p>
+              <p>Paste a config exported from this page or another NEXORA section. Content fields and design tokens are validated before anything changes.</p>
               <label className="sr-only" htmlFor="sx-import-text">
                 Section config JSON
               </label>
@@ -502,7 +541,7 @@ export default function SectionDetail({ id }) {
             </pre>
             <div className="sx-files">
               <h3>Eligible file downloads</h3>
-              <p>Our own glue code and CSS are original Motion Playground files and may be copied into your project. They import React Bits; they do not contain it.</p>
+              <p>Our own glue code and CSS are original NEXORA files and may be copied into your project. They import React Bits; they do not contain it.</p>
               <div className="sx-files__grid">
                 <div className="sx-file">
                   <div>
@@ -510,7 +549,7 @@ export default function SectionDetail({ id }) {
                     <span>Glue · imports React Bits via official registry installs</span>
                   </div>
                   <div>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => downloadGlue('glue')}>
+                    <button type="button" className="btn btn--dark btn--sm" onClick={() => downloadGlue('glue')}>
                       <DownloadIcon size={14} /> Download
                     </button>
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => copyGlue('glue', 'glue')}>
@@ -524,7 +563,7 @@ export default function SectionDetail({ id }) {
                     <span>Glue styles · container-query responsive + reduced motion</span>
                   </div>
                   <div>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => downloadGlue('css')}>
+                    <button type="button" className="btn btn--dark btn--sm" onClick={() => downloadGlue('css')}>
                       <DownloadIcon size={14} /> Download
                     </button>
                     <button type="button" className="btn btn--ghost btn--sm" onClick={() => copyGlue('css', 'css')}>
@@ -538,7 +577,7 @@ export default function SectionDetail({ id }) {
                     <span>Usage example with your custom content and design</span>
                   </div>
                   <div>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => downloadGlue('example')}>
+                    <button type="button" className="btn btn--dark btn--sm" onClick={() => downloadGlue('example')}>
                       <DownloadIcon size={14} /> Download
                     </button>
                   </div>
@@ -549,7 +588,7 @@ export default function SectionDetail({ id }) {
                     <span>Config · content, design tokens, install commands and notices</span>
                   </div>
                   <div>
-                    <button type="button" className="btn btn--ghost btn--sm" onClick={() => downloadGlue('config')}>
+                    <button type="button" className="btn btn--dark btn--sm" onClick={() => downloadGlue('config')}>
                       <DownloadIcon size={14} /> Download
                     </button>
                   </div>
@@ -612,12 +651,13 @@ export default function SectionDetail({ id }) {
               <h3>Licence</h3>
               <p>
                 React Bits is licensed under {section.license} (Copyright 2026 David Haz). Use inside an application is permitted with
-                notice; selling, sublicensing or redistributing the components is not. Our glue code is original to Motion Playground.
+                notice; selling, sublicensing or redistributing the components is not. Our glue code is original to NEXORA.
               </p>
             </div>
           </div>
         ) : null}
-      </section>
+        </aside>
+      </div>
 
       <section className="container sx-related">
         <div className="sx-related__head">

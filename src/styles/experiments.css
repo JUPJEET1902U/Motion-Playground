@@ -38,8 +38,8 @@
 .mag-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(244, 241, 234, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 234, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(232, 236, 248, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 236, 248, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 8%, transparent 72%);
   mask-image: radial-gradient(circle at 50% 48%, #000 8%, transparent 72%);
@@ -54,7 +54,7 @@
   height: 560px;
   margin: -280px 0 0 -280px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(215, 255, 95, 0.17), rgba(138, 120, 255, 0.09) 46%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.17), rgba(168, 85, 247, 0.09) 46%, transparent 72%);
   opacity: 0;
   transition: opacity 0.5s ease;
   pointer-events: none;
@@ -87,7 +87,7 @@
   left: 50%;
   top: 50%;
   border-radius: 50%;
-  border: 1px solid rgba(215, 255, 95, 0.3);
+  border: 1px solid rgba(168, 85, 247, 0.3);
   transform: translate(-50%, -50%);
 }
 
@@ -101,15 +101,15 @@
 .mag-field__ring--mid {
   width: 66%;
   height: 66%;
-  border-color: rgba(244, 241, 234, 0.16);
+  border-color: rgba(232, 236, 248, 0.16);
   animation: mag-spin 28s linear infinite reverse;
 }
 
 .mag-field__ring--inner {
   width: 33%;
   height: 33%;
-  border-color: rgba(215, 255, 95, 0.5);
-  box-shadow: inset 0 0 26px rgba(215, 255, 95, 0.16);
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: inset 0 0 26px rgba(168, 85, 247, 0.16);
 }
 
 .mag-field__core {
@@ -121,7 +121,7 @@
   margin: -5px 0 0 -5px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 22px rgba(215, 255, 95, 0.95);
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.95);
 }
 
 @keyframes mag-spin {
@@ -161,7 +161,7 @@
 .mag-hud span + span::before {
   content: '·';
   margin-right: 9px;
-  color: rgba(244, 241, 234, 0.25);
+  color: rgba(232, 236, 248, 0.25);
 }
 
 .mag-hud span:first-child {
@@ -190,7 +190,7 @@
   width: min(66%, 330px);
   aspect-ratio: 1;
   border-radius: 50%;
-  border: 1px solid rgba(244, 241, 234, 0.07);
+  border: 1px solid rgba(232, 236, 248, 0.07);
   transform: translate(-50%, -50%);
   animation: mag-spin 30s linear infinite;
   pointer-events: none;
@@ -202,7 +202,7 @@
   position: absolute;
   inset: 13%;
   border-radius: 50%;
-  border: 1px dashed rgba(244, 241, 234, 0.1);
+  border: 1px dashed rgba(232, 236, 248, 0.1);
 }
 
 .mag-orbit span {
@@ -216,14 +216,14 @@
   top: -4px;
   left: 50%;
   background: var(--coral);
-  box-shadow: 0 0 14px rgba(255, 107, 74, 0.9);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.9);
 }
 
 .mag-orbit span:nth-child(2) {
   right: 9%;
   bottom: 17%;
   background: var(--lime);
-  box-shadow: 0 0 14px rgba(215, 255, 95, 0.9);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.9);
 }
 
 .mag-orbit span:nth-child(3) {
@@ -232,12 +232,12 @@
   width: 5px;
   height: 5px;
   background: var(--violet);
-  box-shadow: 0 0 12px rgba(138, 120, 255, 0.9);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.9);
 }
 
 .exp-magnetic.is-near .mag-orbit {
-  border-color: rgba(215, 255, 95, 0.3);
-  box-shadow: 0 0 60px -12px rgba(215, 255, 95, 0.25), inset 0 0 50px -20px rgba(215, 255, 95, 0.2);
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: 0 0 60px -12px rgba(168, 85, 247, 0.25), inset 0 0 50px -20px rgba(168, 85, 247, 0.2);
 }
 
 .mag-pill {
@@ -256,13 +256,13 @@
   white-space: nowrap;
   cursor: pointer;
   will-change: transform;
-  box-shadow: 0 24px 50px -18px rgba(215, 255, 95, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5),
+  box-shadow: 0 24px 50px -18px rgba(168, 85, 247, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 -2px 0 rgba(90, 120, 10, 0.25);
   transition: box-shadow 0.4s ease;
 }
 
 .mag-pill:hover {
-  box-shadow: 0 28px 60px -16px rgba(215, 255, 95, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.55),
+  box-shadow: 0 28px 60px -16px rgba(168, 85, 247, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.55),
     inset 0 -2px 0 rgba(90, 120, 10, 0.25);
 }
 
@@ -344,12 +344,12 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: rgba(244, 241, 234, 0.3);
+  background: rgba(232, 236, 248, 0.3);
 }
 
 .mag-satellite:nth-child(2) {
   background: var(--lime);
-  box-shadow: 0 0 8px rgba(215, 255, 95, 0.8);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.8);
 }
 
 @container (max-width: 520px) {
@@ -405,7 +405,7 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(closest-side at 50% 48%, rgba(138, 120, 255, 0.24), rgba(111, 227, 255, 0.06) 52%, transparent 74%);
+  background: radial-gradient(closest-side at 50% 48%, rgba(168, 85, 247, 0.24), rgba(34, 211, 238, 0.06) 52%, transparent 74%);
   pointer-events: none;
 }
 
@@ -413,8 +413,8 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: linear-gradient(rgba(244, 241, 234, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 234, 0.045) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(232, 236, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 236, 248, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
   -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 6%, transparent 70%);
   mask-image: radial-gradient(circle at 50% 48%, #000 6%, transparent 70%);
@@ -429,7 +429,7 @@
   z-index: 0;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(111, 227, 255, 0.22), transparent);
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.22), transparent);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -458,15 +458,15 @@
   z-index: 2;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 45%, rgba(138, 120, 255, 0.3), transparent 60%);
+  background: radial-gradient(circle at 50% 45%, rgba(168, 85, 247, 0.3), transparent 60%);
 }
 
 .orbital-fallback span {
   width: 140px;
   height: 140px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #e6ff9a, #8a78ff 60%, #1a1533);
-  box-shadow: 0 0 80px rgba(138, 120, 255, 0.6);
+  background: radial-gradient(circle at 35% 30%, #e6ff9a, #a855f7 60%, #1a1533);
+  box-shadow: 0 0 80px rgba(168, 85, 247, 0.6);
 }
 
 .orbital__hud {
@@ -496,7 +496,7 @@
   height: 6px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 12px rgba(215, 255, 95, 0.9);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.9);
   animation: orbital-blink 2s ease-in-out infinite;
 }
 
@@ -523,7 +523,7 @@
 .orbital__hud span + span::before {
   content: '·';
   margin-right: 9px;
-  color: rgba(244, 241, 234, 0.28);
+  color: rgba(232, 236, 248, 0.28);
 }
 
 .orbital__hint {
@@ -535,7 +535,7 @@
   align-items: center;
   gap: 9px;
   padding: 6px 15px 6px 7px;
-  border: 1px solid rgba(244, 241, 234, 0.13);
+  border: 1px solid rgba(232, 236, 248, 0.13);
   border-radius: 999px;
   background: rgba(7, 8, 10, 0.56);
   -webkit-backdrop-filter: blur(10px);
@@ -557,7 +557,7 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(215, 255, 95, 0.14);
+  background: rgba(168, 85, 247, 0.14);
   color: var(--lime);
 }
 

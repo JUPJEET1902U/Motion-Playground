@@ -1,13 +1,13 @@
 ---
 name: ship-and-licence
-description: "Export usage — never upstream source — with notices and real install commands. Use when: export this section; hand off the code; can I redistribute this component; prepare for production. Prepare a Motion Playground build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release."
+description: "Export usage — never upstream source — with notices and real install commands. Use when: export this section; hand off the code; can I redistribute this component; prepare for production. Prepare a NEXORA build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release."
 ---
 
 # Ship, Export & Licensing
 
 > Export usage — never upstream source — with notices and real install commands.
 
-Prepare a Motion Playground build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.
+Prepare a NEXORA build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.
 
 ## When to use this skill
 
@@ -51,7 +51,7 @@ Prepare a Motion Playground build for handoff: export section or studio usage ex
 
 ## Genuine React Bits components
 
-Install only the components you use with the official shadcn registry. Do not copy component source out of Motion Playground.
+Install only the components you use with the official shadcn registry. Do not copy component source out of NEXORA.
 
 | Component | Tier | Engine | Runtime deps | Official install command | Preview |
 | --- | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ Install only the components you use with the official shadcn registry. Do not co
 - **SplitText** — `text, effect, splitType, trigger, hoverEffect, delay, duration, loop, className`
 - **ChromaGrid** — `items, columns, minCardWidth, gap, radius, grayscale, dim, glow, borderGlow, reveal, aspectRatio, cardRadius, showInfo, frame, theme`
 
-## Motion Playground sections that already compose these
+## NEXORA sections that already compose these
 
 - **Aurora Cinematic** (`hero-aurora`, Cinematic hero, Heavy) — live preview `/sections/hero-aurora`, add to composition `/compose?section=hero-aurora`
 - **Chroma Grid Portfolio** (`portfolio-chroma`, Interactive portfolio, Medium) — live preview `/sections/portfolio-chroma`, add to composition `/compose?section=portfolio-chroma`
@@ -90,7 +90,7 @@ Install only the components you use with the official shadcn registry. Do not co
 ## Prompt template
 
 ```text
-Prepare this Motion Playground work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.
+Prepare this NEXORA work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.
 ```
 
 ## Worked examples
@@ -118,7 +118,7 @@ A client wants to resell the components as a UI kit. Explain what the Commons Cl
 - Use only components installed in this workspace (`src/reactbits/`) or install new ones with the official command above. Never invent props or component names.
 - Respect `prefers-reduced-motion`: every effect needs a static or paused path, and content must stay readable with motion off.
 - Budget: at most one WebGL/canvas background per viewport; cap DPR at 1.5 (1.2 on low-power devices); pause or unmount offscreen effects.
-- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and Motion Playground glue — never React Bits source.
+- Licence: React Bits is MIT + Commons Clause License Condition v1.0 (Copyright (c) 2026 David Haz). Use inside an application with notice; do not sell, sublicense or redistribute the components themselves. Exports contain usage code, config and NEXORA glue — never React Bits source.
 - Verify in a browser on the real routes: lint, production build and production preview are the minimum before claiming completion.
 
 ## Machine-readable references

@@ -1,5 +1,5 @@
 /**
- * The 12 Motion Playground AI skills. This module is the single source of truth
+ * The 12 NEXORA AI skills. This module is the single source of truth
  * for the skill pages, the generated agent skill files (.opencode/skills,
  * .agents/skills, skills/hermes) and AI_SKILLS_REGISTRY.json.
  *
@@ -468,7 +468,7 @@ export const SKILLS = [
     category: 'quality',
     tagline: 'Export usage — never upstream source — with notices and real install commands.',
     description:
-      'Prepare a Motion Playground build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.',
+      'Prepare a NEXORA build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.',
     triggers: ['export this section', 'hand off the code', 'can I redistribute this component', 'prepare for production'],
     skip: 'Mid-implementation tasks where no export or release is being prepared.',
     inputs: ['Final section/studio config and design tokens', 'Target project setup (JS/TS, CSS)', 'Licence requirements', 'Verification environment'],
@@ -493,7 +493,7 @@ export const SKILLS = [
       ChromaGrid: 'items, columns, minCardWidth, gap, radius, grayscale, dim, glow, borderGlow, reveal, aspectRatio, cardRadius, showInfo, frame, theme'
     },
     combinations: ['Studio export: usage snippet + config + install commands + attribution notice', 'Section export: example JSX + tokens CSS + SectionRenderer.jsx + sections.css + config', 'Composition export: multi-section JSX + config + install commands + notices'],
-    prompt: 'Prepare this Motion Playground work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.',
+    prompt: 'Prepare this NEXORA work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.',
     examples: [
       { title: 'Hand off a hero section', text: 'Export hero-aurora with our coral accent and custom copy. Include the example JSX, tokens CSS, config, install commands for Aurora/SplitText/ShinyText/Magnet/StarBorder, and the licence notice.' },
       { title: 'Licence review for a client site', text: 'A client wants to resell the components as a UI kit. Explain what the Commons Clause allows and forbids, and propose shipping the client website with notice while excluding a component resale product.' }

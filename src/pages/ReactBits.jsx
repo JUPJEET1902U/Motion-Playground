@@ -433,7 +433,7 @@ export default function ReactBits() {
             <h2>How this library is built</h2>
             <p>
               Components are installed from the official React Bits registry (<code>https://reactbits.dev/r/&lt;Name&gt;-JS-CSS.json</code>)
-              with <code>npx shadcn@latest add</code> and kept unmodified under <code>src/reactbits/</code>. Motion Playground
+              with <code>npx shadcn@latest add</code> and kept unmodified under <code>src/reactbits/</code>. NEXORA
               only adds wrappers for live previews and the studio. The React Bits licence (MIT + Commons Clause v1.0) permits
               use in apps and websites with attribution; it does not permit selling or redistributing the components themselves,
               which is why code export here contains usage examples, not component source.

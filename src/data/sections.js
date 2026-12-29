@@ -592,7 +592,7 @@ const RAW_SECTIONS = [
       text('note', 'Bottom note')
     ],
     content: {
-      brand: 'Motion Playground',
+      brand: 'NEXORA',
       tagline: 'Make the web feel alive.',
       email: 'hello@motionplayground.studio',
       exploreLabel: 'Explore',
@@ -600,7 +600,7 @@ const RAW_SECTIONS = [
       followLabel: 'Follow',
       follow: ['Instagram', 'GitHub', 'LinkedIn', 'Dribbble'],
       bigWord: 'MOTION',
-      note: '© 2026 Motion Playground. Built with motion in mind.'
+      note: '© 2026 NEXORA. Built with motion in mind.'
     },
     design: { bg: '#07080a', ink: '#f4f1ea', accent: '#d7ff5f', font: 'sans', radius: 24 }
   },
@@ -661,7 +661,7 @@ const RAW_SECTIONS = [
     content: {
       eyebrow: 'Next cohort — March 3',
       title: 'Ready when you are.',
-      body: 'Join the next cohort of designers and developers learning to build motion-led interfaces with React Bits and the Motion Playground studio.',
+      body: 'Join the next cohort of designers and developers learning to build motion-led interfaces with React Bits and the NEXORA studio.',
       ctaLabel: 'Reserve your seat',
       secondaryLabel: 'Talk to us',
       note: '12 seats left · Payment plans available'

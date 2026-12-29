@@ -12,7 +12,7 @@ function matchesSection(item, rawNeedle) {
   const needle = rawNeedle.trim().toLowerCase()
   if (!needle) return true
   const haystack = [item.name, item.description, item.categoryLabel, item.category, ...(item.tags || []), ...(item.bits || [])].join(' ').toLowerCase()
-  return needle.split(/\\s+/).filter(Boolean).every((token) => haystack.includes(token))
+  return needle.split(/\s+/).filter(Boolean).every((token) => haystack.includes(token))
 }
 function composeBitsCount(ids) {
   return new Set(ids.flatMap((id) => SECTION_BY_ID[id]?.reactBits.map((bit) => `${bit.name}|${bit.install}`) || [])).size
@@ -59,15 +59,15 @@ try {
   console.log('--- Sections library')
   await go(cdp, '#/sections', 1800)
   await cdp.waitFor(`Boolean(document.querySelector('.sx-card .sx, .sx-card .sx-frame .sx'))`, 9000).catch(() => {})
-  const library = await cdp.evaluate(`({\n    cards: document.querySelectorAll('[data-section-card]').length,\n    catTabs: document.querySelectorAll('.sx-catfilter button').length,\n    h1: document.querySelector('h1')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    facts: [...document.querySelectorAll('.lib-hero__facts span')].map((el) => el.textContent.replace(/\\\\s+/g, ' ').trim()),\n    results: document.querySelector('.sx-results')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    frames: document.querySelectorAll('.sx-card .sx-frame .sx').length,\n    placeholders: document.querySelectorAll('.sx-card__placeholder').length,\n    firstText: (document.querySelector('.sx-card .sx')?.textContent || '').trim().length,\n  })`)
+  const library = await cdp.evaluate(`({\n    cards: document.querySelectorAll('[data-section-card]').length,\n    catTabs: document.querySelectorAll('.sx-catfilter button').length,\n    h1: document.querySelector('h1')?.textContent.replace(/\\s+/g, ' ').trim(),\n    facts: [...document.querySelectorAll('.lib-hero__facts span')].map((el) => el.textContent.replace(/\\s+/g, ' ').trim()),\n    results: document.querySelector('.sx-results')?.textContent.replace(/\\s+/g, ' ').trim(),\n    frames: document.querySelectorAll('.sx-card .sx-frame .sx').length,\n    placeholders: document.querySelectorAll('.sx-card__placeholder').length,\n    firstText: (document.querySelector('.sx-card .sx')?.textContent || '').trim().length,\n  })`)
   check('sections: all 23 section cards render', library.cards === 23 && SECTIONS.length === 23, `${library.cards} cards`)
   check('sections: category filter shows All + 10 categories', library.catTabs === SECTION_CATEGORIES.length + 1 && SECTION_CATEGORIES.length === 10, `${library.catTabs} tabs`)
   check('sections: heading, hero facts and result line', /Ten categories/.test(library.h1) && library.facts.some((f) => /^23 live sections$/.test(f)) && library.facts.some((f) => /^10 categories$/.test(f)) && library.facts.some((f) => /^0 fake screenshots$/.test(f)) && /^Showing 23 of 23 sections$/.test(library.results), `${library.results} | ${library.facts.join(' ; ')}`)
   check('sections: in-view cards mount real live previews lazily', library.frames >= 2 && library.firstText > 20 && library.frames + library.placeholders === 23, `frames=${library.frames} placeholders=${library.placeholders} firstText=${library.firstText}`)
 
-  // \"/\" focuses search
+  // "/" focuses search
   await key(cdp, '/', { code: 'Slash', keyCode: 191, text: '/' })
-  check('sections: \"/\" focuses the search field', await cdp.evaluate(`document.activeElement === document.querySelector('.sx-search input')`), await cdp.evaluate(`document.activeElement?.tagName`))
+  check('sections: "/" focuses the search field', await cdp.evaluate(`document.activeElement === document.querySelector('.sx-search input')`), await cdp.evaluate(`document.activeElement?.tagName`))
 
   // Search with deterministic expectation
   await fill(cdp, '.sx-search input', 'gallery')
@@ -75,7 +75,7 @@ try {
   const searchTitles = await cdp.evaluate(`[...document.querySelectorAll('[data-section-card] .sx-card__titlebar a')].map((a) => a.textContent.trim())`)
   const expectedGallery = SECTIONS.filter((s) => matchesSection(s, 'gallery')).map((s) => s.name)
   check('sections: search filters cards by name, tags and React Bits', searchTitles.length === expectedGallery.length && searchTitles.every((t) => expectedGallery.includes(t)) && searchTitles.length > 0, `${searchTitles.length}/${expectedGallery.length} :: ${JSON.stringify(searchTitles)}`)
-  check('sections: result status reports query', new RegExp(`^Showing ${expectedGallery.length} of 23 sections matching “gallery”$`).test(await cdp.evaluate(`document.querySelector('.sx-results')?.textContent.replace(/\\\\s+/g, ' ').trim()`)), await cdp.evaluate(`document.querySelector('.sx-results')?.textContent.replace(/\\\\s+/g, ' ').trim()`))
+  check('sections: result status reports query', new RegExp(`^Showing ${expectedGallery.length} of 23 sections matching “gallery”$`).test(await cdp.evaluate(`document.querySelector('.sx-results')?.textContent.replace(/\\s+/g, ' ').trim()`)), await cdp.evaluate(`document.querySelector('.sx-results')?.textContent.replace(/\\s+/g, ' ').trim()`))
   await cdp.evaluate(`document.querySelector('.sx-search input').focus()`)
   await key(cdp, 'Escape', { code: 'Escape', keyCode: 27 })
   await cdp.wait(400)
@@ -91,7 +91,7 @@ try {
   await clickMatch(cdp, '.sx-catfilter button', 'Pricing', { exact: false })
   await cdp.wait(400)
   const pricing = SECTIONS.filter((s) => s.category === 'pricing')
-  const pricingState = await cdp.evaluate(`({ ids: [...document.querySelectorAll('[data-section-card]')].map((el) => el.dataset.sectionCard), results: document.querySelector('.sx-results')?.textContent.replace(/\\\\s+/g, ' ').trim(), pressed: [...document.querySelectorAll('.sx-catfilter button')].filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.textContent.replace(/\\\\s+/g, ' ').trim()) })`)
+  const pricingState = await cdp.evaluate(`({ ids: [...document.querySelectorAll('[data-section-card]')].map((el) => el.dataset.sectionCard), results: document.querySelector('.sx-results')?.textContent.replace(/\\s+/g, ' ').trim(), pressed: [...document.querySelectorAll('.sx-catfilter button')].filter((b) => b.getAttribute('aria-selected') === 'true').map((b) => b.textContent.replace(/\\s+/g, ' ').trim()) })`)
   check('sections: category tab filters to pricing sections', pricingState.ids.length === pricing.length && pricingState.ids.every((id) => pricing.some((s) => s.id === id)) && /in Pricing/.test(pricingState.results), `${pricingState.ids.length}/${pricing.length} :: ${pricingState.results}`)
   check('sections: active category tab is selected', pricingState.pressed.length === 1 && /^Pricing/.test(pricingState.pressed[0]), JSON.stringify(pricingState.pressed))
   await clickMatch(cdp, '.sx-catfilter button', 'All', { exact: false })
@@ -147,7 +147,7 @@ try {
   const heroDesign = defaultDesign(hero)
   await go(cdp, '#/sections/hero-aurora', 1700)
   await cdp.waitFor(`Boolean(document.querySelector('.sx-detail__preview .sx[data-sx="hero-aurora"]))`, 9000).catch(() => {})
-  const detail = await cdp.evaluate(`({\n    h1: document.querySelector('.sx-detail__head h1')?.textContent,\n    frame: Boolean(document.querySelector('.sx-detail__preview .sx[data-sx="hero-aurora"]')),\n    liveText: (document.querySelector('.sx-detail__preview .sx')?.textContent || '').trim().length,\n    caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    tabs: [...document.querySelectorAll('.sx-workbench__tabs button')].map((b) => b.textContent.trim()),\n    fields: document.querySelectorAll('#sx-panel .sx-field').length,\n    eyebrow: document.querySelector('#sx-content-eyebrow')?.value,\n    draft: JSON.parse(localStorage.getItem('mp.v2.section.draft.hero-aurora') || 'null'),\n    error: Boolean(document.querySelector('.sx-canvas-error')),\n  })`)
+  const detail = await cdp.evaluate(`({\n    h1: document.querySelector('.sx-detail__head h1')?.textContent,\n    frame: Boolean(document.querySelector('.sx-detail__preview .sx[data-sx="hero-aurora"]')),\n    liveText: (document.querySelector('.sx-detail__preview .sx')?.textContent || '').trim().length,\n    caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\s+/g, ' ').trim(),\n    tabs: [...document.querySelectorAll('.sx-workbench__tabs button')].map((b) => b.textContent.trim()),\n    fields: document.querySelectorAll('#sx-panel .sx-field').length,\n    eyebrow: document.querySelector('#sx-content-eyebrow')?.value,\n    draft: JSON.parse(localStorage.getItem('mp.v2.section.draft.hero-aurora') || 'null'),\n    error: Boolean(document.querySelector('.sx-canvas-error')),\n  })`)
   check('section detail: heading, preview and caption render', detail.h1 === 'Aurora Cinematic' && detail.frame && detail.liveText > 50 && /Live render/.test(detail.caption) && /Aurora, SplitText, ShinyText, Magnet, StarBorder/.test(detail.caption) && !detail.error, JSON.stringify({ h1: detail.h1, liveText: detail.liveText, err: detail.error }))
   check('section detail: four customiser tabs and every content field render', JSON.stringify(detail.tabs) === JSON.stringify(['Content', 'Design', 'Code & export', 'Docs']) && detail.fields === hero.fields.length && detail.eyebrow === heroDefaults.eyebrow, `${detail.tabs.join(', ')} | ${detail.fields}/${hero.fields.length}`)
 
@@ -216,20 +216,20 @@ try {
   const codeTexts = {}
   for (const tab of codeTabs) {
     await clickMatch(cdp, '.sx-code__tabs button', tab.label)
-    const data = await cdp.evaluate(`({ id: document.querySelector('.sx-code[data-code-tab]')?.dataset.codeTab, text: document.querySelector('.sx-code[data-code-tab] code')?.textContent || '', downloadLabel: document.querySelector('.sx-code__actions button.btn--accent')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+    const data = await cdp.evaluate(`({ id: document.querySelector('.sx-code[data-code-tab]')?.dataset.codeTab, text: document.querySelector('.sx-code[data-code-tab] code')?.textContent || '', downloadLabel: document.querySelector('.sx-code__actions button.btn--accent')?.textContent.replace(/\\s+/g, ' ').trim() })`)
     codeTexts[tab.id] = data.text
     let ok = data.id === tab.id && data.text.length > 30 && data.downloadLabel === `Download .${tab.ext}`
-    if (tab.id === 'jsx') ok = ok && /import SectionRenderer from '\\.\\/sections\\/SectionRenderer\\.jsx'/.test(data.text) && /import '\\.\\/sections\\.css'/.test(data.text) && /export default function AuroraCinematicSection\\(\\)/.test(data.text) && data.text.includes('QA Eyebrow') && data.text.includes('Design awards') && /React Bits component source is not included/.test(data.text)
-    if (tab.id === 'tsx') ok = ok && /TypeScript note for Aurora Cinematic/.test(data.text) && /@react-bits\\/Aurora-TS-CSS/.test(data.text) && data.text.includes('QA Eyebrow')
+    if (tab.id === 'jsx') ok = ok && /import SectionRenderer from '\.\/sections\/SectionRenderer\.jsx'/.test(data.text) && /import '\.\/sections\.css'/.test(data.text) && /export default function AuroraCinematicSection\(\)/.test(data.text) && data.text.includes('QA Eyebrow') && data.text.includes('Design awards') && /React Bits component source is not included/.test(data.text)
+    if (tab.id === 'tsx') ok = ok && /TypeScript note for Aurora Cinematic/.test(data.text) && /@react-bits\/Aurora-TS-CSS/.test(data.text) && data.text.includes('QA Eyebrow')
     if (tab.id === 'css') ok = ok && /--sx-accent: #8a78ff;/.test(data.text) && /--sx-bg: #f2ede2;/.test(data.text) && /--sx-ink: #16130f;/.test(data.text) && /--sx-radius: 36px;/.test(data.text) && /Instrument Serif/.test(data.text)
     if (tab.id === 'config') {
       let parsed = null
       try { parsed = JSON.parse(data.text) } catch { parsed = null }
-      ok = ok && parsed?.kind === 'website-section' && parsed?.id === 'hero-aurora' && parsed?.content?.eyebrow === 'QA Eyebrow' && parsed?.design?.accent === '#8a78ff' && parsed?.design?.bg === '#f2ede2' && parsed?.design?.radius === 36 && parsed?.reactBits?.length === 5 && parsed?.reactBits?.every((bit) => /^npx shadcn@latest add @react-bits\\//.test(bit.install)) && /b63089a93961c5466ed1a9eaa6518e51c7586dad/.test(parsed?.upstreamCommit || '')
+      ok = ok && parsed?.kind === 'website-section' && parsed?.id === 'hero-aurora' && parsed?.content?.eyebrow === 'QA Eyebrow' && parsed?.design?.accent === '#8a78ff' && parsed?.design?.bg === '#f2ede2' && parsed?.design?.radius === 36 && parsed?.reactBits?.length === 5 && parsed?.reactBits?.every((bit) => /^npx shadcn@latest add @react-bits\//.test(bit.install)) && /b63089a93961c5466ed1a9eaa6518e51c7586dad/.test(parsed?.upstreamCommit || '')
     }
-    if (tab.id === 'install') ok = ok && hero.reactBits.every((bit) => data.text.includes(bit.install)) && /npm install gsap @gsap\\/react/.test(data.text) && /# 3\\. Copy our glue code/.test(data.text)
-    if (tab.id === 'notice') ok = ok && /MIT \\+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && data.text.includes('Aurora Cinematic') && /not part of this export/.test(data.text)
-    check(`section detail: ${tab.label} export is complete and reflects edits`, ok, data.text.slice(0, 110).replace(/\\\\n/g, ' '))
+    if (tab.id === 'install') ok = ok && hero.reactBits.every((bit) => data.text.includes(bit.install)) && /npm install gsap @gsap\/react/.test(data.text) && /# 3\. Copy our glue code/.test(data.text)
+    if (tab.id === 'notice') ok = ok && /MIT \+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && data.text.includes('Aurora Cinematic') && /not part of this export/.test(data.text)
+    check(`section detail: ${tab.label} export is complete and reflects edits`, ok, data.text.slice(0, 110).replace(/\\n/g, ' '))
   }
   const localAurora = readFileSync(new URL('../src/reactbits/Aurora.jsx', import.meta.url), 'utf8')
   check('section detail: JSX export contains no upstream component source', codeTexts.jsx.length < 6000 && !codeTexts.jsx.includes(localAurora.slice(0, 240)) && !codeTexts.jsx.includes('gl_FragColor'), `${codeTexts.jsx.length} chars vs Aurora ${localAurora.length}`)
@@ -238,7 +238,7 @@ try {
   await clickMatch(cdp, '.sx-code__tabs button', 'Licence notice')
   const codeClipboard = await copyViaClick('.sx-code__actions [data-copy-state]')
   const noticeText = codeTexts.notice
-  check('section detail: copy writes the exact active export', codeClipboard.replace(/\\r\\n/g, '\\n') === noticeText, `${codeClipboard.length} vs ${noticeText.length}`)
+  check('section detail: copy writes the exact active export', codeClipboard.replace(/\r\n/g, '\n') === noticeText, `${codeClipboard.length} vs ${noticeText.length}`)
   const codeDownload = await captureDownloads(`document.querySelector('.sx-code__actions button.btn--accent').click()`)
   check('section detail: download writes the active export file', codeDownload.names[0] === 'section-hero-aurora.txt' && codeDownload.texts[0] === noticeText, JSON.stringify(codeDownload.names))
 
@@ -246,24 +246,24 @@ try {
   const glueDownload = await captureDownloads(`document.querySelectorAll('.sx-files__grid .sx-file').forEach((file) => file.querySelector('button').click())`)
   const glueExpected = ['sections/SectionRenderer.jsx', 'sections/sections.css', 'sections/hero-aurora.example.jsx', 'sections/hero-aurora.config.json']
   check('section detail: glue files download with the documented names', JSON.stringify(glueDownload.names) === JSON.stringify(glueExpected), JSON.stringify(glueDownload.names))
-  check('section detail: downloaded glue matches our renderer and stylesheet', /export default function SectionRenderer/.test(glueDownload.texts[0]) && /from '\\.\\.\\/\\.\\.\\/reactbits\\//.test(glueDownload.texts[0]) && glueDownload.texts[1].includes('.sx-frame') && glueDownload.texts[1].includes('@container sx'), `${glueDownload.texts[0].length} + ${glueDownload.texts[1].length} chars`)
+  check('section detail: downloaded glue matches our renderer and stylesheet', /export default function SectionRenderer/.test(glueDownload.texts[0]) && /from '\.\.\/\.\.\/reactbits\//.test(glueDownload.texts[0]) && glueDownload.texts[1].includes('.sx-frame') && glueDownload.texts[1].includes('@container sx'), `${glueDownload.texts[0].length} + ${glueDownload.texts[1].length} chars`)
   check('section detail: downloaded example and config match the Code tab', glueDownload.texts[2] === codeTexts.jsx && glueDownload.texts[3] === codeTexts.config, `${glueDownload.texts[2].length} / ${glueDownload.texts[3].length}`)
   await clickMatch(cdp, '.sx-files__grid .sx-file:first-child .btn--ghost', 'Copy', { exact: true })
   check('section detail: glue copy button switches to Copied', (await cdp.evaluate(`document.querySelector('.sx-files__grid .sx-file:first-child .btn--ghost')?.textContent.trim()`)) === 'Copied', await cdp.evaluate(`document.querySelector('.sx-files__grid .sx-file:first-child .btn--ghost')?.textContent.trim()`))
 
   // Import config
   await jsClick(cdp, '#sx-tab-content', { wait: 400 })
-  await fill(cdp, '#sx-import-text', '{\"id\":')
+  await fill(cdp, '#sx-import-text', '{"id":')
   await clickMatch(cdp, '.sx-import__actions button', 'Apply config', { exact: true })
   const badJson = await cdp.evaluate(`({ text: document.querySelector('#sx-panel .sx-import__msg--error')?.textContent, role: document.querySelector('#sx-panel .sx-import__msg--error')?.getAttribute('role') })`)
   check('section detail: invalid import JSON shows an alert', badJson.text === 'That file is not valid JSON.' && badJson.role === 'alert', JSON.stringify(badJson))
-  await fill(cdp, '#sx-import-text', '{\"id\":\"hero-silk\",\"content\":{\"eyebrow\":\"x\"}}')
+  await fill(cdp, '#sx-import-text', '{"id":"hero-silk","content":{"eyebrow":"x"}}')
   await clickMatch(cdp, '.sx-import__actions button', 'Apply config', { exact: true })
-  check('section detail: import for another section id is rejected', /belongs to \"hero-silk\", not \"hero-aurora\"/.test(await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent || ''`)), await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent`))
-  await fill(cdp, '#sx-import-text', '{\"kind\":\"motion-playground-composition\",\"content\":{\"eyebrow\":\"x\"}}')
+  check('section detail: import for another section id is rejected', /belongs to "hero-silk", not "hero-aurora"/.test(await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent || ''`)), await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent`))
+  await fill(cdp, '#sx-import-text', '{"kind":"motion-playground-composition","content":{"eyebrow":"x"}}')
   await clickMatch(cdp, '.sx-import__actions button', 'Apply config', { exact: true })
   check('section detail: non-section JSON is rejected', (await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent`)) === 'That JSON is not a Motion Playground section config.', await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent`))
-  await fill(cdp, '#sx-import-text', '{\"id\":\"hero-aurora\",\"content\":{\"unknown\":\"x\"}}')
+  await fill(cdp, '#sx-import-text', '{"id":"hero-aurora","content":{"unknown":"x"}}')
   await clickMatch(cdp, '.sx-import__actions button', 'Apply config', { exact: true })
   check('section detail: JSON without recognised fields is rejected', /No recognised content fields or design tokens/.test(await cdp.evaluate(`document.querySelector('#sx-panel .sx-import__msg--error')?.textContent || ''`)), '')
   await fill(cdp, '#sx-import-text', JSON.stringify({ id: 'hero-aurora', content: { eyebrow: 'Imported eyebrow', stats: ['10 | Metric'] }, design: { accent: '#6fe3ff' } }))
@@ -280,8 +280,8 @@ try {
 
   // Docs tab
   await jsClick(cdp, '#sx-tab-docs', { wait: 400 })
-  const docsTab = await cdp.evaluate(`({ heading: document.querySelector('.sx-doc h2')?.textContent, bits: document.querySelectorAll('.sx-doc__bit').length, install: document.querySelector('.sx-doc pre')?.textContent || '', text: document.querySelector('.sx-doc')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
-  check('section detail: Docs tab lists React Bits, install commands and licence', docsTab.bits === hero.reactBits.length && hero.reactBits.every((bit) => docsTab.install.includes(bit.install)) && /MIT \\+ Commons Clause/.test(docsTab.text) && /David Haz/.test(docsTab.text) && /Reduced motion & accessibility/.test(docsTab.text), `${docsTab.bits} bits`)
+  const docsTab = await cdp.evaluate(`({ heading: document.querySelector('.sx-doc h2')?.textContent, bits: document.querySelectorAll('.sx-doc__bit').length, install: document.querySelector('.sx-doc pre')?.textContent || '', text: document.querySelector('.sx-doc')?.textContent.replace(/\\s+/g, ' ').trim() })`)
+  check('section detail: Docs tab lists React Bits, install commands and licence', docsTab.bits === hero.reactBits.length && hero.reactBits.every((bit) => docsTab.install.includes(bit.install)) && /MIT \+ Commons Clause/.test(docsTab.text) && /David Haz/.test(docsTab.text) && /Reduced motion & accessibility/.test(docsTab.text), `${docsTab.bits} bits`)
 
   // Related sections
   const related = SECTIONS.filter((s) => s.category === hero.category && s.id !== hero.id).slice(0, 3)
@@ -289,7 +289,7 @@ try {
   check('section detail: related sections render for the same category', relatedState.cards === related.length && /More cinematic hero/i.test(relatedState.heading), JSON.stringify(relatedState))
   await jsClick(cdp, '.sx-related__card')
   await cdp.wait(900)
-  check('section detail: related card navigates to another section', /^#\\/sections\\/[a-z-]+$/.test(await cdp.evaluate(`location.hash`)) && (await cdp.evaluate(`location.hash`)) !== '#/sections/hero-aurora', await cdp.evaluate(`location.hash`))
+  check('section detail: related card navigates to another section', /^#\/sections\/[a-z-]+$/.test(await cdp.evaluate(`location.hash`)) && (await cdp.evaluate(`location.hash`)) !== '#/sections/hero-aurora', await cdp.evaluate(`location.hash`))
 
   // Unknown section id
   await go(cdp, '#/sections/nope', 900)
@@ -311,7 +311,7 @@ try {
   await cdp.evaluate(`(() => { Object.keys(localStorage).filter((k) => k.startsWith('mp.v2.')).forEach((k) => localStorage.removeItem(k)) })()`)
   await go(cdp, '#/compose', 1900)
   await cdp.waitFor(`document.querySelectorAll('.compose-stage [data-compose-item] .sx').length >= 5`, 12000).catch(() => {})
-  const initial = await cdp.evaluate(`({\n    items: [...document.querySelectorAll('.compose-stage [data-compose-item]')].map((el) => el.dataset.composeItem),\n    rows: [...document.querySelectorAll('.compose-list__item')].map((el) => el.dataset.composeRow),\n    name: document.querySelector('#compose-name')?.value,\n    frames: document.querySelectorAll('.compose-stage [data-compose-item] .sx').length,\n    emptyFrames: [...document.querySelectorAll('.compose-stage [data-compose-item] .sx')].filter((el) => (el.textContent || '').trim().length < 10).length,\n    errors: document.querySelectorAll('.sx-canvas-error').length,\n    meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    tabs: [...document.querySelectorAll('.compose-builder__tabs button')].map((b) => b.textContent.replace(/\\\\s+/g, ' ').trim()),\n  })`)
+  const initial = await cdp.evaluate(`({\n    items: [...document.querySelectorAll('.compose-stage [data-compose-item]')].map((el) => el.dataset.composeItem),\n    rows: [...document.querySelectorAll('.compose-list__item')].map((el) => el.dataset.composeRow),\n    name: document.querySelector('#compose-name')?.value,\n    frames: document.querySelectorAll('.compose-stage [data-compose-item] .sx').length,\n    emptyFrames: [...document.querySelectorAll('.compose-stage [data-compose-item] .sx')].filter((el) => (el.textContent || '').trim().length < 10).length,\n    errors: document.querySelectorAll('.sx-canvas-error').length,\n    meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\s+/g, ' ').trim(),\n    caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\s+/g, ' ').trim(),\n    tabs: [...document.querySelectorAll('.compose-builder__tabs button')].map((b) => b.textContent.replace(/\\s+/g, ' ').trim()),\n  })`)
   check('compose: opens with the five-section starter composition', JSON.stringify(initial.items) === JSON.stringify(COMPOSE_DEFAULTS) && JSON.stringify(initial.rows) === JSON.stringify(COMPOSE_DEFAULTS) && initial.name === 'Untitled composition' && initial.tabs.length === 4, JSON.stringify(initial.items))
   check('compose: all five starter sections render live previews without errors', initial.frames === 5 && initial.emptyFrames === 0 && initial.errors === 0, `frames=${initial.frames} empty=${initial.emptyFrames} errors=${initial.errors}`)
   const expectedBits = composeBitsCount(COMPOSE_DEFAULTS)
@@ -346,7 +346,7 @@ try {
   await fill(cdp, '#compose-name', 'QA Landing')
   await clickMatch(cdp, '.compose-builder__namerow button', 'Save', { exact: true })
   await cdp.wait(400)
-  const savedState = await cdp.evaluate(`({ saved: JSON.parse(localStorage.getItem('mp.v2.compose.saved') || '{}'), options: [...document.querySelectorAll('#compose-load option')].map((o) => o.textContent.trim()), loadValue: document.querySelector('#compose-load')?.value, msg: document.querySelector('.compose-builder__savenav .sx-import__msg')?.textContent, meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+  const savedState = await cdp.evaluate(`({ saved: JSON.parse(localStorage.getItem('mp.v2.compose.saved') || '{}'), options: [...document.querySelectorAll('#compose-load option')].map((o) => o.textContent.trim()), loadValue: document.querySelector('#compose-load')?.value, msg: document.querySelector('.compose-builder__savenav .sx-import__msg')?.textContent, meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\s+/g, ' ').trim() })`)
   check('compose: Save stores a named snapshot locally', Boolean(savedState.saved['QA Landing']) && savedState.saved['QA Landing'].items.length === 5 && savedState.options.includes('QA Landing (5 sections)') && savedState.loadValue === 'QA Landing' && savedState.msg === 'Saved "QA Landing" to this browser (5 sections).' && /1 saved locally/.test(savedState.meta), JSON.stringify({ msg: savedState.msg, options: savedState.options }))
   await fill(cdp, '#compose-name', 'Throwaway')
   await jsClick(cdp, '[data-compose-row="hero-aurora"] button[title="Remove"]')
@@ -364,7 +364,7 @@ try {
   // Content tab + shared token override
   await clickMatch(cdp, '.compose-builder__tabs button', 'Content', { exact: false })
   await cdp.wait(400)
-  const contentTab = await cdp.evaluate(`({ active: document.querySelector('.compose-active strong')?.textContent, fields: Boolean(document.querySelector('#compose-content-eyebrow')), note: document.querySelector('.compose-builder__panel .sx-note')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+  const contentTab = await cdp.evaluate(`({ active: document.querySelector('.compose-active strong')?.textContent, fields: Boolean(document.querySelector('#compose-content-eyebrow')), note: document.querySelector('.compose-builder__panel .sx-note')?.textContent.replace(/\\s+/g, ' ').trim() })`)
   check('compose: Content tab edits the active section with the shared field controls', contentTab.active === 'Aurora Cinematic' && contentTab.fields && /inherits the composition's shared colours/.test(contentTab.note || ''), JSON.stringify(contentTab))
   await fill(cdp, '#compose-content-eyebrow', 'Compose QA eyebrow')
   await cdp.wait(700)
@@ -373,7 +373,7 @@ try {
 
   await cdp.evaluate(`document.querySelector('.compose-active .sx-check input').click()`)
   await cdp.wait(500)
-  const override = await cdp.evaluate(`({ overrides: Boolean(document.querySelector('.compose-overrides')), accent: document.querySelector('.compose-stage [data-compose-item="hero-aurora"] .sx')?.style.getPropertyValue('--sx-accent').trim(), rowLabel: document.querySelector('[data-compose-row="hero-aurora"] .compose-list__main i')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+  const override = await cdp.evaluate(`({ overrides: Boolean(document.querySelector('.compose-overrides')), accent: document.querySelector('.compose-stage [data-compose-item="hero-aurora"] .sx')?.style.getPropertyValue('--sx-accent').trim(), rowLabel: document.querySelector('[data-compose-row="hero-aurora"] .compose-list__main i')?.textContent.replace(/\\s+/g, ' ').trim() })`)
   check('compose: switching off shared tokens reveals per-section overrides', override.overrides && override.accent === '#d7ff5f', JSON.stringify(override))
   await cdp.evaluate(`(() => { const el = document.querySelector('#compose-item-design-accent'); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(el, '#8a78ff'); el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })) })()`)
   await cdp.wait(500)
@@ -389,11 +389,11 @@ try {
   // Shared tokens tab
   await clickMatch(cdp, '.compose-builder__tabs button', 'Shared tokens', { exact: false })
   await cdp.wait(400)
-  const tokensPanel = await cdp.evaluate(`({ note: document.querySelector('.compose-builder__panel .sx-workbench__sectionhead p')?.textContent.replace(/\\\\s+/g, ' ').trim(), palette: document.querySelectorAll('.compose-builder__panel .sx-design__themebtns button').length, legend: document.querySelector('.compose-tokens__legend')?.textContent.replace(/\\\\s+/g, ' ').trim().length > 50 })`)
+  const tokensPanel = await cdp.evaluate(`({ note: document.querySelector('.compose-builder__panel .sx-workbench__sectionhead p')?.textContent.replace(/\\s+/g, ' ').trim(), palette: document.querySelectorAll('.compose-builder__panel .sx-design__themebtns button').length, legend: document.querySelector('.compose-tokens__legend')?.textContent.replace(/\\s+/g, ' ').trim().length > 50 })`)
   check('compose: Shared tokens tab explains inheritance and shows palettes', /5 of 5/.test(tokensPanel.note || '') && tokensPanel.palette === 4 && tokensPanel.legend, JSON.stringify(tokensPanel))
   await clickMatch(cdp, '.compose-builder__panel .sx-design__themebtns .sx-pillbtn', 'Midnight + violet')
   await cdp.wait(700)
-  const tokensApplied = await cdp.evaluate(`({ bg: document.querySelector('#compose-shared-bg')?.value, accent: document.querySelector('#compose-shared-accent')?.value, frameBg: document.querySelector('.compose-stage [data-compose-item="hero-aurora"] .sx')?.style.getPropertyValue('--sx-bg').trim(), frameAccent: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-accent').trim(), framesAll: [...document.querySelectorAll('.compose-stage [data-compose-item] .sx')].every((el) => el.style.getPropertyValue('--sx-bg').trim() === '#0b0a1c'), caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\\\s+/g, ' ').trim(), stored: JSON.parse(localStorage.getItem('mp.v2.compose.current') || 'null')?.tokens })`)
+  const tokensApplied = await cdp.evaluate(`({ bg: document.querySelector('#compose-shared-bg')?.value, accent: document.querySelector('#compose-shared-accent')?.value, frameBg: document.querySelector('.compose-stage [data-compose-item="hero-aurora"] .sx')?.style.getPropertyValue('--sx-bg').trim(), frameAccent: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-accent').trim(), framesAll: [...document.querySelectorAll('.compose-stage [data-compose-item] .sx')].every((el) => el.style.getPropertyValue('--sx-bg').trim() === '#0b0a1c'), caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\s+/g, ' ').trim(), stored: JSON.parse(localStorage.getItem('mp.v2.compose.current') || 'null')?.tokens })`)
   check('compose: shared palette updates tokens, every shared section and the caption', tokensApplied.bg === '#0b0a1c' && tokensApplied.accent === '#8a78ff' && tokensApplied.frameBg === '#0b0a1c' && tokensApplied.frameAccent === '#8a78ff' && tokensApplied.framesAll && /shared tokens #8a78ff on #0b0a1c/.test(tokensApplied.caption) && tokensApplied.stored?.bg === '#0b0a1c', JSON.stringify({ bg: tokensApplied.bg, frameBg: tokensApplied.frameBg, framesAll: tokensApplied.framesAll }))
   await setSelectValue('#compose-shared-font', 'mono')
   await cdp.wait(400)
@@ -405,7 +405,7 @@ try {
 
   // Preview viewports, pause, reduced motion, replay, fullscreen
   await clickMatch(cdp, '.compose-preview .sx-viewports button', 'Tablet', { exact: false })
-  const vpTablet = await cdp.evaluate(`({ vp: document.querySelector('.compose-stage')?.dataset.viewport, width: document.querySelector('.sx-compose__page')?.style.width, caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+  const vpTablet = await cdp.evaluate(`({ vp: document.querySelector('.compose-stage')?.dataset.viewport, width: document.querySelector('.sx-compose__page')?.style.width, caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\s+/g, ' ').trim() })`)
   check('compose: Tablet preview constrains the composed page to 768px', vpTablet.vp === 'tablet' && vpTablet.width === '768px' && /tablet preview/.test(vpTablet.caption), JSON.stringify(vpTablet))
   await clickMatch(cdp, '.compose-preview .sx-viewports button', 'Mobile', { exact: false })
   check('compose: Mobile preview constrains the composed page to 390px', (await cdp.evaluate(`document.querySelector('.sx-compose__page')?.style.width`)) === '390px' && (await cdp.evaluate(`document.querySelector('.compose-stage')?.dataset.viewport`)) === 'mobile', '')
@@ -420,7 +420,7 @@ try {
 
   await cdp.evaluate(`document.querySelector('.compose-preview .sx-stage__tools .sx-check input').click()`)
   await cdp.wait(650)
-  const composeReduced = await cdp.evaluate(`({ checked: document.querySelector('.compose-preview .sx-stage__tools .sx-check input')?.checked, reduced: document.querySelectorAll('.compose-stage [data-compose-item] .sx[data-reduced="true"]').length, total: document.querySelectorAll('.compose-stage [data-compose-item] .sx').length, caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+  const composeReduced = await cdp.evaluate(`({ checked: document.querySelector('.compose-preview .sx-stage__tools .sx-check input')?.checked, reduced: document.querySelectorAll('.compose-stage [data-compose-item] .sx[data-reduced="true"]').length, total: document.querySelectorAll('.compose-stage [data-compose-item] .sx').length, caption: document.querySelector('.sx-stage__caption')?.textContent.replace(/\\s+/g, ' ').trim() })`)
   check('compose: Reduced motion reaches all composed sections', composeReduced.checked && composeReduced.total === 5 && composeReduced.reduced === 5 && /reduced motion/.test(composeReduced.caption), JSON.stringify(composeReduced))
   await cdp.evaluate(`document.querySelector('.compose-preview .sx-stage__tools .sx-check input').click()`)
   await cdp.wait(450)
@@ -452,44 +452,44 @@ try {
   const exportTexts = {}
   for (const tab of exportTabs) {
     await clickMatch(cdp, '.compose-builder__panel .sx-code__tabs button', tab.label)
-    const data = await cdp.evaluate(`({ id: document.querySelector('[data-compose-code]')?.dataset.composeCode, text: document.querySelector('[data-compose-code] code')?.textContent || '', download: document.querySelector('.compose-builder__exportactions button.btn--accent')?.textContent.replace(/\\\\s+/g, ' ').trim() })`)
+    const data = await cdp.evaluate(`({ id: document.querySelector('[data-compose-code]')?.dataset.composeCode, text: document.querySelector('[data-compose-code] code')?.textContent || '', download: document.querySelector('.compose-builder__exportactions button.btn--accent')?.textContent.replace(/\\s+/g, ' ').trim() })`)
     exportTexts[tab.id] = data.text
     let ok = data.id === tab.id && data.text.length > 40 && data.download === `Download .${tab.ext}`
-    if (tab.id === 'jsx') ok = ok && /import SectionRenderer from '\\.\\/sections\\/SectionRenderer\\.jsx'/.test(data.text) && /import '\\.\\/sections\\.css'/.test(data.text) && /export default function QALanding\\(\\)/.test(data.text) && /const sections = \\[/.test(data.text) && data.text.includes('\"id\": \"hero-aurora\"') && data.text.includes('\"id\": \"cta-newsletter\"') && data.text.includes('Compose QA eyebrow') && /MIT \\+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && /React Bits used in this composition/.test(data.text)
+    if (tab.id === 'jsx') ok = ok && /import SectionRenderer from '\.\/sections\/SectionRenderer\.jsx'/.test(data.text) && /import '\.\/sections\.css'/.test(data.text) && /export default function QALanding\(\)/.test(data.text) && /const sections = \[/.test(data.text) && data.text.includes('"id": "hero-aurora"') && data.text.includes('"id": "cta-newsletter"') && data.text.includes('Compose QA eyebrow') && /MIT \+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && /React Bits used in this composition/.test(data.text)
     if (tab.id === 'config') {
       let parsed = null
       try { parsed = JSON.parse(data.text) } catch { parsed = null }
-      ok = ok && parsed?.kind === 'motion-playground-composition' && parsed?.name === 'QA Landing' && parsed?.sharedTokens?.bg === '#07080a' && parsed?.sharedTokens?.accent === '#d7ff5f' && parsed?.sections?.length === 5 && parsed?.sections?.[0]?.id === 'hero-aurora' && parsed?.sections?.[0]?.content?.eyebrow === 'Compose QA eyebrow' && parsed?.sections?.[0]?.useSharedTokens === true && parsed?.reactBits?.length === expectedBits && parsed?.reactBits?.every((bit) => bit.name && /^npx shadcn@latest add @react-bits\\//.test(bit.install))
+      ok = ok && parsed?.kind === 'motion-playground-composition' && parsed?.name === 'QA Landing' && parsed?.sharedTokens?.bg === '#07080a' && parsed?.sharedTokens?.accent === '#d7ff5f' && parsed?.sections?.length === 5 && parsed?.sections?.[0]?.id === 'hero-aurora' && parsed?.sections?.[0]?.content?.eyebrow === 'Compose QA eyebrow' && parsed?.sections?.[0]?.useSharedTokens === true && parsed?.reactBits?.length === expectedBits && parsed?.reactBits?.every((bit) => bit.name && /^npx shadcn@latest add @react-bits\//.test(bit.install))
     }
-    if (tab.id === 'install') ok = ok && /# Install React Bits for this composition/.test(data.text) && /npm install gsap @gsap\\/react motion/.test(data.text) && [...new Set(COMPOSE_DEFAULTS.flatMap((id) => SECTION_BY_ID[id].reactBits.map((bit) => bit.install)))].every((cmd) => data.text.includes(cmd)) && /# 3\\. Copy our glue code/.test(data.text)
-    if (tab.id === 'notice') ok = ok && /COMPOSITION LICENCE NOTICE — QA Landing/.test(data.text) && /MIT \\+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && data.text.includes('Aurora Cinematic') && data.text.includes('Newsletter Band')
-    check(`compose: ${tab.label} export is complete and reflects the composition`, ok, data.text.slice(0, 100).replace(/\\\\n/g, ' '))
+    if (tab.id === 'install') ok = ok && /# Install React Bits for this composition/.test(data.text) && /npm install gsap @gsap\/react motion/.test(data.text) && [...new Set(COMPOSE_DEFAULTS.flatMap((id) => SECTION_BY_ID[id].reactBits.map((bit) => bit.install)))].every((cmd) => data.text.includes(cmd)) && /# 3\. Copy our glue code/.test(data.text)
+    if (tab.id === 'notice') ok = ok && /COMPOSITION LICENCE NOTICE — QA Landing/.test(data.text) && /MIT \+ Commons Clause/.test(data.text) && /David Haz/.test(data.text) && data.text.includes('Aurora Cinematic') && data.text.includes('Newsletter Band')
+    check(`compose: ${tab.label} export is complete and reflects the composition`, ok, data.text.slice(0, 100).replace(/\\n/g, ' '))
   }
   const composeGlue = readFileSync(new URL('../src/components/sections/SectionRenderer.jsx', import.meta.url), 'utf8')
   check('compose: JSX export contains glue references but no upstream component source', !exportTexts.jsx.includes(composeGlue.slice(0, 300)) && exportTexts.jsx.length < 12000 && !exportTexts.jsx.includes('gl_FragColor'), `${exportTexts.jsx.length} chars`)
 
   await clickMatch(cdp, '.compose-builder__panel .sx-code__tabs button', 'Config JSON')
   const composeCopy = await copyViaClick('.compose-builder__exportactions [data-copy-state]')
-  check('compose: copy writes the exact active export', composeCopy.replace(/\\r\\n/g, '\\n') === exportTexts.config, `${composeCopy.length} vs ${exportTexts.config.length}`)
+  check('compose: copy writes the exact active export', composeCopy.replace(/\r\n/g, '\n') === exportTexts.config, `${composeCopy.length} vs ${exportTexts.config.length}`)
   const composeDownload = await captureDownloads(`document.querySelector('.compose-builder__exportactions button.btn--accent').click()`)
   check('compose: download writes the active export file', composeDownload.names[0] === 'composition-qa-landing.json' && composeDownload.texts[0] === exportTexts.config, JSON.stringify(composeDownload.names))
   const glueFiles = await captureDownloads(`document.querySelectorAll('.compose-builder__files button').forEach((button) => button.click())`)
   check('compose: SectionRenderer.jsx and sections.css glue downloads are real files', JSON.stringify(glueFiles.names) === JSON.stringify(['sections/SectionRenderer.jsx', 'sections/sections.css']) && /export default function SectionRenderer/.test(glueFiles.texts[0]) && glueFiles.texts[1].includes('.sx-frame') && glueFiles.texts[1].includes('@container sx'), JSON.stringify(glueFiles.names))
   const glueCopy = await copyViaClick('.compose-import .sx-import__actions [data-copy-state]')
-  check('compose: Copy current config copies the config JSON', glueCopy.replace(/\\r\\n/g, '\\n') === exportTexts.config, `${glueCopy.length} vs ${exportTexts.config.length}`)
+  check('compose: Copy current config copies the config JSON', glueCopy.replace(/\r\n/g, '\n') === exportTexts.config, `${glueCopy.length} vs ${exportTexts.config.length}`)
 
   // Import composition config
-  await fill(cdp, '#compose-import-text', '{\"kind\":')
+  await fill(cdp, '#compose-import-text', '{"kind":')
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   const importErrors = {}
   importErrors.badJson = await cdp.evaluate(`({ text: document.querySelector('.compose-import .sx-import__msg--error')?.textContent, role: document.querySelector('.compose-import .sx-import__msg--error')?.getAttribute('role'), items: document.querySelectorAll('.compose-stage [data-compose-item]').length })`)
-  await fill(cdp, '#compose-import-text', '{\"kind\":\"website-section\",\"sections\":[]}')
+  await fill(cdp, '#compose-import-text', '{"kind":"website-section","sections":[]}')
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   importErrors.kind = await cdp.evaluate(`document.querySelector('.compose-import .sx-import__msg--error')?.textContent`)
-  await fill(cdp, '#compose-import-text', '{\"kind\":\"motion-playground-composition\",\"name\":\"x\"}')
+  await fill(cdp, '#compose-import-text', '{"kind":"motion-playground-composition","name":"x"}')
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   importErrors.noSections = await cdp.evaluate(`document.querySelector('.compose-import .sx-import__msg--error')?.textContent`)
-  await fill(cdp, '#compose-import-text', '{\"kind\":\"motion-playground-composition\",\"sections\":[{\"id\":\"nope\"}]}')
+  await fill(cdp, '#compose-import-text', '{"kind":"motion-playground-composition","sections":[{"id":"nope"}]}')
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   importErrors.unknown = await cdp.evaluate(`document.querySelector('.compose-import .sx-import__msg--error')?.textContent`)
   check('compose: invalid import JSON shows an alert and changes nothing', importErrors.badJson.text === 'That file is not valid JSON.' && importErrors.badJson.role === 'alert' && importErrors.badJson.items === 5, JSON.stringify(importErrors.badJson))
@@ -511,7 +511,7 @@ try {
   await fill(cdp, '#compose-import-text', JSON.stringify(validImport))
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   await cdp.wait(1600)
-  const importedCompose = await cdp.evaluate(`({\n    msg: document.querySelector('.compose-import .sx-import__msg--ok')?.textContent,\n    name: document.querySelector('#compose-name')?.value,\n    items: [...document.querySelectorAll('.compose-stage [data-compose-item]')].map((el) => el.dataset.composeItem),\n    rows: [...document.querySelectorAll('.compose-list__item')].map((el) => el.dataset.composeRow),\n    activeTab: document.querySelector('.compose-builder__tabs button[aria-selected=\"true\"]')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n    textarea: document.querySelector('#compose-import-text')?.value,\n    sharedBg: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-bg').trim(),\n    sharedAccent: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-accent').trim(),\n    sharedText: (document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.textContent || '').includes('Imported eyebrow'),\n    customAccent: document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.style.getPropertyValue('--sx-accent').trim(),\n    customBg: document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.style.getPropertyValue('--sx-bg').trim(),\n    customText: (document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.textContent || '').includes('QA Brand'),\n    stored: JSON.parse(localStorage.getItem('mp.v2.compose.current') || 'null'),\n    meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\\\s+/g, ' ').trim(),\n  })`)
+  const importedCompose = await cdp.evaluate(`({\n    msg: document.querySelector('.compose-import .sx-import__msg--ok')?.textContent,\n    name: document.querySelector('#compose-name')?.value,\n    items: [...document.querySelectorAll('.compose-stage [data-compose-item]')].map((el) => el.dataset.composeItem),\n    rows: [...document.querySelectorAll('.compose-list__item')].map((el) => el.dataset.composeRow),\n    activeTab: document.querySelector('.compose-builder__tabs button[aria-selected="true"]')?.textContent.replace(/\\s+/g, ' ').trim(),\n    textarea: document.querySelector('#compose-import-text')?.value,\n    sharedBg: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-bg').trim(),\n    sharedAccent: document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.style.getPropertyValue('--sx-accent').trim(),\n    sharedText: (document.querySelector('.compose-stage [data-compose-item="cta-newsletter"] .sx')?.textContent || '').includes('Imported eyebrow'),\n    customAccent: document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.style.getPropertyValue('--sx-accent').trim(),\n    customBg: document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.style.getPropertyValue('--sx-bg').trim(),\n    customText: (document.querySelector('.compose-stage [data-compose-item="footer-orbit"] .sx')?.textContent || '').includes('QA Brand'),\n    stored: JSON.parse(localStorage.getItem('mp.v2.compose.current') || 'null'),\n    meta: document.querySelector('.compose-head__meta')?.textContent.replace(/\\s+/g, ' ').trim(),\n  })`)
   check('compose: valid import replaces the composition, reports skipped sections and selects Arrange', importedCompose.msg === 'Imported composition "Imported QA" with 2 sections · 1 skipped.' && importedCompose.name === 'Imported QA' && JSON.stringify(importedCompose.items) === JSON.stringify(['cta-newsletter', 'footer-orbit']) && JSON.stringify(importedCompose.rows) === JSON.stringify(['cta-newsletter', 'footer-orbit']) && /Arrange$/.test(importedCompose.activeTab || '') && importedCompose.textarea === '', JSON.stringify({ msg: importedCompose.msg, name: importedCompose.name, items: importedCompose.items, tab: importedCompose.activeTab }))
   check('compose: imported shared tokens and per-section overrides render in the preview', importedCompose.sharedBg === '#f2ede2' && importedCompose.sharedAccent === '#ff6b4a' && importedCompose.sharedText && importedCompose.customAccent === '#8a78ff' && importedCompose.customBg !== '#f2ede2' && importedCompose.customText && importedCompose.stored?.name === 'Imported QA' && importedCompose.stored?.tokens?.accent === '#ff6b4a' && /^2 sections/.test(importedCompose.meta || ''), JSON.stringify({ sharedBg: importedCompose.sharedBg, sharedAccent: importedCompose.sharedAccent, customAccent: importedCompose.customAccent, customBg: importedCompose.customBg, text: importedCompose.sharedText }))
   check('compose: imported sections carry validated content and design', await cdp.evaluate(`(() => { const stored = JSON.parse(localStorage.getItem('mp.v2.compose.current') || 'null'); const first = stored?.items?.[0]; const second = stored?.items?.[1]; return first?.content?.eyebrow === 'Imported eyebrow' && first?.content?.buttonLabel === ${JSON.stringify(defaultContent(getSection('cta-newsletter')).buttonLabel)} && first?.useShared === true && second?.useShared === false && second?.design?.accent === '#8a78ff' && second?.content?.brand === 'QA Brand' })()`), '')
@@ -523,7 +523,7 @@ try {
   await fill(cdp, '#compose-import-text', JSON.stringify(sixteen))
   await clickMatch(cdp, '.compose-import .sx-import__actions button', 'Apply config', { exact: true })
   await cdp.wait(1800)
-  const capped = await cdp.evaluate(`({ msg: document.querySelector('.compose-import .sx-import__msg--ok')?.textContent, items: document.querySelectorAll('.compose-stage [data-compose-item]').length, rows: document.querySelectorAll('.compose-list__item').length, name: document.querySelector('#compose-name')?.value })`)
+  const capped = await cdp.evaluate(`({ msg: document.querySelector('.compose-builder__savenav .sx-import__msg')?.textContent, items: document.querySelectorAll('.compose-stage [data-compose-item]').length, rows: document.querySelectorAll('.compose-list__item').length, name: document.querySelector('#compose-name')?.value })`)
   check('compose: import caps compositions at 14 sections and reports the rest as skipped', capped.msg === 'Imported composition "Sixteen" with 14 sections · 2 skipped.' && capped.items === 14 && capped.rows === 14 && capped.name === 'Sixteen', JSON.stringify({ msg: capped.msg, items: capped.items, rows: capped.rows }))
   check('compose: console clean', errorsSince(cdp).length === 0, JSON.stringify(errorsSince(cdp)))
 } finally {

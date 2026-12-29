@@ -132,7 +132,7 @@ function buildCompositionJsx(composition) {
   const bits = [
     ...new Set(composition.items.flatMap((item) => getSection(item.id)?.reactBits.map((bit) => `${bit.name} — ${bit.install}`) || []))
   ]
-  return `/*\n * ${composition.name} — composition exported by Motion Playground\n * Glue code (SectionRenderer + sections.css): original Motion Playground code.\n * React Bits components are installed separately via the official shadcn registry.\n * React Bits licence: MIT + Commons Clause v1.0 · Copyright (c) 2026 David Haz\n * Upstream: https://github.com/DavidHDev/react-bits\n */\nimport SectionRenderer from './sections/SectionRenderer.jsx'\nimport './sections.css'\n\nconst sections = ${JSON.stringify(sections, null, 2).replace(/\n/g, '\n')}\n\nexport default function ${functionName}() {\n  return (\n    <div className="sx-frame">\n      {sections.map((section) => (\n        <SectionRenderer\n          key={section.id}\n          id={section.id}\n          content={section.content}\n          design={section.design}\n        />\n      ))}\n    </div>\n  )\n}\n\n/* React Bits used in this composition — install before running:\n${bits.map((line) => ` *   ${line}`).join('\n')}\n */\n`
+  return `/*\n * ${composition.name} — composition exported by NEXORA\n * Glue code (SectionRenderer + sections.css): original NEXORA code.\n * React Bits components are installed separately via the official shadcn registry.\n * React Bits licence: MIT + Commons Clause v1.0 · Copyright (c) 2026 David Haz\n * Upstream: https://github.com/DavidHDev/react-bits\n */\nimport SectionRenderer from './sections/SectionRenderer.jsx'\nimport './sections.css'\n\nconst sections = ${JSON.stringify(sections, null, 2).replace(/\n/g, '\n')}\n\nexport default function ${functionName}() {\n  return (\n    <div className="sx-frame">\n      {sections.map((section) => (\n        <SectionRenderer\n          key={section.id}\n          id={section.id}\n          content={section.content}\n          design={section.design}\n        />\n      ))}\n    </div>\n  )\n}\n\n/* React Bits used in this composition — install before running:\n${bits.map((line) => ` *   ${line}`).join('\n')}\n */\n`
 }
 
 function CopyButton({ text, label = 'Copy', className = 'btn btn--ghost btn--sm' }) {
@@ -197,6 +197,7 @@ export default function Compose() {
   const [message, setMessage] = useState(null)
   const [importText, setImportText] = useState('')
   const [importMessage, setImportMessage] = useState(null)
+  const [exported, setExported] = useState(false)
   const previewRef = useRef(null)
   const fileRef = useRef(null)
   const requestedRef = useRef(false)
@@ -255,6 +256,8 @@ export default function Compose() {
   const savedNames = Object.keys(saved || {})
 
   const mutate = (updater) => {
+    setExported(false)
+    setImportMessage(null)
     setComposition((previous) => {
       const source = previous && Array.isArray(previous.items) ? previous : safeComposition
       return typeof updater === 'function' ? updater(source) : updater
@@ -330,13 +333,13 @@ export default function Compose() {
     }
     setSaved((previous) => ({ ...(previous || {}), [name]: snapshot }))
     setLoadName(name)
-    setMessage({ tone: 'ok', text: `Saved “${name}” to this browser (${items.length} section${items.length === 1 ? '' : 's'}).` })
+    setMessage({ tone: 'ok', text: `Saved "${name}" to this browser (${items.length} section${items.length === 1 ? '' : 's'}).` })
   }
 
   const loadComposition = (name) => {
     const snapshot = saved?.[name]
     if (!snapshot) {
-      setMessage({ tone: 'error', text: `No saved composition named “${name}” was found.` })
+      setMessage({ tone: 'error', text: `No saved composition named "${name}" was found.` })
       return
     }
     const next = {
@@ -354,7 +357,7 @@ export default function Compose() {
     setActiveUid(next.items[0]?.uid || null)
     setLoadName(name)
     setRenderKey((value) => value + 1)
-    setMessage({ tone: 'ok', text: `Loaded “${name}” from local storage.` })
+    setMessage({ tone: 'ok', text: `Loaded "${name}" from local storage.` })
   }
 
   const deleteSaved = (name) => {
@@ -364,7 +367,7 @@ export default function Compose() {
       return next
     })
     if (loadName === name) setLoadName('')
-    setMessage({ tone: 'ok', text: `Deleted saved composition “${name}”.` })
+    setMessage({ tone: 'ok', text: `Deleted saved composition "${name}".` })
   }
 
   const newComposition = () => {
@@ -377,7 +380,7 @@ export default function Compose() {
 
   const resetTokens = () => {
     updateTokens(SHARED_DEFAULT)
-    setMessage({ tone: 'ok', text: 'Restored the shared design tokens to Motion Playground defaults.' })
+    setMessage({ tone: 'ok', text: 'Restored the shared design tokens to NEXORA defaults.' })
   }
 
   const compositionConfig = useMemo(() => buildCompositionConfig(safeComposition), [safeComposition])
@@ -418,8 +421,10 @@ export default function Compose() {
 
   const downloadComposition = () => {
     downloadText(`composition-${slug(compositionName)}.${activeExport.ext}`, activeExport.code, activeExport.mime)
+    setExported(true)
   }
   const downloadGlue = (kind) => {
+    setExported(true)
     if (kind === 'glue') downloadText('sections/SectionRenderer.jsx', buildSectionGlue(), 'text/javascript')
     else if (kind === 'css') downloadText('sections/sections.css', buildSectionsCss(), 'text/css')
   }
@@ -441,7 +446,7 @@ export default function Compose() {
       setRenderKey((value) => value + 1)
       setBuilderTab('structure')
       const skipped = result.skipped ? ` · ${result.skipped} skipped` : ''
-      const text = `Imported composition “${result.name}” with ${nextItems.length} section${nextItems.length === 1 ? '' : 's'}${skipped}.`
+      const text = `Imported composition "${result.name}" with ${nextItems.length} section${nextItems.length === 1 ? '' : 's'}${skipped}.`
       setMessage({ tone: 'ok', text })
       setImportMessage({ tone: 'ok', text })
     } catch (error) {
@@ -487,12 +492,134 @@ export default function Compose() {
             composition, preview desktop / tablet / mobile, then save locally or export config and JSX.
           </p>
         </div>
-        <div className="compose-head__meta" aria-label="Composition summary">
-          <span>{items.length} sections {compositionConfig.reactBits.length} React Bits {savedNames.length} saved locally</span>
+        <div className="compose-head__aside">
+          <div className="compose-head__meta" aria-label="Composition summary">
+            <span>{items.length} sections {compositionConfig.reactBits.length} React Bits {savedNames.length} saved locally</span>
+          </div>
+          <div className="compose-head__status" role="status" aria-live="polite">
+            <span className={`nx-status ${paused ? 'is-paused' : reduced ? 'is-idle' : 'is-live'}`}>
+              <i aria-hidden="true" />
+              {paused ? 'Paused' : reduced ? 'Reduced' : 'Live'}
+            </span>
+            <span className={`nx-status nx-status--export ${exported ? 'is-on' : 'is-idle'}`} data-exported={exported ? 'true' : 'false'}>
+              <i aria-hidden="true" />
+              {exported ? 'Exported' : 'Not exported'}
+            </span>
+          </div>
         </div>
       </header>
 
       <div className="container compose-shell">
+        <aside className="compose-rail" aria-label="Composition sidebar">
+          <span className="nx-panel-label">Composition</span>
+            <div className="compose-builder__savenav">
+              <label htmlFor="compose-name">Composition name</label>
+              <div className="compose-builder__namerow">
+                <input
+                  id="compose-name"
+                  type="text"
+                  maxLength={60}
+                  value={compositionName}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder="My landing page"
+                />
+                <button type="button" className="btn btn--accent btn--sm" onClick={saveComposition}>
+                  Save
+                </button>
+              </div>
+              <div className="compose-builder__loadrow">
+                <label htmlFor="compose-load" className="sr-only">
+                  Saved compositions
+                </label>
+                <select id="compose-load" value={loadName} onChange={(event) => setLoadName(event.target.value)}>
+                  <option value="">{savedNames.length ? 'Choose a saved composition…' : 'No saved compositions yet'}</option>
+                  {savedNames.map((name) => (
+                    <option key={name} value={name}>
+                      {name} ({saved[name]?.items?.length || 0} sections)
+                    </option>
+                  ))}
+                </select>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => loadComposition(loadName)} disabled={!loadName}>
+                  Load
+                </button>
+                <button type="button" className="btn btn--ghost btn--sm" onClick={() => deleteSaved(loadName)} disabled={!loadName} aria-label="Delete selected saved composition">
+                  <TrashIcon size={14} />
+                </button>
+              </div>
+              <div className="compose-builder__quick">
+                <button type="button" className="sx-pillbtn" onClick={saveComposition}>
+                  Save to browser
+                </button>
+                <button type="button" className="sx-pillbtn" onClick={newComposition}>
+                  New starter page
+                </button>
+                <span className="sx-saved">Auto-saved draft</span>
+              </div>
+              {message ? (
+                <p className={`sx-import__msg sx-import__msg--${message.tone}`} role={message.tone === 'error' ? 'alert' : 'status'}>
+                  {message.text}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="compose-builder__tabs" role="tablist" aria-label="Builder steps">
+              {[
+                { id: 'structure', label: '1 · Arrange' },
+                { id: 'content', label: '2 · Content' },
+                { id: 'tokens', label: '3 · Shared tokens' },
+                { id: 'export', label: '4 · Export' }
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={builderTab === tab.id}
+                  className={builderTab === tab.id ? 'is-active' : ''}
+                  onClick={() => setBuilderTab(tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          <div className="sx-rail__status" role="status" aria-live="polite">
+            <span className={`nx-status ${paused ? 'is-paused' : reduced ? 'is-idle' : 'is-live'}`}>
+              <i aria-hidden="true" />
+              {paused ? 'Paused' : reduced ? 'Reduced' : 'Live'}
+            </span>
+            <span className={`nx-status nx-status--export ${exported ? 'is-on' : 'is-idle'}`} data-exported={exported ? 'true' : 'false'}>
+              <i aria-hidden="true" />
+              {exported ? 'Exported' : 'Not exported'}
+            </span>
+          </div>
+          <div className="compose-rail__outline">
+            <span className="nx-panel-label">Outline</span>
+            {items.length === 0 ? (
+              <p className="compose-rail__empty">No sections yet.</p>
+            ) : (
+              <ol>
+                {items.map((item, index) => {
+                  const section = getSection(item.id)
+                  return (
+                    <li key={item.uid}>
+                      <button
+                        type="button"
+                        className={`compose-rail__item ${activeItem?.uid === item.uid ? 'is-active' : ''}`}
+                        onClick={() => {
+                          setActiveUid(item.uid)
+                          setBuilderTab('content')
+                        }}
+                      >
+                        <i>{String(index + 1).padStart(2, '0')}</i>
+                        <span>{section?.name || item.id}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            )}
+          </div>
+        </aside>
+
         <section className="compose-preview" aria-label="Combined composition preview">
           <div className="sx-stage__toolbar">
             <div className="sx-viewports" role="group" aria-label="Preview viewport">
@@ -574,76 +701,13 @@ export default function Compose() {
         </section>
 
         <aside className="compose-builder" aria-label="Composition builder">
-          <div className="compose-builder__savenav">
-            <label htmlFor="compose-name">Composition name</label>
-            <div className="compose-builder__namerow">
-              <input
-                id="compose-name"
-                type="text"
-                maxLength={60}
-                value={compositionName}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="My landing page"
-              />
-              <button type="button" className="btn btn--accent btn--sm" onClick={saveComposition}>
-                Save
-              </button>
-            </div>
-            <div className="compose-builder__loadrow">
-              <label htmlFor="compose-load" className="sr-only">
-                Saved compositions
-              </label>
-              <select id="compose-load" value={loadName} onChange={(event) => setLoadName(event.target.value)}>
-                <option value="">{savedNames.length ? 'Choose a saved composition…' : 'No saved compositions yet'}</option>
-                {savedNames.map((name) => (
-                  <option key={name} value={name}>
-                    {name} ({saved[name]?.items?.length || 0} sections)
-                  </option>
-                ))}
-              </select>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => loadComposition(loadName)} disabled={!loadName}>
-                Load
-              </button>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => deleteSaved(loadName)} disabled={!loadName} aria-label="Delete selected saved composition">
-                <TrashIcon size={14} />
-              </button>
-            </div>
-            <div className="compose-builder__quick">
-              <button type="button" className="sx-pillbtn" onClick={saveComposition}>
-                Save to browser
-              </button>
-              <button type="button" className="sx-pillbtn" onClick={newComposition}>
-                New starter page
-              </button>
-              <span className="sx-saved">Auto-saved draft</span>
-            </div>
-            {message ? (
-              <p className={`sx-import__msg sx-import__msg--${message.tone}`} role={message.tone === 'error' ? 'alert' : 'status'}>
-                {message.text}
+          {importMessage && builderTab !== 'export' ? (
+            <div className="compose-import compose-builder__importstat" role="status" aria-live="polite">
+              <p className={`sx-import__msg sx-import__msg--${importMessage.tone}`} role={importMessage.tone === 'error' ? 'alert' : 'status'}>
+                {importMessage.text}
               </p>
-            ) : null}
-          </div>
-
-          <div className="compose-builder__tabs" role="tablist" aria-label="Builder steps">
-            {[
-              { id: 'structure', label: '1 · Arrange' },
-              { id: 'content', label: '2 · Content' },
-              { id: 'tokens', label: '3 · Shared tokens' },
-              { id: 'export', label: '4 · Export' }
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={builderTab === tab.id}
-                className={builderTab === tab.id ? 'is-active' : ''}
-                onClick={() => setBuilderTab(tab.id)}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
+            </div>
+          ) : null}
           {builderTab === 'structure' ? (
             <div className="compose-builder__panel" role="tabpanel" aria-label="Arrange sections">
               <SectionPicker onAdd={addSection} />
@@ -785,8 +849,12 @@ export default function Compose() {
             </div>
           ) : null}
 
-          {builderTab === 'export' ? (
-            <div className="compose-builder__panel" role="tabpanel" aria-label="Export composition">
+          <div
+            className="compose-builder__panel"
+            role="tabpanel"
+            aria-label="Export composition"
+            hidden={builderTab !== 'export'}
+          >
               <h3>Export &amp; downloads</h3>
               <p className="sx-note sx-note--panel">
                 Exports contain your composition content, tokens, our glue code and official install commands. React Bits source is
@@ -871,8 +939,7 @@ export default function Compose() {
                   </p>
                 ) : null}
               </div>
-            </div>
-          ) : null}
+          </div>
         </aside>
       </div>
     </div>

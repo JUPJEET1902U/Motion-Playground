@@ -19,9 +19,9 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(40% 45% at 28% 34%, rgba(138, 120, 255, 0.26), transparent 70%),
-    radial-gradient(36% 40% at 72% 62%, rgba(215, 255, 95, 0.13), transparent 70%),
-    radial-gradient(32% 36% at 54% 86%, rgba(255, 107, 74, 0.14), transparent 70%);
+  background: radial-gradient(40% 45% at 28% 34%, rgba(168, 85, 247, 0.26), transparent 70%),
+    radial-gradient(36% 40% at 72% 62%, rgba(168, 85, 247, 0.13), transparent 70%),
+    radial-gradient(32% 36% at 54% 86%, rgba(34, 211, 238, 0.14), transparent 70%);
   filter: blur(14px);
   pointer-events: none;
 }
@@ -79,7 +79,7 @@
 .particles__hud span + span::before {
   content: '·';
   margin-right: 9px;
-  color: rgba(244, 241, 234, 0.25);
+  color: rgba(232, 236, 248, 0.25);
 }
 
 .particles__hud--left span:first-child {
@@ -129,7 +129,7 @@
   align-items: center;
   gap: 9px;
   padding: 6px 15px 6px 7px;
-  border: 1px solid rgba(244, 241, 234, 0.13);
+  border: 1px solid rgba(232, 236, 248, 0.13);
   border-radius: 999px;
   background: rgba(7, 8, 10, 0.5);
   -webkit-backdrop-filter: blur(10px);
@@ -149,7 +149,7 @@
   flex: none;
   width: 22px;
   height: 22px;
-  border: 1px solid rgba(215, 255, 95, 0.55);
+  border: 1px solid rgba(168, 85, 247, 0.55);
   border-radius: 50%;
 }
 
@@ -163,7 +163,7 @@
   margin: -3px 0 0 -3px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 8px rgba(215, 255, 95, 0.9);
+  box-shadow: 0 0 8px rgba(168, 85, 247, 0.9);
   animation: particles-bob 2.2s var(--ease-in-out) infinite;
 }
 
@@ -226,8 +226,8 @@
 .kt-grid {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(244, 241, 234, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
+  background-image: linear-gradient(rgba(232, 236, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 236, 248, 0.03) 1px, transparent 1px);
   background-size: 100% 25%, 25% 100%;
   -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 30%, transparent 82%);
   mask-image: radial-gradient(ellipse 85% 80% at 50% 48%, #000 30%, transparent 82%);
@@ -242,17 +242,17 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(215, 255, 95, 0.17), rgba(138, 120, 255, 0.12) 46%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.17), rgba(168, 85, 247, 0.12) 46%, transparent 72%);
   filter: blur(10px);
   pointer-events: none;
 }
 
 .exp-kinetic[data-style='Flip'] .kt-glow {
-  background: radial-gradient(closest-side, rgba(138, 120, 255, 0.27), rgba(111, 227, 255, 0.1) 46%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.27), rgba(34, 211, 238, 0.1) 46%, transparent 72%);
 }
 
 .exp-kinetic[data-style='Rise'] .kt-glow {
-  background: radial-gradient(closest-side, rgba(255, 107, 74, 0.22), rgba(215, 255, 95, 0.1) 46%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.1) 46%, transparent 72%);
 }
 
 .kt-hud {
@@ -329,7 +329,7 @@
   letter-spacing: -0.015em;
   color: var(--lime);
   padding-bottom: 0.14em;
-  text-shadow: 0 0 60px rgba(215, 255, 95, 0.3);
+  text-shadow: 0 0 60px rgba(168, 85, 247, 0.3);
 }
 
 .kt-char {
@@ -373,9 +373,9 @@
   gap: 7px;
   height: 38px;
   padding: 0 15px;
-  border: 1px solid rgba(215, 255, 95, 0.35);
+  border: 1px solid rgba(168, 85, 247, 0.35);
   border-radius: 999px;
-  background: rgba(215, 255, 95, 0.08);
+  background: rgba(168, 85, 247, 0.08);
   color: var(--lime);
   font-size: 0.76rem;
   font-weight: 650;
@@ -470,7 +470,7 @@
 .deck-grid {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(244, 241, 234, 0.12) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(232, 236, 248, 0.12) 1px, transparent 1.2px);
   background-size: 26px 26px;
   -webkit-mask-image: radial-gradient(circle at 50% 44%, #000 6%, transparent 68%);
   mask-image: radial-gradient(circle at 50% 44%, #000 6%, transparent 68%);
@@ -486,7 +486,7 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 107, 74, 0.17), rgba(138, 120, 255, 0.13) 46%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(34, 211, 238, 0.17), rgba(168, 85, 247, 0.13) 46%, transparent 72%);
   filter: blur(8px);
   pointer-events: none;
 }
@@ -591,7 +591,7 @@
 }
 
 .deck-card--aurora {
-  background: radial-gradient(120% 90% at 86% 0%, #8a78ff 0%, transparent 54%),
+  background: radial-gradient(120% 90% at 86% 0%, #a855f7 0%, transparent 54%),
     radial-gradient(100% 84% at 0% 100%, #2b6bff 0%, transparent 60%),
     linear-gradient(160deg, #151b30 0%, #0b0e1c 100%);
 }
@@ -604,7 +604,7 @@
 }
 
 .deck-card--cobalt {
-  background: radial-gradient(120% 90% at 86% 0%, #6fe3ff 0%, transparent 52%),
+  background: radial-gradient(120% 90% at 86% 0%, #22d3ee 0%, transparent 52%),
     radial-gradient(100% 90% at 0% 100%, #1f4bff 0%, transparent 62%),
     linear-gradient(160deg, #0c1c3e 0%, #060b1d 100%);
   color: #e8f3ff;
@@ -838,14 +838,14 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(244, 241, 234, 0.2);
+  background: rgba(232, 236, 248, 0.2);
   transition: width 0.35s var(--ease-out), background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .deck-dots span.is-active {
   width: 20px;
   background: var(--lime);
-  box-shadow: 0 0 12px rgba(215, 255, 95, 0.6);
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.6);
 }
 
 .deck-buttons {
@@ -861,13 +861,13 @@
   height: 40px;
   border: 1px solid var(--line-2);
   border-radius: 50%;
-  background: rgba(244, 241, 234, 0.05);
+  background: rgba(232, 236, 248, 0.05);
   color: var(--ink);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease-out);
 }
 
 .deck-btn:hover:not(:disabled) {
-  background: rgba(244, 241, 234, 0.13);
+  background: rgba(232, 236, 248, 0.13);
 }
 
 .deck-btn:active:not(:disabled) {
@@ -878,12 +878,12 @@
   border-color: var(--lime);
   background: var(--lime);
   color: var(--lime-ink);
-  box-shadow: 0 8px 22px -10px rgba(215, 255, 95, 0.7);
+  box-shadow: 0 8px 22px -10px rgba(168, 85, 247, 0.7);
 }
 
 .deck-btn--solid:hover:not(:disabled) {
-  background: #e6ff8c;
-  border-color: #e6ff8c;
+  background: #c084fc;
+  border-color: #c084fc;
 }
 
 .deck-btn:disabled {

@@ -125,12 +125,12 @@ export function buildAiRegistry({ generatedAt = '2026-12-25' } = {}) {
   return {
     $schema: 'https://motion-playground.local/schemas/ai-skills-registry.v1.json',
     schemaVersion: REGISTRY_SCHEMA_VERSION,
-    name: 'Motion Playground AI Toolkit',
+    name: 'NEXORA AI Toolkit',
     description:
-      'Agent-agnostic skills and workflows for building motion-led websites with Motion Playground Website Sections, Composition Studio and genuine React Bits components.',
+      'Agent-agnostic skills and workflows for building motion-led websites with NEXORA Website Sections, Composition Studio and genuine React Bits components.',
     generatedAt,
     license: {
-      toolkit: 'Original Motion Playground content; see repository LICENSE.',
+      toolkit: 'Original NEXORA content; see repository LICENSE.',
       reactBits: UPSTREAM.license,
       reactBitsCopyright: UPSTREAM.copyright,
       reactBitsLicenseUrl: UPSTREAM.licenseUrl,

@@ -90,9 +90,9 @@
 }
 
 .nav__links button.is-active {
-  background: rgba(244, 241, 234, 0.1);
+  background: rgba(232, 236, 248, 0.1);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(244, 241, 234, 0.07);
+  box-shadow: inset 0 0 0 1px rgba(232, 236, 248, 0.07);
 }
 
 .nav__right {
@@ -125,14 +125,14 @@
   flex: none;
   border: 1px solid var(--line-2);
   border-radius: 50%;
-  background: rgba(244, 241, 234, 0.04);
+  background: rgba(232, 236, 248, 0.04);
   color: var(--ink);
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .nav__menu-btn:hover {
-  background: rgba(244, 241, 234, 0.1);
-  border-color: rgba(244, 241, 234, 0.3);
+  background: rgba(232, 236, 248, 0.1);
+  border-color: rgba(232, 236, 248, 0.3);
 }
 
 .nav__progress {
@@ -172,8 +172,8 @@
   z-index: 150;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(900px 500px at 85% 0%, rgba(138, 120, 255, 0.16), transparent 65%),
-    radial-gradient(700px 500px at 0% 100%, rgba(215, 255, 95, 0.08), transparent 60%), #08090c;
+  background: radial-gradient(900px 500px at 85% 0%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(700px 500px at 0% 100%, rgba(168, 85, 247, 0.08), transparent 60%), #08090c;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-12px);
@@ -270,7 +270,7 @@
   padding: 8px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(244, 241, 234, 0.03);
+  background: rgba(232, 236, 248, 0.03);
   font-size: 0.86rem;
   font-weight: 600;
   text-align: left;
@@ -285,8 +285,8 @@
 }
 
 .mmenu__grid button.is-active {
-  border-color: rgba(215, 255, 95, 0.4);
-  background: rgba(215, 255, 95, 0.09);
+  border-color: rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.09);
   color: var(--ink);
 }
 
@@ -326,7 +326,7 @@
   width: min(900px, 100vw);
   height: 420px;
   transform: translateX(-50%);
-  background: radial-gradient(closest-side, rgba(215, 255, 95, 0.1), transparent);
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.1), transparent);
   pointer-events: none;
 }
 
@@ -374,7 +374,7 @@
   padding: 8px 16px 8px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(244, 241, 234, 0.03);
+  background: rgba(232, 236, 248, 0.03);
 }
 
 .footer__status span {
@@ -511,8 +511,8 @@
 }
 
 .footer__top-btn:hover {
-  background: rgba(244, 241, 234, 0.07);
-  border-color: rgba(244, 241, 234, 0.3);
+  background: rgba(232, 236, 248, 0.07);
+  border-color: rgba(232, 236, 248, 0.3);
 }
 
 .footer__word {
@@ -527,7 +527,7 @@
   line-height: 0.82;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(244, 241, 234, 0.09);
+  -webkit-text-stroke: 1px rgba(232, 236, 248, 0.09);
   user-select: none;
   pointer-events: none;
 }
@@ -535,7 +535,7 @@
 .footer__word em {
   font-family: var(--font-serif);
   font-weight: 400;
-  -webkit-text-stroke: 1px rgba(215, 255, 95, 0.2);
+  -webkit-text-stroke: 1px rgba(168, 85, 247, 0.2);
 }
 
 @media (max-width: 1020px) {
@@ -594,7 +594,7 @@
   flex: 1 1 0;
   height: 100%;
   will-change: transform;
-  box-shadow: inset -1px 0 0 rgba(244, 241, 234, 0.04);
+  box-shadow: inset -1px 0 0 rgba(232, 236, 248, 0.04);
 }
 
 .pagex__col i {
@@ -649,7 +649,7 @@
   align-items: center;
   height: 32px;
   padding: 0 16px;
-  border: 1px solid rgba(244, 241, 234, 0.18);
+  border: 1px solid rgba(232, 236, 248, 0.18);
   border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -686,7 +686,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--lime);
-  box-shadow: 0 0 14px rgba(215, 255, 95, 0.8);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.8);
 }
 
 @media (max-width: 640px) {

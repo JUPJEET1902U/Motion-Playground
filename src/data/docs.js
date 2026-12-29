@@ -79,11 +79,11 @@ export const DOCS = [
     title: 'Getting started with V2',
     kicker: 'Start here',
     summary:
-      'What Motion Playground V2 is, how the eight destinations fit together, and how to run it locally on Windows, macOS or Linux.',
+      'What NEXORA is, how the eight destinations fit together, and how to run it locally on Windows, macOS or Linux.',
     blocks: [
       {
         type: 'p',
-        text: 'Motion Playground V2 is an animation workbench and website development platform. It keeps the 11 original hand-coded experiments from v1.0.0 and adds a live React Bits component library, an Animation Studio, a Website Sections library, Composition Studio, an AI skill toolkit and these docs. Every preview is a real component render; nothing is a screenshot or a looping video.'
+        text: 'NEXORA is an animation workbench and website development platform. It keeps the 11 original hand-coded experiments from v1.0.0 and adds a live React Bits component library, an Animation Studio, a Website Sections library, Composition Studio, an AI skill toolkit and these docs. Every preview is a real component render; nothing is a screenshot or a looping video.'
       },
       { type: 'h', text: 'The eight destinations' },
       {
@@ -113,7 +113,7 @@ export const DOCS = [
       {
         type: 'list',
         items: [
-          'Original Motion Playground: the 11 Workbench experiments, shell, navigation, Website Sections glue (SectionRenderer.jsx + sections.css), Composition Studio, AI Toolkit and docs.',
+          'Original NEXORA: the 11 Workbench experiments, shell, navigation, Website Sections glue (SectionRenderer.jsx + sections.css), Composition Studio, AI Toolkit and docs.',
           `Genuine upstream React Bits: ${REACT_BITS.length} components under src/reactbits/, installed unmodified with the official shadcn registry at inspected commit ${UPSTREAM.commit.slice(0, 10)}.`,
           'No component from React Bits is recreated, renamed or imitated. Restricted or incompatible upstream items are recorded honestly instead of being faked.'
         ]
@@ -139,7 +139,7 @@ export const DOCS = [
     blocks: [
       {
         type: 'p',
-        text: 'The Workbench is the original heart of Motion Playground: 11 hand-built interaction and animation studies (cinematic type, scroll timelines, cursor trails, masking wipes, magnetic buttons, a turning card, a noisy field, Lottie and more). V2 preserved all 11 experiment files byte-for-byte from the v1.0.0 tag and restored their original control panel in Lab.jsx after an earlier V2 rewrite had replaced it with broken duplicate controls.'
+        text: 'The Workbench is the original heart of NEXORA: 11 hand-built interaction and animation studies (cinematic type, scroll timelines, cursor trails, masking wipes, magnetic buttons, a turning card, a noisy field, Lottie and more). V2 preserved all 11 experiment files byte-for-byte from the v1.0.0 tag and restored their original control panel in Lab.jsx after an earlier V2 rewrite had replaced it with broken duplicate controls.'
       },
       { type: 'h', text: 'How controls work' },
       {
@@ -173,7 +173,7 @@ export const DOCS = [
     blocks: [
       {
         type: 'p',
-        text: `Every component in the library is real React Bits source installed from the official registry. The upstream repository was inspected at commit ${UPSTREAM.commit} on ${UPSTREAM.inspectedAt}; Motion Playground uses the plain JavaScript + CSS variants (JS-CSS) because the site is a JavaScript React + Vite project.`
+        text: `Every component in the library is real React Bits source installed from the official registry. The upstream repository was inspected at commit ${UPSTREAM.commit} on ${UPSTREAM.inspectedAt}; NEXORA uses the plain JavaScript + CSS variants (JS-CSS) because the site is a JavaScript React + Vite project.`
       },
       { type: 'h', text: 'Official installation' },
       {
@@ -192,7 +192,7 @@ export const DOCS = [
       { type: 'h', text: 'Why 33 components and not all 242?' },
       {
         type: 'p',
-        text: 'The upstream registry contains hundreds of items across many combinations (JS-CSS, TS-CSS, JS-TW, TS-TW and others). Motion Playground targets the lawful, compatible core: genuine JS-CSS components that run in a Vite + React 19 app, can be previewed live without paid services and cover every requested category — text, backgrounds, buttons, cursor, particles, cards, galleries, navigation, scroll and visual effects. Metadata-only entries are never counted as integrated; each of the 33 has real installed files, a live preview, studio controls and tests.'
+        text: 'The upstream registry contains hundreds of items across many combinations (JS-CSS, TS-CSS, JS-TW, TS-TW and others). NEXORA targets the lawful, compatible core: genuine JS-CSS components that run in a Vite + React 19 app, can be previewed live without paid services and cover every requested category — text, backgrounds, buttons, cursor, particles, cards, galleries, navigation, scroll and visual effects. Metadata-only entries are never counted as integrated; each of the 33 has real installed files, a live preview, studio controls and tests.'
       },
       { type: 'h', text: 'Library features' },
       {
@@ -211,7 +211,7 @@ export const DOCS = [
       { type: 'h', text: 'Licence in one paragraph' },
       {
         type: 'p',
-        text: 'React Bits is MIT + Commons Clause v1.0, © 2026 David Haz. You may use the components inside an application, website or product with the notice kept; you may not sell, sublicense or redistribute the components themselves. That is why every Motion Playground export contains usage snippets, configuration, install commands and our own glue code — never React Bits source.'
+        text: 'React Bits is MIT + Commons Clause v1.0, © 2026 David Haz. You may use the components inside an application, website or product with the notice kept; you may not sell, sublicense or redistribute the components themselves. That is why every NEXORA export contains usage snippets, configuration, install commands and our own glue code — never React Bits source.'
       }
     ]
   },
@@ -315,7 +315,7 @@ export const DOCS = [
       { type: 'h', text: 'Exporting a section' },
       {
         type: 'p',
-        text: 'Exports contain our own glue code and your content: the usage example (JSX), tokens CSS, config JSON, the full SectionRenderer.jsx and sections.css, the official install commands for the React Bits the section imports, and a licence notice. To run an export in your own project: install the components with the listed commands, authenticate the registry mapping, copy the glue files into src/sections/, and render the example. React Bits source is never exported by Motion Playground.'
+        text: 'Exports contain our own glue code and your content: the usage example (JSX), tokens CSS, config JSON, the full SectionRenderer.jsx and sections.css, the official install commands for the React Bits the section imports, and a licence notice. To run an export in your own project: install the components with the listed commands, authenticate the registry mapping, copy the glue files into src/sections/, and render the example. React Bits source is never exported by NEXORA.'
       }
     ]
   },
@@ -513,7 +513,7 @@ export const DOCS = [
     title: 'Licensing & export rules',
     kicker: 'Reference',
     summary:
-      'React Bits is MIT + Commons Clause v1.0. Here is what that allows, what it forbids, and exactly what Motion Playground will and will not export.',
+      'React Bits is MIT + Commons Clause v1.0. Here is what that allows, what it forbids, and exactly what NEXORA will and will not export.',
     blocks: [
       {
         type: 'p',
@@ -525,7 +525,7 @@ export const DOCS = [
         items: [
           'Use React Bits components inside your own application, website, SaaS or client product, including commercial products, provided the copyright and licence notice is retained.',
           'Modify the components for your own product as the MIT licence permits, subject to the Commons Clause.',
-          'Copy, install and use the Motion Playground glue code (SectionRenderer.jsx, sections.css, usage examples, studio exports, config files) in your projects.'
+          'Copy, install and use the NEXORA glue code (SectionRenderer.jsx, sections.css, usage examples, studio exports, config files) in your projects.'
         ]
       },
       { type: 'h', text: 'What you may not do' },
@@ -590,7 +590,7 @@ export const DOCS = [
           'Run the dev server and confirm the section renders with the same content as the preview.',
           'Resize to 390px, 768px and 1440px — the section responds to its container, so a full-width wrapper shows the same breakpoints as the tablet/mobile previews.',
           'Enable “Reduce motion” in the OS or your DevTools rendering tab and confirm motion stops while content remains.',
-          'Check the console for errors; the previews in Motion Playground mount the same glue and components.'
+          'Check the console for errors; the previews in NEXORA mount the same glue and components.'
         ]
       },
       { type: 'h', text: 'Pitfalls' },

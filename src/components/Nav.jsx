@@ -110,9 +110,10 @@ export default function Nav() {
             }}
             aria-label="NEXORA — home"
           >
-            <LogoMark size={34} />
+            <LogoMark size={34} mode="pulse" />
             <span className="nav__brand-text">
-              Motion <em>Playground</em>
+              NEXORA
+              <i>Build beyond limits</i>
             </span>
           </a>
 
@@ -196,18 +197,18 @@ export default function Nav() {
 
           <div className="nav__right">
             <span className="nav__status" aria-hidden="true">
-              <LottieMark size={22} label="" />
-              11 live experiments
+              <LogoMark size={22} mode="pulse" label="" />
+              12 AI skills · 11 live experiments
             </span>
             <Magnetic
               as="button"
               type="button"
-              className="btn btn--lime btn--sm nav__cta"
+              className="btn btn--lime nav__cta"
               strength={0.26}
               radius={92}
               onClick={() => go(isLab && route.slug ? `/lab/${route.slug}` : `/lab/${lastSlug}`)}
             >
-              Open the lab
+              Open the Lab
               <ArrowUpRight size={15} />
             </Magnetic>
             <button
@@ -231,6 +232,7 @@ export default function Nav() {
             <LogoMark size={34} mode="assemble" />
             <span className="nav__brand-text">
               NEXORA
+              <i>Build beyond limits</i>
             </span>
           </span>
           <button type="button" className="nav__menu-btn is-close" onClick={closeMenu} aria-label="Close menu">
@@ -284,7 +286,7 @@ export default function Nav() {
 
           <div className="mmenu__foot">
             <span>
-              <LottieMark size={24} label="" /> Built with Motion, GSAP, Three.js, Lenis, Lottie & Anime.js
+              <LogoMark size={24} mode="pulse" label="" /> Built with Motion, GSAP, Three.js, Lenis, Lottie & Anime.js
             </span>
           </div>
         </div>

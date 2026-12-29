@@ -1,5 +1,5 @@
 /**
- * Seven end-to-end workflows for the Motion Playground AI toolkit. Each one
+ * Seven end-to-end workflows for the NEXORA AI toolkit. Each one
  * chains installed React Bits components and Website Sections into a complete
  * page brief with performance, accessibility and export guardrails.
  */

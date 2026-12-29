@@ -15,6 +15,31 @@
 
 export const QUALITY_ORDER = ['low', 'medium', 'high']
 
+/**
+ * User-facing quality modes. Auto uses the GPU heuristics + live frame monitor;
+ * Eco, Balanced and Ultra pin the tier to low, medium and high respectively.
+ */
+export const QUALITY_MODES = {
+  auto: { id: 'auto', label: 'Auto', description: 'Detect the GPU and step down if frames run slow.' },
+  eco: { id: 'eco', label: 'Eco', tier: 'low', description: 'Lowest particle count and resolution for integrated graphics and phones.' },
+  balanced: { id: 'balanced', label: 'Balanced', tier: 'medium', description: 'Medium detail, tuned for Intel UHD 630 class graphics.' },
+  ultra: { id: 'ultra', label: 'Ultra', tier: 'high', description: 'Full particle count, geometry and DPR for discrete GPUs.' },
+}
+
+export const QUALITY_MODE_ORDER = ['auto', 'eco', 'balanced', 'ultra']
+
+const MODE_KEY = 'nexora.quality-mode'
+
+function readStoredMode() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return 'auto'
+    const stored = window.localStorage.getItem(MODE_KEY)
+    return stored && QUALITY_MODES[stored] ? stored : 'auto'
+  } catch {
+    return 'auto'
+  }
+}
+
 export const QUALITY_PROFILES = {
   low: {
     tier: 'low',
@@ -72,7 +97,10 @@ export function supportsWebGL2() {
   if (webglSupport !== null) return webglSupport
   try {
     const canvas = document.createElement('canvas')
-    webglSupport = Boolean(canvas.getContext('webgl2'))
+    const probe = canvas.getContext('webgl2')
+    webglSupport = Boolean(probe)
+    // Release the probe context immediately so it never counts against the tab's context budget.
+    probe?.getExtension('WEBGL_lose_context')?.loseContext()
   } catch {
     webglSupport = false
   }
@@ -104,8 +132,10 @@ export function detectQualityTier() {
 
 /* ------------------------------------------------------------------ live store */
 
-let currentTier = detectQualityTier()
+let currentMode = readStoredMode()
+let currentTier = QUALITY_MODES[currentMode]?.tier || detectQualityTier()
 const listeners = new Set()
+const modeListeners = new Set()
 
 export function getQuality() {
   return QUALITY_PROFILES[currentTier]
@@ -118,6 +148,46 @@ export function getQualityTier() {
 export function subscribeQuality(listener) {
   listeners.add(listener)
   return () => listeners.delete(listener)
+}
+
+/* ------------------------------------------------------------------ quality modes */
+
+export function getQualityMode() {
+  return currentMode
+}
+
+export function subscribeQualityMode(listener) {
+  modeListeners.add(listener)
+  return () => modeListeners.delete(listener)
+}
+
+function applyTier(next) {
+  resetMonitor()
+  if (next === currentTier) {
+    listeners.forEach((listener) => listener())
+    return
+  }
+  currentTier = next
+  listeners.forEach((listener) => listener())
+}
+
+/**
+ * Switch between Auto / Eco / Balanced / Ultra. The choice is remembered on this device.
+ * Auto re-runs GPU detection; the other modes pin low / medium / high.
+ */
+export function setQualityMode(mode) {
+  if (!QUALITY_MODES[mode]) return
+  currentMode = mode
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      if (mode === 'auto') window.localStorage.removeItem(MODE_KEY)
+      else window.localStorage.setItem(MODE_KEY, mode)
+    }
+  } catch {
+    /* storage may be unavailable */
+  }
+  applyTier(mode === 'auto' ? detectQualityTier() : QUALITY_MODES[mode].tier)
+  modeListeners.forEach((listener) => listener())
 }
 
 function setTier(next) {
@@ -187,8 +257,11 @@ export function setQualityTierForTesting(tier) {
 if (import.meta.env.DEV && typeof window !== 'undefined') {
   window.__mpQuality = {
     QUALITY_PROFILES,
+    QUALITY_MODES,
     getQuality,
     getQualityTier,
+    getQualityMode,
+    setQualityMode,
     reportFrameDuration,
     detectQualityTier,
     pickQualityTier,

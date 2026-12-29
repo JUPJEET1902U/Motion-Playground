@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'motion/react'
 
-export default function HeroSection({ title = 'Motion Playground', subtitle = 'Animate. Create. Inspire.' }) {
+export default function HeroSection({ title = 'NEXORA', subtitle = 'Animate. Create. Inspire.' }) {
   const reduced = useReducedMotion()
 
   return (

@@ -1,11 +1,11 @@
 {
   "$schema": "https://motion-playground.local/schemas/ai-skills-registry.v1.json",
   "schemaVersion": "1.0.0",
-  "name": "Motion Playground AI Toolkit",
-  "description": "Agent-agnostic skills and workflows for building motion-led websites with Motion Playground Website Sections, Composition Studio and genuine React Bits components.",
+  "name": "NEXORA AI Toolkit",
+  "description": "Agent-agnostic skills and workflows for building motion-led websites with NEXORA Website Sections, Composition Studio and genuine React Bits components.",
   "generatedAt": "2026-12-25",
   "license": {
-    "toolkit": "Original Motion Playground content; see repository LICENSE.",
+    "toolkit": "Original NEXORA content; see repository LICENSE.",
     "reactBits": "MIT + Commons Clause License Condition v1.0",
     "reactBitsCopyright": "Copyright (c) 2026 David Haz",
     "reactBitsLicenseUrl": "https://github.com/DavidHDev/react-bits/blob/main/LICENSE.md",
@@ -3561,7 +3561,7 @@
       "tagline": "Export usage — never upstream source — with notices and real install commands.",
       "category": "quality",
       "categoryLabel": "Performance, a11y & release",
-      "description": "Prepare a Motion Playground build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.",
+      "description": "Prepare a NEXORA build for handoff: export section or studio usage examples, configs and our glue files; install React Bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. Use before delivery or release.",
       "triggers": [
         "export this section",
         "hand off the code",
@@ -3596,7 +3596,7 @@
         "Production preview and exported fixture were actually run",
         "Limitations and unverified items are listed honestly"
       ],
-      "prompt": "Prepare this Motion Playground work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.",
+      "prompt": "Prepare this NEXORA work for handoff. Export usage examples, tokens, config and notices without React Bits source; list official install commands and dependencies; verify with lint, build, production preview and a browser check; report limitations honestly.",
       "examples": [
         {
           "title": "Hand off a hero section",
@@ -5744,7 +5744,7 @@
       "id": "ship-and-licence",
       "title": "Ship, Export & Licensing",
       "path": "/ai-toolkit/ship-and-licence",
-      "text": "export usage — never upstream source — with notices and real install commands. prepare a motion playground build for handoff: export section or studio usage examples, configs and our glue files; install react bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. use before delivery or release. export this section hand off the code can i redistribute this component prepare for production aurora splittext spotlightcard chromagrid circulargallery staggeredmenu starborder countup logoloop"
+      "text": "export usage — never upstream source — with notices and real install commands. prepare a nexora build for handoff: export section or studio usage examples, configs and our glue files; install react bits via the official shadcn registry; verify license obligations; run build, lint and browser checks. use before delivery or release. export this section hand off the code can i redistribute this component prepare for production aurora splittext spotlightcard chromagrid circulargallery staggeredmenu starborder countup logoloop"
     },
     {
       "type": "workflow",

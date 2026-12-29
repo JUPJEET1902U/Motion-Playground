@@ -34,7 +34,7 @@
   gap: 12px;
   height: 40px;
   padding: 0 clamp(14px, 3.4cqw, 24px);
-  border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+  border-bottom: 1px solid rgba(232, 236, 248, 0.08);
   background: #0b0d11;
   font-family: var(--font-mono);
   font-size: 0.56rem;
@@ -184,8 +184,8 @@
   width: 64cqw;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 36% 34%, #ffcf8a 0%, #ff8152 42%, #ff5a36 72%, #b42f22 100%);
-  box-shadow: 0 0 90px rgba(255, 107, 74, 0.35), inset -30px -30px 70px rgba(90, 16, 30, 0.45);
+  background: radial-gradient(circle at 36% 34%, #ffcf8a 0%, #ff8152 42%, #22d3ee 72%, #b42f22 100%);
+  box-shadow: 0 0 90px rgba(34, 211, 238, 0.35), inset -30px -30px 70px rgba(90, 16, 30, 0.45);
   opacity: 0.92;
 }
 
@@ -198,7 +198,7 @@
   font-size: clamp(8rem, 34cqw, 16rem);
   font-style: italic;
   line-height: 0.8;
-  color: rgba(244, 241, 234, 0.14);
+  color: rgba(232, 236, 248, 0.14);
   pointer-events: none;
 }
 
@@ -330,7 +330,7 @@
 }
 
 .slow-section--citrus h4 em {
-  color: #ff5a36;
+  color: #22d3ee;
 }
 
 .slow-section--citrus > p {
@@ -355,7 +355,7 @@
   top: 50%;
   font-size: clamp(5rem, 20cqw, 10rem);
   line-height: 1;
-  color: rgba(215, 255, 95, 0.14);
+  color: rgba(168, 85, 247, 0.14);
   transform: translateY(-50%) rotate(12deg);
   pointer-events: none;
 }
@@ -363,7 +363,7 @@
 .slow-progress {
   flex: none;
   height: 3px;
-  background: rgba(244, 241, 234, 0.1);
+  background: rgba(232, 236, 248, 0.1);
 }
 
 .slow-progress span {
@@ -405,7 +405,7 @@
   padding: 0 13px;
   border: 1px solid var(--line-2);
   border-radius: 999px;
-  background: rgba(244, 241, 234, 0.035);
+  background: rgba(232, 236, 248, 0.035);
   font-size: 0.74rem;
   font-weight: 620;
   color: var(--ink-2);
@@ -414,8 +414,8 @@
 }
 
 .slow-jumps__buttons button:hover {
-  border-color: rgba(215, 255, 95, 0.42);
-  background: rgba(215, 255, 95, 0.09);
+  border-color: rgba(168, 85, 247, 0.42);
+  background: rgba(168, 85, 247, 0.09);
   color: var(--lime);
 }
 
@@ -428,7 +428,7 @@
   margin-left: auto;
   border: 1px solid var(--line-2);
   border-radius: 50%;
-  background: rgba(244, 241, 234, 0.035);
+  background: rgba(232, 236, 248, 0.035);
   color: var(--ink-2);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.3s var(--ease-out);
 }
@@ -484,7 +484,7 @@
 .pw-stagebg {
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(244, 241, 234, 0.12) 1px, transparent 1.2px);
+  background-image: radial-gradient(rgba(232, 236, 248, 0.12) 1px, transparent 1.2px);
   background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 20%, transparent 82%);
   mask-image: radial-gradient(ellipse 84% 82% at 50% 50%, #000 20%, transparent 82%);
@@ -496,7 +496,7 @@
   inset: clamp(8px, 2.4cqw, 18px);
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(244, 241, 234, 0.13);
+  border: 1px solid rgba(232, 236, 248, 0.13);
   border-radius: 18px;
   background: #0b0d11;
   overflow: hidden;
@@ -514,7 +514,7 @@
   gap: 12px;
   height: 40px;
   padding: 0 16px;
-  border-bottom: 1px solid rgba(244, 241, 234, 0.08);
+  border-bottom: 1px solid rgba(232, 236, 248, 0.08);
   background: #0b0d11;
   font-family: var(--font-mono);
   font-size: 0.58rem;
@@ -550,9 +550,9 @@
   min-width: 0;
   height: 24px;
   padding: 0 12px;
-  border: 1px solid rgba(244, 241, 234, 0.07);
+  border: 1px solid rgba(232, 236, 248, 0.07);
   border-radius: 999px;
-  background: rgba(244, 241, 234, 0.035);
+  background: rgba(232, 236, 248, 0.035);
   line-height: 22px;
   color: var(--muted);
   overflow: hidden;
@@ -601,13 +601,13 @@
 }
 
 .pw-page--citrus {
-  background: #d7ff5f;
+  background: #a855f7;
   color: #0b0e06;
 }
 
 .pw-page--noir {
   background: radial-gradient(100% 90% at 82% 12%, #241a3f 0%, #121019 48%, #0b0b10 100%);
-  color: #f4f1ea;
+  color: #eef1fa;
 }
 
 .pw-page__nav {
@@ -642,8 +642,8 @@
 }
 
 .pw-page--noir .pw-tabs {
-  border-color: rgba(244, 241, 234, 0.16);
-  background: rgba(244, 241, 234, 0.04);
+  border-color: rgba(232, 236, 248, 0.16);
+  background: rgba(232, 236, 248, 0.04);
 }
 
 .pw-tabs button {
@@ -670,11 +670,11 @@
 
 .pw-page--citrus .pw-tabs button.is-active {
   background: #0b0e06;
-  color: #d7ff5f;
+  color: #a855f7;
 }
 
 .pw-page--noir .pw-tabs button.is-active {
-  background: #f4f1ea;
+  background: #eef1fa;
   color: #15130f;
 }
 
@@ -777,14 +777,14 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: rgba(244, 241, 234, 0.15);
+  background: rgba(232, 236, 248, 0.15);
   font-style: normal;
   font-size: 0.68rem;
 }
 
 .pw-page--citrus .pw-cta {
   background: #0b0e06;
-  color: #d7ff5f;
+  color: #a855f7;
 }
 
 .pw-page--noir .pw-cta {
@@ -813,7 +813,7 @@
 }
 
 .pw-page--noir .pw-page__foot {
-  border-top-color: rgba(244, 241, 234, 0.14);
+  border-top-color: rgba(232, 236, 248, 0.14);
 }
 
 .pw-page__hint {
@@ -862,7 +862,7 @@
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: linear-gradient(150deg, #ff9a6e 0%, #ff5a36 62%, #d93b1f 100%);
+  background: linear-gradient(150deg, #ff9a6e 0%, #22d3ee 62%, #d93b1f 100%);
   box-shadow: 0 20px 40px -22px rgba(160, 45, 20, 0.7);
 }
 
@@ -1004,7 +1004,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   color: #0b0e06;
-  background: rgba(215, 255, 95, 0.7);
+  background: rgba(168, 85, 247, 0.7);
 }
 
 .pw-studio-bar {
@@ -1014,14 +1014,14 @@
   width: 36%;
   height: 7px;
   border-radius: 999px;
-  background: #ff5a36;
+  background: #22d3ee;
 }
 
 /* Journal art */
 .pw-art--journal {
   border-radius: 16px;
-  background: rgba(244, 241, 234, 0.035);
-  border: 1px solid rgba(244, 241, 234, 0.09);
+  background: rgba(232, 236, 248, 0.035);
+  border: 1px solid rgba(232, 236, 248, 0.09);
 }
 
 .pw-journal-orb {
@@ -1031,8 +1031,8 @@
   width: 34%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 32%, #d7ff5f 0%, #8a78ff 56%, #2a1f5c 100%);
-  box-shadow: 0 0 46px rgba(138, 120, 255, 0.45);
+  background: radial-gradient(circle at 34% 32%, #a855f7 0%, #a855f7 56%, #2a1f5c 100%);
+  box-shadow: 0 0 46px rgba(168, 85, 247, 0.45);
 }
 
 .pw-journal-card {
@@ -1086,7 +1086,7 @@
   top: 46%;
   left: 28%;
   transform: rotate(4deg);
-  background: #d7ff5f;
+  background: #a855f7;
   color: #0b0e06;
 }
 
